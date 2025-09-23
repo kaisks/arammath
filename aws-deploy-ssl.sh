@@ -131,6 +131,9 @@ create_ecs_service_ssl() {
     # Obtenir les subnets
     SUBNET_IDS=$(aws ec2 describe-subnets --filters "Name=vpc-id,Values=$VPC_ID" --query 'Subnets[].SubnetId' --output text --region $REGION)
     
+    # Convertir les IDs de subnets en format array
+    SUBNET_ARRAY=$(echo $SUBNET_IDS | tr ' ' ',')
+    
     # Créer le service avec la nouvelle définition de tâche
     aws ecs create-service \
         --cluster $APP_NAME-cluster \
@@ -138,7 +141,7 @@ create_ecs_service_ssl() {
         --task-definition $APP_NAME-nginx-task \
         --desired-count 1 \
         --launch-type FARGATE \
-        --network-configuration "awsvpcConfiguration={subnets=[$SUBNET_IDS],assignPublicIp=ENABLED}" \
+        --network-configuration "awsvpcConfiguration={subnets=[$SUBNET_ARRAY],assignPublicIp=ENABLED}" \
         --region $REGION
     
     log_success "Service ECS avec SSL créé"
