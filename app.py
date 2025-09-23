@@ -85,34 +85,22 @@ class AramMath:
         plus_grand = max(a, b)
         resultat = a + b
         
-        # Décomposer le plus grand en utilisant le plus petit comme base
-        if plus_grand == plus_petit:
-            # Cas où les nombres sont identiques
-            return {
-                'methode': 'Décomposition',
-                'calcul': f"{a} + {b}",
-                'etapes': [
-                    f"Étape 1 : Je décompose avec le plus petit",
-                    f"Étape 2 : {plus_petit} + {plus_petit} = {resultat}",
-                    f"Étape 3 : {a} + {b} = {resultat}"
-                ],
-                'resultat': resultat,
-                'message_aram': "Décomposition ! 🧩"
-            }
-        else:
-            # Décomposer le plus grand en utilisant le plus petit
-            difference = plus_grand - plus_petit
-            return {
-                'methode': 'Décomposition',
-                'calcul': f"{a} + {b}",
-                'etapes': [
-                    f"Étape 1 : Je décompose avec le plus petit",
-                    f"Étape 2 : {plus_petit} + {plus_petit} + {difference} = {resultat}",
-                    f"Étape 3 : {a} + {b} = {resultat}"
-                ],
-                'resultat': resultat,
-                'message_aram': "Décomposition ! 🧩"
-            }
+        # Créer la séquence de comptage
+        sequence = []
+        for i in range(plus_petit, resultat + 1):
+            sequence.append(str(i))
+        
+        return {
+            'methode': 'Décomposition',
+            'calcul': f"{a} + {b}",
+            'etapes': [
+                f"Étape 1 : Je décompose avec le plus petit",
+                f"Étape 2 : Je compte sur mes doigts : {', '.join(sequence)}",
+                f"Étape 3 : {plus_grand} + {plus_petit} = {resultat}"
+            ],
+            'resultat': resultat,
+            'message_aram': "Décomposition ! 🧩"
+        }
     
     def double_superieur(self, a, b):
         """Méthode du double supérieur"""
@@ -260,7 +248,4 @@ def api_score():
     })
 
 if __name__ == '__main__':
-    import os
-    port = int(os.environ.get('PORT', 5000))
-    debug = os.environ.get('FLASK_ENV') != 'production'
-    app.run(host='0.0.0.0', port=port, debug=debug)
+    app.run(debug=True, host='0.0.0.0', port=5000)

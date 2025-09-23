@@ -32,6 +32,10 @@
                 {
                     "containerPort": 80,
                     "protocol": "tcp"
+                },
+                {
+                    "containerPort": 443,
+                    "protocol": "tcp"
                 }
             ],
             "essential": true,

@@ -1,11 +1,18 @@
-# Dockerfile pour Nginx Reverse Proxy
+# Dockerfile pour Nginx Reverse Proxy avec SSL
 FROM nginx:alpine
 
 # Copier la configuration Nginx
 COPY nginx.conf /etc/nginx/nginx.conf
 
-# Exposer le port 80
-EXPOSE 80
+# Créer le répertoire SSL
+RUN mkdir -p /etc/nginx/ssl
+
+# Copier les certificats SSL
+COPY ssl/cert.pem /etc/nginx/ssl/cert.pem
+COPY ssl/key.pem /etc/nginx/ssl/key.pem
+
+# Exposer les ports 80 et 443
+EXPOSE 80 443
 
 # Commande pour démarrer Nginx
 CMD ["nginx", "-g", "daemon off;"]

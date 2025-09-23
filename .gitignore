@@ -58,3 +58,9 @@ instance/
 # Temporary files
 *.tmp
 *.temp
+
+# SSL Certificates (auto-generated)
+ssl/
+*.pem
+*.key
+*.crt
