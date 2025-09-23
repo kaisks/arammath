@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil - Aram{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <div class="aram-avatar">
+            <i class="fas fa-robot"></i>
+        </div>
+        <h1 class="hero-title">Salut ! Je suis Aram !</h1>
+        <p class="hero-subtitle">Ton assistant pour apprendre les additions de manière amusante !</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('presentation') }}" class="btn btn-primary">
+                <i class="fas fa-hand-wave"></i> Découvrir Aram
+            </a>
+            <a href="{{ url_for('methodes') }}" class="btn btn-secondary">
+                <i class="fas fa-calculator"></i> Voir les Méthodes
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="features-section">
+    <div class="container">
+        <h2 class="section-title">Ce qu'Aram peut t'apprendre !</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <h3>Complément à 10</h3>
+                <p>Aram dit : "Cette méthode est magique !" ✨</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-times"></i>
+                </div>
+                <h3>Double</h3>
+                <p>Aram dit : "Parfait pour les nombres identiques !" 🔄</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-puzzle-piece"></i>
+                </div>
+                <h3>Décomposition</h3>
+                <p>Aram dit : "On décompose les nombres !" 🧩</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Double Supérieur</h3>
+                <p>Aram dit : "La méthode la plus avancée !" ⭐</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="game-section">
+    <div class="container">
+        <div class="game-preview">
+            <h2 class="section-title">Joue avec Aram !</h2>
+            <p class="section-subtitle">Aram dit : "On va s'amuser avec les additions !" 🎲</p>
+            <div class="game-features">
+                <div class="game-feature">
+                    <i class="fas fa-trophy"></i>
+                    <span>Système de score</span>
+                </div>
+                <div class="game-feature">
+                    <i class="fas fa-dice"></i>
+                    <span>Défis aléatoires</span>
+                </div>
+                <div class="game-feature">
+                    <i class="fas fa-heart"></i>
+                    <span>Encouragements d'Aram</span>
+                </div>
+            </div>
+            <a href="{{ url_for('jeu') }}" class="btn btn-game">
+                <i class="fas fa-gamepad"></i> Commencer à Jouer
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Présentation d'Aram{% endblock %}
+
+{% block content %}
+<div class="presentation-section">
+    <div class="container">
+        <div class="aram-intro">
+            <div class="aram-avatar-large">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h1 class="aram-title">Salut ! Je suis Aram !</h1>
+            <p class="aram-subtitle">Ton assistant pour apprendre les additions !</p>
+        </div>
+
+        <div class="aram-speech">
+            <div class="speech-bubble">
+                <p>"Les mathématiques sont comme un jeu amusant !" 🎮</p>
+            </div>
+        </div>
+
+        <div class="aram-features">
+            <h2 class="section-title">Pourquoi choisir Aram ?</h2>
+            <div class="features-list">
+                <div class="feature-item">
+                    <i class="fas fa-smile"></i>
+                    <div>
+                        <h3>Amusant</h3>
+                        <p>Aram rend l'apprentissage des additions super amusant !</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div>
+                        <h3>Éducatif</h3>
+                        <p>4 méthodes d'addition expliquées étape par étape !</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-heart"></i>
+                    <div>
+                        <h3>Encourageant</h3>
+                        <p>Aram te félicite et t'encourage à chaque étape !</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-gamepad"></i>
+                    <div>
+                        <h3>Interactif</h3>
+                        <p>Joue avec Aram et deviens un champion des additions !</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="aram-methods-preview">
+            <h2 class="section-title">Les 4 Méthodes d'Aram</h2>
+            <div class="methods-grid">
+                <div class="method-card" data-method="1">
+                    <div class="method-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3>Complément à 10</h3>
+                    <p>Aram dit : "Complément à 10 !" ✨</p>
+                    <div class="method-example">7 + 8 = ?</div>
+                </div>
+                <div class="method-card" data-method="2">
+                    <div class="method-icon">
+                        <i class="fas fa-times"></i>
+                    </div>
+                    <h3>Double</h3>
+                    <p>Aram dit : "Double !" 🔄</p>
+                    <div class="method-example">6 + 6 = ?</div>
+                </div>
+                <div class="method-card" data-method="3">
+                    <div class="method-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>Décomposition</h3>
+                    <p>Aram dit : "Décomposition !" 🧩</p>
+                    <div class="method-example">8 + 7 = ?</div>
+                </div>
+                <div class="method-card" data-method="4">
+                    <div class="method-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Double Supérieur</h3>
+                    <p>Aram dit : "Double supérieur !" ⭐</p>
+                    <div class="method-example">9 + 6 = ?</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2 class="section-title">Prêt à commencer ?</h2>
+            <p class="section-subtitle">Aram dit : "Je vais t'accompagner !" 🤝</p>
+            <div class="cta-buttons">
+                <a href="{{ url_for('methodes') }}" class="btn btn-primary">
+                    <i class="fas fa-calculator"></i> Voir les Méthodes
+                </a>
+                <a href="{{ url_for('jeu') }}" class="btn btn-game">
+                    <i class="fas fa-gamepad"></i> Jouer avec Aram
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const methodCards = document.querySelectorAll('.method-card');
+    
+    methodCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const methodId = this.dataset.method;
+            // Animation de clic
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+        });
+    });
+});
+</script>
+{% endblock %}

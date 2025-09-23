@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}Jeu avec Aram{% endblock %}
+
+{% block content %}
+<div class="jeu-section">
+    <div class="container">
+        <div class="jeu-header">
+            <h1 class="section-title">🎮 Jeu avec Aram</h1>
+            <p class="section-subtitle">Aram dit : "On joue !" 🎯</p>
+        </div>
+
+        <div class="jeu-content">
+            <div class="score-panel">
+                <div class="score-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>Score : <span id="score">0</span></span>
+                </div>
+                <div class="score-item">
+                    <i class="fas fa-calculator"></i>
+                    <span>Exercices : <span id="nbExercices">0</span></span>
+                </div>
+            </div>
+
+            <div class="jeu-area">
+                <div id="jeuStart" class="jeu-start">
+                    <div class="aram-welcome">
+                        <div class="aram-avatar-large">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h2>Aram dit : "Nouveau défi !" 🎲</h2>
+                        <p>Prêt à jouer avec Aram ?</p>
+                    </div>
+                    <button class="btn btn-game" onclick="commencerJeu()">
+                        <i class="fas fa-play"></i> Commencer
+                    </button>
+                </div>
+
+                <div id="jeuContent" class="jeu-content-area" style="display: none;">
+                    <div class="calcul-display">
+                        <h2 id="calculJeu">Calcul</h2>
+                    </div>
+
+                    <div class="methodes-choix">
+                        <h3>Aram dit : "Choisis ta méthode !"</h3>
+                        <div class="methodes-buttons">
+                            <button class="btn btn-methode" onclick="choisirMethode(1)">
+                                <i class="fas fa-magic"></i> Complément à 10
+                            </button>
+                            <button class="btn btn-methode" onclick="choisirMethode(2)">
+                                <i class="fas fa-times"></i> Double
+                            </button>
+                            <button class="btn btn-methode" onclick="choisirMethode(3)">
+                                <i class="fas fa-puzzle-piece"></i> Décomposition
+                            </button>
+                            <button class="btn btn-methode" onclick="choisirMethode(4)">
+                                <i class="fas fa-star"></i> Double Supérieur
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="methodeExpliquee" class="methode-expliquee" style="display: none;">
+                        <div class="aram-message">
+                            <div class="aram-avatar-small">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <p id="aramMessageJeu">Aram dit : "..."</p>
+                        </div>
+                        <div class="etapes-container">
+                            <h4>Étapes :</h4>
+                            <div id="etapesListJeu" class="etapes-list"></div>
+                        </div>
+                    </div>
+
+                    <div id="reponseArea" class="reponse-area" style="display: none;">
+                        <h3>Aram dit : "Ta réponse :"</h3>
+                        <div class="reponse-input">
+                            <input type="number" id="reponseInput" placeholder="Ta réponse">
+                            <button class="btn btn-primary" onclick="verifierReponse()">
+                                <i class="fas fa-check"></i> Vérifier
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="resultatArea" class="resultat-area" style="display: none;">
+                        <div id="resultatMessage" class="resultat-message"></div>
+                        <button class="btn btn-game" onclick="nouveauDefi()">
+                            <i class="fas fa-dice"></i> Nouveau Défi
+                        </button>
+                        <button class="btn btn-secondary" onclick="arreterJeu()">
+                            <i class="fas fa-stop"></i> Arrêter
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let exerciceActuel = null;
+let methodeChoisie = null;
+
+function commencerJeu() {
+    document.getElementById('jeuStart').style.display = 'none';
+    document.getElementById('jeuContent').style.display = 'block';
+    nouveauDefi();
+}
+
+function nouveauDefi() {
+    fetch('/api/exercice')
+        .then(response => response.json())
+        .then(data => {
+            exerciceActuel = data;
+            document.getElementById('calculJeu').textContent = `${data.calcul} = ?`;
+            document.getElementById('methodeExpliquee').style.display = 'none';
+            document.getElementById('reponseArea').style.display = 'none';
+            document.getElementById('resultatArea').style.display = 'none';
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+        });
+}
+
+function choisirMethode(methodeId) {
+    methodeChoisie = methodeId;
+    
+    fetch('/api/methode-exercice', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            a: exerciceActuel.a,
+            b: exerciceActuel.b,
+            methode: methodeId
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('aramMessageJeu').textContent = `Aram dit : "${data.message_aram}"`;
+        
+        const etapesList = document.getElementById('etapesListJeu');
+        etapesList.innerHTML = '';
+        data.etapes.forEach(etape => {
+            const etapeDiv = document.createElement('div');
+            etapeDiv.className = 'etape';
+            etapeDiv.textContent = etape;
+            etapesList.appendChild(etapeDiv);
+        });
+        
+        document.getElementById('methodeExpliquee').style.display = 'block';
+        document.getElementById('reponseArea').style.display = 'block';
+        document.getElementById('reponseInput').value = '';
+        document.getElementById('reponseInput').focus();
+    })
+    .catch(error => {
+        console.error('Erreur:', error);
+    });
+}
+
+function verifierReponse() {
+    const reponse = parseInt(document.getElementById('reponseInput').value);
+    
+    fetch('/api/verifier', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            reponse: reponse,
+            resultat_attendu: exerciceActuel.resultat
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        const resultatArea = document.getElementById('resultatArea');
+        const resultatMessage = document.getElementById('resultatMessage');
+        
+        if (data.correct) {
+            resultatMessage.innerHTML = `
+                <div class="resultat-correct">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>${data.message}</h3>
+                    <p>${data.message_aram}</p>
+                </div>
+            `;
+            // Mettre à jour le score
+            fetch('/api/score', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({action: 'increment'})
+            })
+            .then(response => response.json())
+            .then(scoreData => {
+                document.getElementById('score').textContent = scoreData.score;
+                document.getElementById('nbExercices').textContent = scoreData.nb_exercices;
+            });
+        } else {
+            resultatMessage.innerHTML = `
+                <div class="resultat-incorrect">
+                    <i class="fas fa-times-circle"></i>
+                    <h3>${data.message}</h3>
+                    <p>${data.message_aram}</p>
+                </div>
+            `;
+        }
+        
+        resultatArea.style.display = 'block';
+    })
+    .catch(error => {
+        console.error('Erreur:', error);
+    });
+}
+
+function arreterJeu() {
+    document.getElementById('jeuContent').style.display = 'none';
+    document.getElementById('jeuStart').style.display = 'block';
+}
+
+// Permettre de valider avec Entrée
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('reponseInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            verifierReponse();
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}Méthodes d'Addition - Aram{% endblock %}
+
+{% block content %}
+<div class="methodes-section">
+    <div class="container">
+        <div class="section-header">
+            <h1 class="section-title">Les 4 Méthodes d'Aram</h1>
+            <p class="section-subtitle">Aram dit : "Je vais te montrer toutes les méthodes !" 🚀</p>
+        </div>
+
+        <div class="methodes-grid">
+            <div class="methode-card" data-method="1">
+                <div class="methode-header">
+                    <div class="methode-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h2>Complément à 10</h2>
+                    <p class="methode-subtitle">Aram dit : "Complément à 10 !" ✨</p>
+                </div>
+                <div class="methode-content">
+                    <div class="calcul-exemple">7 + 8 = ?</div>
+                    <button class="btn btn-methode" onclick="afficherMethode(1)">
+                        <i class="fas fa-play"></i> Voir la Méthode
+                    </button>
+                </div>
+            </div>
+
+            <div class="methode-card" data-method="2">
+                <div class="methode-header">
+                    <div class="methode-icon">
+                        <i class="fas fa-times"></i>
+                    </div>
+                    <h2>Double</h2>
+                    <p class="methode-subtitle">Aram dit : "Double !" 🔄</p>
+                </div>
+                <div class="methode-content">
+                    <div class="calcul-exemple">6 + 6 = ?</div>
+                    <button class="btn btn-methode" onclick="afficherMethode(2)">
+                        <i class="fas fa-play"></i> Voir la Méthode
+                    </button>
+                </div>
+            </div>
+
+            <div class="methode-card" data-method="3">
+                <div class="methode-header">
+                    <div class="methode-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h2>Décomposition</h2>
+                    <p class="methode-subtitle">Aram dit : "Décomposition !" 🧩</p>
+                </div>
+                <div class="methode-content">
+                    <div class="calcul-exemple">8 + 7 = ?</div>
+                    <button class="btn btn-methode" onclick="afficherMethode(3)">
+                        <i class="fas fa-play"></i> Voir la Méthode
+                    </button>
+                </div>
+            </div>
+
+            <div class="methode-card" data-method="4">
+                <div class="methode-header">
+                    <div class="methode-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h2>Double Supérieur</h2>
+                    <p class="methode-subtitle">Aram dit : "Double supérieur !" ⭐</p>
+                </div>
+                <div class="methode-content">
+                    <div class="calcul-exemple">9 + 6 = ?</div>
+                    <button class="btn btn-methode" onclick="afficherMethode(4)">
+                        <i class="fas fa-play"></i> Voir la Méthode
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal pour afficher la méthode -->
+        <div id="methodeModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Méthode</h2>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="aram-message">
+                        <div class="aram-avatar-small">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <p id="aramMessage">Aram dit : "..."</p>
+                    </div>
+                    <div class="calcul-display">
+                        <h3 id="calculDisplay">Calcul</h3>
+                    </div>
+                    <div class="etapes-container">
+                        <h4>Étapes :</h4>
+                        <div id="etapesList" class="etapes-list"></div>
+                    </div>
+                    <div class="resultat-container">
+                        <div class="resultat">
+                            <span id="resultatDisplay">Résultat</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" onclick="fermerModal()">
+                        <i class="fas fa-check"></i> Compris !
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function afficherMethode(methodeId) {
+    fetch(`/api/methode/${methodeId}`)
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('modalTitle').textContent = data.methode;
+            document.getElementById('aramMessage').textContent = `Aram dit : "${data.message_aram}"`;
+            document.getElementById('calculDisplay').textContent = data.calcul;
+            
+            const etapesList = document.getElementById('etapesList');
+            etapesList.innerHTML = '';
+            data.etapes.forEach(etape => {
+                const etapeDiv = document.createElement('div');
+                etapeDiv.className = 'etape';
+                etapeDiv.textContent = etape;
+                etapesList.appendChild(etapeDiv);
+            });
+            
+            document.getElementById('resultatDisplay').textContent = `= ${data.resultat}`;
+            
+            document.getElementById('methodeModal').style.display = 'block';
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+        });
+}
+
+function fermerModal() {
+    document.getElementById('methodeModal').style.display = 'none';
+}
+
+// Fermer le modal en cliquant sur X
+document.querySelector('.close').onclick = fermerModal;
+
+// Fermer le modal en cliquant à l'extérieur
+window.onclick = function(event) {
+    const modal = document.getElementById('methodeModal');
+    if (event.target == modal) {
+        fermerModal();
+    }
+}
+</script>
+{% endblock %}
