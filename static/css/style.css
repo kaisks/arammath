@@ -853,6 +853,332 @@ body {
     margin-bottom: 10px;
 }
 
+/* Styles pour la page Devoirs du jour */
+.devoirs-section {
+    padding: 40px 0;
+    min-height: 100vh;
+}
+
+.devoirs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.devoir-card {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.devoir-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.devoir-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    padding: 25px;
+    text-align: center;
+}
+
+.devoir-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.devoir-header h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    font-family: 'Fredoka One', cursive;
+}
+
+.devoir-subtitle {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.devoir-content {
+    padding: 25px;
+}
+
+.exercices-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.exercice-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: var(--bg-color);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.exercice-item:hover {
+    border-color: var(--primary-color);
+    background: var(--white);
+}
+
+.calcul {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-small:hover {
+    background: var(--secondary-color);
+    transform: scale(1.05);
+}
+
+/* Section Progression */
+.progression-section {
+    margin: 50px 0;
+    padding: 40px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: var(--border-radius);
+    color: var(--white);
+}
+
+.progression-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.progression-title {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    font-family: 'Fredoka One', cursive;
+}
+
+.progression-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-icon {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.stat-info h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: 'Fredoka One', cursive;
+}
+
+/* Section Récompenses */
+.recompenses-section {
+    margin: 50px 0;
+}
+
+.recompenses-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.recompenses-title {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    font-family: 'Fredoka One', cursive;
+    color: var(--text-color);
+}
+
+.recompenses-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+}
+
+.recompenses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.recompense-card {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.recompense-card.locked {
+    opacity: 0.6;
+    background: #f3f4f6;
+}
+
+.recompense-card:not(.locked):hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent-color);
+}
+
+.recompense-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--accent-color);
+}
+
+.recompense-card.locked .recompense-icon {
+    color: var(--text-light);
+}
+
+.recompense-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    font-family: 'Fredoka One', cursive;
+}
+
+.recompense-card p {
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    transition: width 0.5s ease;
+}
+
+/* Section Jeu dans Math */
+.jeu-section {
+    margin: 50px 0;
+    padding: 40px;
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border-radius: var(--border-radius);
+    border: 2px solid var(--primary-color);
+}
+
+.jeu-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.jeu-title {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    font-family: 'Fredoka One', cursive;
+    color: var(--text-color);
+}
+
+.jeu-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+}
+
+.jeu-content {
+    display: flex;
+    justify-content: center;
+}
+
+.jeu-card {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border: 2px solid transparent;
+    max-width: 400px;
+}
+
+.jeu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.jeu-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.jeu-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    font-family: 'Fredoka One', cursive;
+    color: var(--text-color);
+}
+
+.jeu-card p {
+    color: var(--text-light);
+    margin-bottom: 25px;
+}
+
+.btn-jeu {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+}
+
+.btn-jeu:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    color: var(--white);
+}
+
 /* Footer */
 .footer {
     background: var(--text-color);

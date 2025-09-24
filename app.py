@@ -148,6 +148,11 @@ def jeu():
     """Page du jeu avec Aram"""
     return render_template('jeu.html')
 
+@app.route('/devoirs')
+def devoirs():
+    """Page des devoirs du jour"""
+    return render_template('devoirs.html')
+
 @app.route('/api/methode/<int:methode_id>')
 def api_methode(methode_id):
     """API pour obtenir une méthode"""

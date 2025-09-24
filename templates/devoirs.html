@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+
+{% block title %}Devoirs du Jour - Aram{% endblock %}
+
+{% block content %}
+<div class="devoirs-section">
+    <div class="container">
+        <div class="section-header">
+            <h1 class="section-title">📚 Devoirs du Jour</h1>
+            <p class="section-subtitle">Aram dit : "Aujourd'hui, nous allons travailler sur..." 🎯</p>
+        </div>
+
+        <div class="devoirs-grid">
+            <!-- Devoir 1: Complément à 10 -->
+            <div class="devoir-card">
+                <div class="devoir-header">
+                    <div class="devoir-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h2>Complément à 10</h2>
+                    <p class="devoir-subtitle">Aram dit : "Complément à 10 !" ✨</p>
+                </div>
+                <div class="devoir-content">
+                    <div class="exercices-list">
+                        <div class="exercice-item">
+                            <span class="calcul">7 + 8 = ?</span>
+                            <button class="btn btn-small" onclick="afficherSolution('7+8')">Voir</button>
+                        </div>
+                        <div class="exercice-item">
+                            <span class="calcul">6 + 9 = ?</span>
+                            <button class="btn btn-small" onclick="afficherSolution('6+9')">Voir</button>
+                        </div>
+                        <div class="exercice-item">
+                            <span class="calcul">5 + 7 = ?</span>
+                            <button class="btn btn-small" onclick="afficherSolution('5+7')">Voir</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Devoir 2: Double -->
+            <div class="devoir-card">
+                <div class="devoir-header">
+                    <div class="devoir-icon">
+                        <i class="fas fa-times"></i>
+                    </div>
+                    <h2>Double</h2>
+                    <p class="devoir-subtitle">Aram dit : "Double !" 🔄</p>
+                </div>
+                <div class="devoir-content">
+                    <div class="exercices-list">
+                        <div class="exercice-item">
+                            <span class="calcul">6 + 6 = ?</span>
+                            <button class="btn btn-small" onclick="afficherSolution('6+6')">Voir</button>
+                        </div>
+                        <div class="exercice-item">
+                            <span class="calcul">4 + 4 = ?</span>
+                            <button class="btn btn-small" onclick="afficherSolution('4+4')">Voir</button>
+                        </div>
+                        <div class="exercice-item">
+                            <span class="calcul">8 + 8 = ?</span>
+                            <button class="btn btn-small" onclick="afficherSolution('8+8')">Voir</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Devoir 3: Décomposition -->
+            <div class="devoir-card">
+                <div class="devoir-header">
+                    <div class="devoir-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h2>Décomposition</h2>
+                    <p class="devoir-subtitle">Aram dit : "Décomposition !" 🧩</p>
+                </div>
+                <div class="devoir-content">
+                    <div class="exercices-list">
+                        <div class="exercice-item">
+                            <span class="calcul">7 + 3 = ?</span>
+                            <button class="btn btn-small" onclick="afficherSolution('7+3')">Voir</button>
+                        </div>
+                        <div class="exercice-item">
+                            <span class="calcul">8 + 2 = ?</span>
+                            <button class="btn btn-small" onclick="afficherSolution('8+2')">Voir</button>
+                        </div>
+                        <div class="exercice-item">
+                            <span class="calcul">9 + 1 = ?</span>
+                            <button class="btn btn-small" onclick="afficherSolution('9+1')">Voir</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Devoir 4: Double Supérieur -->
+            <div class="devoir-card">
+                <div class="devoir-header">
+                    <div class="devoir-icon">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <h2>Double Supérieur</h2>
+                    <p class="devoir-subtitle">Aram dit : "Double supérieur !" ⬆️</p>
+                </div>
+                <div class="devoir-content">
+                    <div class="exercices-list">
+                        <div class="exercice-item">
+                            <span class="calcul">9 + 6 = ?</span>
+                            <button class="btn btn-small" onclick="afficherSolution('9+6')">Voir</button>
+                        </div>
+                        <div class="exercice-item">
+                            <span class="calcul">8 + 5 = ?</span>
+                            <button class="btn btn-small" onclick="afficherSolution('8+5')">Voir</button>
+                        </div>
+                        <div class="exercice-item">
+                            <span class="calcul">7 + 4 = ?</span>
+                            <button class="btn btn-small" onclick="afficherSolution('7+4')">Voir</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Progression -->
+        <div class="progression-section">
+            <div class="progression-header">
+                <h2 class="progression-title">📊 Ta Progression</h2>
+                <p class="progression-subtitle">Aram dit : "Regarde comme tu progresses !" 🌟</p>
+            </div>
+            <div class="progression-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Exercices Réussis</h3>
+                            <div class="stat-number" id="exercicesReussis">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Points Aram</h3>
+                            <div class="stat-number" id="pointsAram">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Niveau</h3>
+                            <div class="stat-number" id="niveau">Débutant</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Récompenses -->
+        <div class="recompenses-section">
+            <div class="recompenses-header">
+                <h2 class="recompenses-title">🏆 Récompenses Aram</h2>
+                <p class="recompenses-subtitle">Aram dit : "Tu mérites des récompenses !" 🎁</p>
+            </div>
+            <div class="recompenses-content">
+                <div class="recompenses-grid">
+                    <div class="recompense-card locked">
+                        <div class="recompense-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <h3>Premier Pas</h3>
+                        <p>Réussir 5 exercices</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="recompense-card locked">
+                        <div class="recompense-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3>Champion</h3>
+                        <p>Réussir 20 exercices</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="recompense-card locked">
+                        <div class="recompense-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3>Maître Aram</h3>
+                        <p>Réussir 50 exercices</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal pour afficher les solutions -->
+<div id="solutionModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="solutionTitle">Solution</h2>
+            <span class="close">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="aram-message" id="aramMessageSolution">
+                Aram dit : "Voici la solution !" 🤖
+            </div>
+            <div class="solution-content" id="solutionContent">
+                <!-- Le contenu de la solution sera inséré ici -->
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" onclick="fermerSolutionModal()">
+                <i class="fas fa-check"></i> Compris !
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function afficherSolution(calcul) {
+    // Simuler l'affichage d'une solution
+    const solutions = {
+        '7+8': {
+            methode: 'Complément à 10',
+            etapes: [
+                'Étape 1 : Je cherche le complément de 7 à 10',
+                'Étape 2 : 7 + 3 = 10',
+                'Étape 3 : Je calcule 10 + 5 = 15',
+                'Étape 4 : 7 + 8 = 15'
+            ],
+            resultat: 15
+        },
+        '6+9': {
+            methode: 'Complément à 10',
+            etapes: [
+                'Étape 1 : Je cherche le complément de 6 à 10',
+                'Étape 2 : 6 + 4 = 10',
+                'Étape 3 : Je calcule 10 + 5 = 15',
+                'Étape 4 : 6 + 9 = 15'
+            ],
+            resultat: 15
+        },
+        '6+6': {
+            methode: 'Double',
+            etapes: [
+                'Étape 1 : J\'ai deux fois le même nombre',
+                'Étape 2 : 6 + 6 = 2 × 6',
+                'Étape 3 : 2 × 6 = 12'
+            ],
+            resultat: 12
+        }
+    };
+
+    const solution = solutions[calcul] || {
+        methode: 'Méthode',
+        etapes: ['Solution en cours...'],
+        resultat: '?'
+    };
+
+    document.getElementById('solutionTitle').textContent = `${calcul} = ${solution.resultat}`;
+    document.getElementById('aramMessageSolution').textContent = `Aram dit : "Voici la solution avec ${solution.methode} !" 🤖`;
+    
+    const etapesList = document.getElementById('solutionContent');
+    etapesList.innerHTML = `
+        <div class="solution-method">Méthode : ${solution.methode}</div>
+        <div class="solution-steps">
+            ${solution.etapes.map(etape => `<div class="step">${etape}</div>`).join('')}
+        </div>
+    `;
+
+    document.getElementById('solutionModal').style.display = 'block';
+}
+
+function fermerSolutionModal() {
+    document.getElementById('solutionModal').style.display = 'none';
+}
+
+// Fermer le modal en cliquant sur X
+document.querySelector('.close').onclick = fermerSolutionModal;
+
+// Fermer le modal en cliquant à l'extérieur
+window.onclick = function(event) {
+    const modal = document.getElementById('solutionModal');
+    if (event.target == modal) {
+        fermerSolutionModal();
+    }
+}
+
+// Charger les statistiques depuis le localStorage
+function chargerStatistiques() {
+    const exercicesReussis = localStorage.getItem('exercicesReussis') || 0;
+    const pointsAram = localStorage.getItem('pointsAram') || 0;
+    const niveau = localStorage.getItem('niveau') || 'Débutant';
+
+    document.getElementById('exercicesReussis').textContent = exercicesReussis;
+    document.getElementById('pointsAram').textContent = pointsAram;
+    document.getElementById('niveau').textContent = niveau;
+
+    // Mettre à jour les barres de progression
+    updateProgressBars();
+}
+
+function updateProgressBars() {
+    const exercicesReussis = parseInt(localStorage.getItem('exercicesReussis') || 0);
+    
+    // Premier Pas (5 exercices)
+    const progress1 = Math.min((exercicesReussis / 5) * 100, 100);
+    document.querySelector('.recompense-card:nth-child(1) .progress-fill').style.width = progress1 + '%';
+    
+    // Champion (20 exercices)
+    const progress2 = Math.min((exercicesReussis / 20) * 100, 100);
+    document.querySelector('.recompense-card:nth-child(2) .progress-fill').style.width = progress2 + '%';
+    
+    // Maître Aram (50 exercices)
+    const progress3 = Math.min((exercicesReussis / 50) * 100, 100);
+    document.querySelector('.recompense-card:nth-child(3) .progress-fill').style.width = progress3 + '%';
+
+    // Débloquer les récompenses
+    if (exercicesReussis >= 5) {
+        document.querySelector('.recompense-card:nth-child(1)').classList.remove('locked');
+    }
+    if (exercicesReussis >= 20) {
+        document.querySelector('.recompense-card:nth-child(2)').classList.remove('locked');
+    }
+    if (exercicesReussis >= 50) {
+        document.querySelector('.recompense-card:nth-child(3)').classList.remove('locked');
+    }
+}
+
+// Charger les statistiques au chargement de la page
+document.addEventListener('DOMContentLoaded', chargerStatistiques);
+</script>
+{% endblock %}
