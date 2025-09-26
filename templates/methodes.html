@@ -111,6 +111,77 @@
             </div>
         </div>
 
+        <!-- Section Tables -->
+        <div class="tables-section">
+            <div class="tables-header">
+                <h2 class="tables-title">📊 Tables d'Addition et Multiplication</h2>
+                <p class="tables-subtitle">Aram dit : "Apprends tes tables par cœur !" 🧠</p>
+            </div>
+            <div class="tables-content">
+                <div class="tables-grid">
+                    <!-- Tables d'Addition -->
+                    <div class="table-card">
+                        <div class="table-header">
+                            <div class="table-icon">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <h3>Tables d'Addition</h3>
+                            <p class="table-subtitle">Aram dit : "Addition facile !" ➕</p>
+                        </div>
+                        <div class="table-content">
+                            <div class="table-selector">
+                                <label for="additionTable">Choisis une table :</label>
+                                <select id="additionTable" onchange="afficherTableAddition()">
+                                    <option value="">Sélectionne...</option>
+                                    <option value="1">Table de 1</option>
+                                    <option value="2">Table de 2</option>
+                                    <option value="3">Table de 3</option>
+                                    <option value="4">Table de 4</option>
+                                    <option value="5">Table de 5</option>
+                                    <option value="6">Table de 6</option>
+                                    <option value="7">Table de 7</option>
+                                    <option value="8">Table de 8</option>
+                                    <option value="9">Table de 9</option>
+                                    <option value="10">Table de 10</option>
+                                </select>
+                            </div>
+                            <div id="additionTableDisplay" class="table-display"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tables de Multiplication -->
+                    <div class="table-card">
+                        <div class="table-header">
+                            <div class="table-icon">
+                                <i class="fas fa-times"></i>
+                            </div>
+                            <h3>Tables de Multiplication</h3>
+                            <p class="table-subtitle">Aram dit : "Multiplication magique !" ✖️</p>
+                        </div>
+                        <div class="table-content">
+                            <div class="table-selector">
+                                <label for="multiplicationTable">Choisis une table :</label>
+                                <select id="multiplicationTable" onchange="afficherTableMultiplication()">
+                                    <option value="">Sélectionne...</option>
+                                    <option value="1">Table de 1</option>
+                                    <option value="2">Table de 2</option>
+                                    <option value="3">Table de 3</option>
+                                    <option value="4">Table de 4</option>
+                                    <option value="5">Table de 5</option>
+                                    <option value="6">Table de 6</option>
+                                    <option value="7">Table de 7</option>
+                                    <option value="8">Table de 8</option>
+                                    <option value="9">Table de 9</option>
+                                    <option value="10">Table de 10</option>
+                                </select>
+                            </div>
+                            <div id="multiplicationTableDisplay" class="table-display"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Section Jeu -->
         <div class="jeu-section">
             <div class="jeu-header">
@@ -175,6 +246,59 @@ window.onclick = function(event) {
     if (event.target == modal) {
         fermerModal();
     }
+}
+
+// Fonctions pour les tables
+function afficherTableAddition() {
+    const select = document.getElementById('additionTable');
+    const display = document.getElementById('additionTableDisplay');
+    const tableNumber = parseInt(select.value);
+    
+    if (!tableNumber) {
+        display.innerHTML = '';
+        return;
+    }
+    
+    let tableHTML = `<div class="table-title">Table d'addition de ${tableNumber}</div>`;
+    tableHTML += '<div class="table-grid">';
+    
+    for (let i = 1; i <= 10; i++) {
+        const result = tableNumber + i;
+        tableHTML += `
+            <div class="table-item">
+                <span class="table-calculation">${tableNumber} + ${i} = ${result}</span>
+            </div>
+        `;
+    }
+    
+    tableHTML += '</div>';
+    display.innerHTML = tableHTML;
+}
+
+function afficherTableMultiplication() {
+    const select = document.getElementById('multiplicationTable');
+    const display = document.getElementById('multiplicationTableDisplay');
+    const tableNumber = parseInt(select.value);
+    
+    if (!tableNumber) {
+        display.innerHTML = '';
+        return;
+    }
+    
+    let tableHTML = `<div class="table-title">Table de multiplication de ${tableNumber}</div>`;
+    tableHTML += '<div class="table-grid">';
+    
+    for (let i = 1; i <= 10; i++) {
+        const result = tableNumber * i;
+        tableHTML += `
+            <div class="table-item">
+                <span class="table-calculation">${tableNumber} × ${i} = ${result}</span>
+            </div>
+        `;
+    }
+    
+    tableHTML += '</div>';
+    display.innerHTML = tableHTML;
 }
 </script>
 {% endblock %}
