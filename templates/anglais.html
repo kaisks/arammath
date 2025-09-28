@@ -1,0 +1,538 @@
+{% extends "base.html" %}
+
+{% block title %}Anglais avec Aram{% endblock %}
+
+{% block content %}
+<div class="anglais-section">
+    <div class="container">
+        <div class="section-header">
+            <h1 class="section-title">Anglais avec Aram</h1>
+            <p class="section-subtitle">Aram dit : "Je vais t'apprendre l'anglais avec mes méthodes spéciales !" 🇬🇧</p>
+        </div>
+
+        <div class="methodes-grid">
+            <div class="methode-card" data-method="6">
+                <div class="methode-header">
+                    <div class="methode-icon">
+                        <i class="fas fa-feather-alt"></i>
+                    </div>
+                    <h2>Poème "Learning English"</h2>
+                    <p class="methode-subtitle">Aram dit : "Récite le poème en anglais !" 🎭</p>
+                </div>
+                <div class="methode-content">
+                    <div class="calcul-exemple">"Ma très chère petite Maman"</div>
+                    <button class="btn btn-methode" onclick="afficherMethodeAnglais(6)">
+                        <i class="fas fa-play"></i> Voir le Poème
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Leçons Anglais -->
+        <div class="lecons-section">
+            <div class="lecons-header">
+                <h2 class="lecons-title">📚 Leçons d'Anglais Illustrées</h2>
+                <p class="lecons-subtitle">Aram dit : "Apprends l'anglais avec mes leçons interactives !" 🎓</p>
+            </div>
+            <div class="lecons-content">
+                <div class="lecons-grid">
+                    <div class="lecon-card" data-lecon="LW">
+                        <div class="lecon-header">
+                            <div class="lecon-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <h3>Leçon LW</h3>
+                            <p class="lecon-subtitle">Aram dit : "Regarde la vidéo !" 🎬</p>
+                        </div>
+                        <div class="lecon-content">
+                            <div class="lecon-exemple">Vidéo d'apprentissage</div>
+                            <button class="btn btn-lecon" onclick="ouvrirLeconAnglais('LW')">
+                                <i class="fas fa-play"></i> Voir la Leçon
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lecon-card" data-lecon="LL">
+                        <div class="lecon-header">
+                            <div class="lecon-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <h3>Leçon LL</h3>
+                            <p class="lecon-subtitle">Aram dit : "Regarde la vidéo !" 🎬</p>
+                        </div>
+                        <div class="lecon-content">
+                            <div class="lecon-exemple">Vidéo d'apprentissage</div>
+                            <button class="btn btn-lecon" onclick="ouvrirLeconAnglais('LL')">
+                                <i class="fas fa-play"></i> Voir la Leçon
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lecon-card" data-lecon="LR">
+                        <div class="lecon-header">
+                            <div class="lecon-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <h3>Leçon LR</h3>
+                            <p class="lecon-subtitle">Aram dit : "Regarde la vidéo !" 🎬</p>
+                        </div>
+                        <div class="lecon-content">
+                            <div class="lecon-exemple">Vidéo d'apprentissage</div>
+                            <button class="btn btn-lecon" onclick="ouvrirLeconAnglais('LR')">
+                                <i class="fas fa-play"></i> Voir la Leçon
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lecon-card" data-lecon="LP">
+                        <div class="lecon-header">
+                            <div class="lecon-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <h3>Leçon LP</h3>
+                            <p class="lecon-subtitle">Aram dit : "Regarde la vidéo !" 🎬</p>
+                        </div>
+                        <div class="lecon-content">
+                            <div class="lecon-exemple">Vidéo d'apprentissage</div>
+                            <button class="btn btn-lecon" onclick="ouvrirLeconAnglais('LP')">
+                                <i class="fas fa-play"></i> Voir la Leçon
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lecon-card" data-lecon="LHF">
+                        <div class="lecon-header">
+                            <div class="lecon-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <h3>Leçon LHF</h3>
+                            <p class="lecon-subtitle">Aram dit : "Regarde la vidéo !" 🎬</p>
+                        </div>
+                        <div class="lecon-content">
+                            <div class="lecon-exemple">Vidéo d'apprentissage</div>
+                            <button class="btn btn-lecon" onclick="ouvrirLeconAnglais('LHF')">
+                                <i class="fas fa-play"></i> Voir la Leçon
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Jeu Anglais -->
+        <div class="jeu-section">
+            <div class="jeu-header">
+                <h2 class="jeu-title">🎮 Jouer avec Aram en Anglais</h2>
+                <p class="jeu-subtitle">Aram dit : "Maintenant, jouons avec l'anglais !" 🎯</p>
+            </div>
+            <div class="jeu-content">
+                <div class="jeu-card">
+                    <div class="jeu-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Exercices d'Anglais</h3>
+                    <p>Pratique le vocabulaire anglais avec des exercices amusants !</p>
+                    <button class="btn btn-jeu" onclick="commencerJeuAnglais()">
+                        <i class="fas fa-play"></i> Commencer le Jeu
+                    </button>
+                </div>
+                
+                <div class="jeu-card poeme-card">
+                    <div class="jeu-icon">
+                        <i class="fas fa-stopwatch"></i>
+                    </div>
+                    <h3>Jeu Chrono Poème</h3>
+                    <p>Récite le poème "Learning English" le plus rapidement possible !</p>
+                    <button class="btn btn-jeu poeme-btn" onclick="commencerJeuChronoPoemeAnglais()">
+                        <i class="fas fa-stopwatch"></i> Défi Chrono
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Aram Résout -->
+        <div id="aramResoutSection" class="aram-resout-section" style="display: none;">
+            <div class="aram-resout-header">
+                <div class="aram-resout-title">
+                    <h2 id="aramResoutTitle">Aram Résout</h2>
+                    <p id="aramResoutSubtitle">Aram dit : "Je vais t'expliquer !"</p>
+                </div>
+                <button class="btn btn-close" onclick="fermerAramResout()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="aram-resout-content">
+                <div id="aramResoutContent">
+                    <!-- Le contenu sera ajouté dynamiquement -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Leçon Détaillée -->
+        <div id="leconDetailSection" class="lecon-detail-section" style="display: none;">
+            <div class="lecon-detail-header">
+                <div class="lecon-number-display">
+                    <span id="leconNumber">8</span>
+                </div>
+                <div class="lecon-detail-title">
+                    <h2 id="leconDetailTitle">Leçon 8: Le Verbe</h2>
+                    <p id="leconDetailSubtitle">Aram dit : "Le verbe exprime une action !"</p>
+                </div>
+                <button class="btn btn-close" onclick="fermerLecon()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="lecon-detail-content">
+                <div id="leconDetailContent">
+                    <!-- Le contenu sera ajouté dynamiquement -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Variables pour l'anglais
+let methodeAnglaisActuelle = 6;
+let scoreAnglais = 0;
+let nbExercicesAnglais = 0;
+
+// Fonction pour afficher la méthode anglaise (poème)
+function afficherMethodeAnglais(methodeId) {
+    if (methodeId === 6) {
+        const poemeAnglais = `🇬🇧 LEARNING ENGLISH 🇬🇧
+
+Ma très chère petite Maman
+Ne t'étonne pas si maintenant
+Je dis Hello le matin
+Et Goodnight en me couchant
+En classe, I'm learning English
+Je sais dire Dog, Cat, Bird, Fish
+Et tu aimeras, j'en suis sûr(e)
+Mon petit accent British
+
+📚 Vocabulaire du poème :
+Anglais → Français
+
+Hello → Bonjour
+Goodnight → Bonne nuit
+I'm learning English → J'apprends l'anglais
+Dog → Chien
+Cat → Chat
+Bird → Oiseau
+Fish → Poisson
+British → Britannique`;
+
+        document.getElementById('aramResoutTitle').textContent = '🎭 Poème "Learning English" 🎭';
+        document.getElementById('aramResoutSubtitle').textContent = 'Aram dit : "Récite le magnifique poème en anglais !"';
+        document.getElementById('aramResoutContent').innerHTML = `
+            <div class="poeme-display">
+                <pre class="poeme-text">${poemeAnglais}</pre>
+            </div>
+        `;
+        document.getElementById('aramResoutSection').style.display = 'block';
+    }
+}
+
+// Fonction pour ouvrir une leçon d'anglais
+function ouvrirLeconAnglais(leconId) {
+    const leconData = getLeconDataAnglais(leconId);
+    
+    document.getElementById('leconNumber').textContent = leconData.number;
+    document.getElementById('leconDetailTitle').textContent = leconData.title;
+    document.getElementById('leconDetailSubtitle').textContent = `Aram dit : "${leconData.subtitle}"`;
+    
+    document.getElementById('leconDetailContent').innerHTML = leconData.content;
+    
+    document.getElementById('leconDetailSection').style.display = 'block';
+    
+    // Scroll vers la section
+    document.getElementById('leconDetailSection').scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'start' 
+    });
+}
+
+function getLeconDataAnglais(leconId) {
+    const lecons = {
+        'LW': {
+            number: 'LW',
+            title: "🎬 Leçon LW",
+            subtitle: "Regarde la vidéo d'apprentissage !",
+            content: `
+                <div class="video-lesson">
+                    <h3>🎬 Vidéo d'Apprentissage LW</h3>
+                    <p>Clique sur le lien pour regarder la vidéo :</p>
+                    <a href="https://ponytail.fr/LW-LE/" target="_blank" class="video-link">
+                        <i class="fas fa-play-circle"></i> Regarder la Vidéo LW
+                    </a>
+                </div>
+            `
+        },
+        'LL': {
+            number: 'LL',
+            title: "🎬 Leçon LL",
+            subtitle: "Regarde la vidéo d'apprentissage !",
+            content: `
+                <div class="video-lesson">
+                    <h3>🎬 Vidéo d'Apprentissage LL</h3>
+                    <p>Clique sur le lien pour regarder la vidéo :</p>
+                    <a href="https://ponytail.fr/LL-LE/" target="_blank" class="video-link">
+                        <i class="fas fa-play-circle"></i> Regarder la Vidéo LL
+                    </a>
+                </div>
+            `
+        },
+        'LR': {
+            number: 'LR',
+            title: "🎬 Leçon LR",
+            subtitle: "Regarde la vidéo d'apprentissage !",
+            content: `
+                <div class="video-lesson">
+                    <h3>🎬 Vidéo d'Apprentissage LR</h3>
+                    <p>Clique sur le lien pour regarder la vidéo :</p>
+                    <a href="https://ponytail.fr/LR-LE/" target="_blank" class="video-link">
+                        <i class="fas fa-play-circle"></i> Regarder la Vidéo LR
+                    </a>
+                </div>
+            `
+        },
+        'LP': {
+            number: 'LP',
+            title: "🎬 Leçon LP",
+            subtitle: "Regarde la vidéo d'apprentissage !",
+            content: `
+                <div class="video-lesson">
+                    <h3>🎬 Vidéo d'Apprentissage LP</h3>
+                    <p>Clique sur le lien pour regarder la vidéo :</p>
+                    <a href="https://ponytail.fr/LP-LE/" target="_blank" class="video-link">
+                        <i class="fas fa-play-circle"></i> Regarder la Vidéo LP
+                    </a>
+                </div>
+            `
+        },
+        'LHF': {
+            number: 'LHF',
+            title: "🎬 Leçon LHF",
+            subtitle: "Regarde la vidéo d'apprentissage !",
+            content: `
+                <div class="video-lesson">
+                    <h3>🎬 Vidéo d'Apprentissage LHF</h3>
+                    <p>Clique sur le lien pour regarder la vidéo :</p>
+                    <a href="https://ponytail.fr/LHF-LE/" target="_blank" class="video-link">
+                        <i class="fas fa-play-circle"></i> Regarder la Vidéo LHF
+                    </a>
+                </div>
+            `
+        }
+    };
+    
+    return lecons[leconId] || lecons['LW'];
+}
+
+// Fonction pour commencer le jeu d'anglais
+function commencerJeuAnglais() {
+    // Pour l'instant, on redirige vers le poème
+    afficherMethodeAnglais(6);
+}
+
+// Fonction pour commencer le jeu chrono poème anglais
+function commencerJeuChronoPoemeAnglais() {
+    // Créer la section de jeu chrono pour l'anglais
+    creerSectionJeuChronoAnglais();
+}
+
+function creerSectionJeuChronoAnglais() {
+    // Supprimer l'ancienne section si elle existe
+    const ancienneSection = document.getElementById('jeuChronoAnglaisSection');
+    if (ancienneSection) {
+        ancienneSection.remove();
+    }
+    
+    // Créer la nouvelle section
+    const sectionJeu = document.createElement('div');
+    sectionJeu.id = 'jeuChronoAnglaisSection';
+    sectionJeu.className = 'jeu-chrono-anglais';
+    sectionJeu.innerHTML = `
+        <div class="jeu-header">
+            <h2 class="jeu-title">⏱️ Défi Chrono Poème Anglais</h2>
+            <p class="jeu-subtitle">Aram dit : "Récite le poème 'Learning English' le plus vite possible !" 🏃‍♂️</p>
+        </div>
+        
+        <div class="chrono-controls">
+            <div class="chrono-timer">
+                <div class="timer-display">
+                    <i class="fas fa-stopwatch"></i>
+                    <span id="chronoTimerAnglais">00:00</span>
+                </div>
+                <div class="timer-status">
+                    <span id="timerStatusAnglais">Prêt à commencer !</span>
+                </div>
+            </div>
+            
+            <div class="chrono-buttons">
+                <button class="btn btn-success" onclick="demarrerChronoAnglais()" id="btnDemarrerAnglais">
+                    <i class="fas fa-play"></i> Démarrer
+                </button>
+                <button class="btn btn-warning" onclick="arreterChronoAnglais()" id="btnArreterAnglais" disabled>
+                    <i class="fas fa-pause"></i> Arrêter
+                </button>
+                <button class="btn btn-danger" onclick="arreterJeuChronoAnglais()">
+                    <i class="fas fa-stop"></i> Quitter
+                </button>
+            </div>
+        </div>
+
+        <div class="poeme-chrono-display">
+            <div class="poeme-title-chrono">
+                <h3>🇬🇧 LEARNING ENGLISH 🇬🇧</h3>
+            </div>
+            <div class="poeme-vers-chrono">
+                <div class="vers-ligne" data-vers="1">Ma très chère petite Maman</div>
+                <div class="vers-ligne" data-vers="2">Ne t'étonne pas si maintenant</div>
+                <div class="vers-ligne" data-vers="3">Je dis Hello le matin</div>
+                <div class="vers-ligne" data-vers="4">Et Goodnight en me couchant</div>
+                <div class="vers-ligne" data-vers="5"></div>
+                <div class="vers-ligne" data-vers="6">En classe, I'm learning English</div>
+                <div class="vers-ligne" data-vers="7">Je sais dire Dog, Cat, Bird, Fish</div>
+                <div class="vers-ligne" data-vers="8">Et tu aimeras, j'en suis sûr(e)</div>
+                <div class="vers-ligne" data-vers="9">Mon petit accent British</div>
+            </div>
+        </div>
+
+        <div class="chrono-results" id="chronoResultsAnglais" style="display: none;">
+            <div class="results-content">
+                <h3>🏆 Résultats du Défi !</h3>
+                <div class="result-item">
+                    <i class="fas fa-stopwatch"></i>
+                    <span>Temps : <span id="tempsFinalAnglais">00:00</span></span>
+                </div>
+                <div class="result-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>Niveau : <span id="niveauFinalAnglais">Débutant</span></span>
+                </div>
+                <div class="result-item">
+                    <i class="fas fa-star"></i>
+                    <span>Score : <span id="scoreFinalAnglais">0</span> points</span>
+                </div>
+                <div class="aram-message-chrono">
+                    <div class="aram-avatar-small">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <p id="messageChronoAnglais">Aram dit : "Bravo !"</p>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Ajouter la section après la section des leçons
+    const leconsSection = document.querySelector('.lecons-section');
+    leconsSection.parentNode.insertBefore(sectionJeu, leconsSection.nextSibling);
+    
+    // Initialiser le chrono
+    resetChronoAnglais();
+}
+
+// Variables pour le chrono anglais
+let chronoAnglaisInterval = null;
+let tempsAnglais = 0;
+let chronoAnglaisDemarre = false;
+
+function demarrerChronoAnglais() {
+    if (!chronoAnglaisDemarre) {
+        chronoAnglaisDemarre = true;
+        chronoAnglaisInterval = setInterval(() => {
+            tempsAnglais++;
+            const minutes = Math.floor(tempsAnglais / 60);
+            const secondes = tempsAnglais % 60;
+            document.getElementById('chronoTimerAnglais').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${secondes.toString().padStart(2, '0')}`;
+        }, 1000);
+        
+        document.getElementById('btnDemarrerAnglais').disabled = true;
+        document.getElementById('btnArreterAnglais').disabled = false;
+        document.getElementById('timerStatusAnglais').textContent = 'En cours...';
+    }
+}
+
+function arreterChronoAnglais() {
+    if (chronoAnglaisDemarre) {
+        clearInterval(chronoAnglaisInterval);
+        chronoAnglaisDemarre = false;
+        
+        // Calculer le score
+        const score = calculerScoreAnglais(tempsAnglais);
+        const niveau = determinerNiveauAnglais(tempsAnglais);
+        
+        // Afficher les résultats
+        document.getElementById('tempsFinalAnglais').textContent = 
+            document.getElementById('chronoTimerAnglais').textContent;
+        document.getElementById('scoreFinalAnglais').textContent = score;
+        document.getElementById('niveauFinalAnglais').textContent = niveau;
+        document.getElementById('messageChronoAnglais').textContent = 
+            `Aram dit : "Excellent ! Tu as récité le poème en ${document.getElementById('chronoTimerAnglais').textContent} ! 🎉"`;
+        
+        document.getElementById('chronoResultsAnglais').style.display = 'block';
+        
+        document.getElementById('btnDemarrerAnglais').disabled = false;
+        document.getElementById('btnArreterAnglais').disabled = true;
+        document.getElementById('timerStatusAnglais').textContent = 'Terminé !';
+    }
+}
+
+function arreterJeuChronoAnglais() {
+    const sectionJeu = document.getElementById('jeuChronoAnglaisSection');
+    if (sectionJeu) {
+        sectionJeu.remove();
+    }
+    resetChronoAnglais();
+}
+
+function resetChronoAnglais() {
+    if (chronoAnglaisInterval) {
+        clearInterval(chronoAnglaisInterval);
+    }
+    tempsAnglais = 0;
+    chronoAnglaisDemarre = false;
+    document.getElementById('chronoTimerAnglais').textContent = '00:00';
+    document.getElementById('timerStatusAnglais').textContent = 'Prêt à commencer !';
+    document.getElementById('btnDemarrerAnglais').disabled = false;
+    document.getElementById('btnArreterAnglais').disabled = true;
+    document.getElementById('chronoResultsAnglais').style.display = 'none';
+}
+
+function calculerScoreAnglais(temps) {
+    if (temps <= 30) return 100;
+    if (temps <= 60) return 80;
+    if (temps <= 90) return 60;
+    if (temps <= 120) return 40;
+    return 20;
+}
+
+function determinerNiveauAnglais(temps) {
+    if (temps <= 30) return 'Expert';
+    if (temps <= 60) return 'Avancé';
+    if (temps <= 90) return 'Intermédiaire';
+    if (temps <= 120) return 'Débutant';
+    return 'Apprenti';
+}
+
+function fermerAramResout() {
+    document.getElementById('aramResoutSection').style.display = 'none';
+}
+
+function fermerLecon() {
+    document.getElementById('leconDetailSection').style.display = 'none';
+}
+
+// Permettre de fermer avec la touche Échap
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        fermerAramResout();
+        fermerLecon();
+    }
+});
+</script>
+{% endblock %}

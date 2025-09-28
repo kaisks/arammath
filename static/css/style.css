@@ -1404,3 +1404,2111 @@ body {
         font-size: 2rem;
     }
 }
+
+/* Styles pour la section Français */
+.francais-section {
+    padding: 40px 0;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    min-height: 100vh;
+}
+
+.francais-section .section-title {
+    color: #1e40af;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.francais-section .section-subtitle {
+    color: #3b82f6;
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+/* Styles spécifiques pour les cartes de français */
+.francais-section .methode-card {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border: 2px solid #3b82f6;
+    transition: all 0.3s ease;
+}
+
+.francais-section .methode-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(59, 130, 246, 0.3);
+    border-color: #1d4ed8;
+}
+
+.francais-section .methode-icon {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+}
+
+.francais-section .calcul-exemple {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid #3b82f6;
+    color: #1e40af;
+    font-weight: 600;
+}
+
+.francais-section .btn-methode {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    border: none;
+}
+
+.francais-section .btn-methode:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+    transform: translateY(-2px);
+}
+
+/* Styles pour le jeu de français */
+.jeu-interactif {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 30px;
+    border: 2px solid #3b82f6;
+}
+
+.jeu-interactif .jeu-title {
+    color: #1e40af;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.jeu-interactif .jeu-subtitle {
+    color: #3b82f6;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.jeu-interactif .score-display {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid #3b82f6;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.jeu-interactif .score-item {
+    color: #1e40af;
+    font-weight: 600;
+}
+
+.jeu-interactif .question-display {
+    background: white;
+    border: 2px solid #3b82f6;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.jeu-interactif .question-content h3 {
+    color: #1e40af;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.jeu-interactif .reponse-input {
+    border: 2px solid #3b82f6;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 1rem;
+    color: #1e40af;
+    background: #f8fafc;
+}
+
+.jeu-interactif .reponse-input:focus {
+    outline: none;
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.jeu-interactif .btn-primary {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.jeu-interactif .btn-primary:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+    transform: translateY(-2px);
+}
+
+.jeu-interactif .btn-secondary {
+    background: linear-gradient(135deg, #6b7280, #4b5563);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.jeu-interactif .btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.jeu-interactif .btn-danger:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    transform: translateY(-2px);
+}
+
+/* Styles pour le feedback français */
+.feedback-area {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border: 2px solid #3b82f6;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.feedback-area .aram-message {
+    color: #1e40af;
+    font-weight: 600;
+}
+
+/* Styles pour la section Aram Résout intégrée */
+.aram-resout-section {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border: 2px solid #3b82f6;
+    border-radius: 20px;
+    margin: 30px 0;
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.1);
+    overflow: hidden;
+}
+
+.aram-resout-header {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+}
+
+.aram-resout-header .aram-avatar {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.aram-resout-title {
+    flex: 1;
+}
+
+.aram-resout-title h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.aram-resout-title p {
+    margin: 5px 0 0 0;
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+.btn-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.btn-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: scale(1.1);
+}
+
+.aram-resout-content {
+    padding: 30px;
+}
+
+.aram-resout-content .aram-message {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid #3b82f6;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.aram-resout-content .aram-avatar-small {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.aram-resout-content .aram-message p {
+    margin: 0;
+    color: #1e40af;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.exercice-display {
+    background: white;
+    border: 2px solid #3b82f6;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.exercice-display h3 {
+    color: #1e40af;
+    font-size: 1.3rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+.etapes-container {
+    margin-bottom: 25px;
+}
+
+.etapes-container h4 {
+    color: #1e40af;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.etapes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.etape {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid #3b82f6;
+    border-radius: 10px;
+    padding: 15px 20px;
+    color: #1e40af;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.etape:hover {
+    background: rgba(59, 130, 246, 0.15);
+    transform: translateX(5px);
+}
+
+.resultat-container {
+    text-align: center;
+}
+
+.resultat {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    display: inline-block;
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+}
+
+.aram-resout-footer {
+    background: #f8fafc;
+    padding: 20px 30px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.aram-resout-footer .btn-primary {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 30px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+}
+
+.aram-resout-footer .btn-primary:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* Animation d'apparition */
+.aram-resout-section {
+    animation: slideInFromTop 0.5s ease-out;
+}
+
+@keyframes slideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Styles spéciaux pour le poème */
+.poeme-display {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 3px solid #f59e0b;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 20px 0;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.poeme-display::before {
+    content: '🎭';
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px;
+    opacity: 0.3;
+}
+
+.poeme-display::after {
+    content: '📚';
+    position: absolute;
+    bottom: 15px;
+    left: 20px;
+    font-size: 24px;
+    opacity: 0.3;
+}
+
+.poeme-title {
+    color: #92400e;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 4px rgba(146, 64, 14, 0.1);
+    font-family: 'Fredoka One', cursive;
+}
+
+.poeme-vers {
+    color: #92400e;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin: 15px 0;
+    font-weight: 500;
+    font-style: italic;
+    text-shadow: 1px 1px 2px rgba(146, 64, 14, 0.1);
+}
+
+.poeme-vers:first-of-type {
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #b45309;
+}
+
+.poeme-signature {
+    color: #b45309;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+/* Animation pour les vers du poème */
+.poeme-vers {
+    animation: fadeInUp 0.6s ease-out;
+    animation-fill-mode: both;
+}
+
+.poeme-vers:nth-child(1) { animation-delay: 0.1s; }
+.poeme-vers:nth-child(2) { animation-delay: 0.2s; }
+.poeme-vers:nth-child(3) { animation-delay: 0.3s; }
+.poeme-vers:nth-child(4) { animation-delay: 0.4s; }
+.poeme-vers:nth-child(5) { animation-delay: 0.5s; }
+.poeme-vers:nth-child(6) { animation-delay: 0.6s; }
+.poeme-vers:nth-child(7) { animation-delay: 0.7s; }
+.poeme-vers:nth-child(8) { animation-delay: 0.8s; }
+.poeme-vers:nth-child(9) { animation-delay: 0.9s; }
+.poeme-vers:nth-child(10) { animation-delay: 1.0s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Styles pour l'affichage du poème dans la section Aram Résout */
+.aram-resout-section .resultat {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    color: #92400e;
+    border: 3px solid #f59e0b;
+    padding: 30px;
+    border-radius: 20px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    text-align: left;
+    white-space: pre-line;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.2);
+    font-family: 'Open Sans', sans-serif;
+    position: relative;
+}
+
+.aram-resout-section .resultat::before {
+    content: '🎭';
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 20px;
+    opacity: 0.4;
+}
+
+.aram-resout-section .resultat::after {
+    content: '📚';
+    position: absolute;
+    bottom: 15px;
+    left: 20px;
+    font-size: 20px;
+    opacity: 0.4;
+}
+
+/* Styles pour le jeu chrono poème */
+.jeu-chrono-poeme {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border: 2px solid #3b82f6;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 30px 0;
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.1);
+}
+
+.jeu-chrono-poeme .jeu-title {
+    color: #1e40af;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.jeu-chrono-poeme .jeu-subtitle {
+    color: #3b82f6;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.chrono-controls {
+    background: white;
+    border: 2px solid #3b82f6;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.chrono-timer {
+    margin-bottom: 20px;
+}
+
+.timer-display {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+    font-size: 2rem;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+}
+
+.timer-display i {
+    margin-right: 10px;
+    font-size: 1.5rem;
+}
+
+.timer-status {
+    color: #1e40af;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.chrono-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.chrono-buttons .btn {
+    padding: 12px 25px;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.chrono-buttons .btn-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+}
+
+.chrono-buttons .btn-success:hover:not(:disabled) {
+    background: linear-gradient(135deg, #059669, #047857);
+    transform: translateY(-2px);
+}
+
+.chrono-buttons .btn-warning {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    border: none;
+}
+
+.chrono-buttons .btn-warning:hover:not(:disabled) {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    transform: translateY(-2px);
+}
+
+.chrono-buttons .btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    border: none;
+}
+
+.chrono-buttons .btn-danger:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    transform: translateY(-2px);
+}
+
+.chrono-buttons .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.poeme-chrono-display {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 3px solid #f59e0b;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.2);
+}
+
+.poeme-title-chrono h3 {
+    color: #92400e;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 4px rgba(146, 64, 14, 0.1);
+    font-family: 'Fredoka One', cursive;
+}
+
+.poeme-vers-chrono {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vers-ligne {
+    color: #92400e;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    font-weight: 500;
+    font-style: italic;
+    padding: 8px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    min-height: 25px;
+}
+
+.vers-ligne:hover {
+    background: rgba(146, 64, 14, 0.1);
+    transform: translateX(5px);
+}
+
+.chrono-results {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border: 2px solid #3b82f6;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.1);
+}
+
+.results-content h3 {
+    color: #1e40af;
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+}
+
+.result-item {
+    background: white;
+    border: 1px solid #3b82f6;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #1e40af;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.result-item i {
+    color: #3b82f6;
+    font-size: 1.2rem;
+}
+
+.aram-message-chrono {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid #3b82f6;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: center;
+}
+
+.aram-message-chrono .aram-avatar-small {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.aram-message-chrono p {
+    margin: 0;
+    color: #1e40af;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Styles pour les leçons français */
+.lecons-section {
+    padding: 40px 0;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    margin: 30px 0;
+}
+
+.lecons-section .lecons-title {
+    color: #1e40af;
+    text-align: center;
+    margin-bottom: 10px;
+    font-family: 'Fredoka One', cursive;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.lecons-section .lecons-subtitle {
+    color: #3b82f6;
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+.lecons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 30px 0;
+}
+
+.lecon-card {
+    background: white;
+    border: 3px solid #3b82f6;
+    border-radius: 20px;
+    padding: 25px;
+    position: relative;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.lecon-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.lecon-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.lecon-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    color: white;
+    font-size: 24px;
+}
+
+.lecon-card h3 {
+    color: #1e40af;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.lecon-subtitle {
+    color: #3b82f6;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.lecon-exemple {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid #3b82f6;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 20px;
+    color: #1e40af;
+    font-weight: 600;
+    text-align: center;
+}
+
+.btn-lecon {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.btn-lecon:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+    transform: translateY(-2px);
+}
+
+/* Styles pour la section leçon détaillée */
+.lecon-detail-section {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border: 2px solid #3b82f6;
+    border-radius: 20px;
+    margin: 30px 0;
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.1);
+    overflow: hidden;
+}
+
+/* Styles pour le jeu des leçons */
+.jeu-lecon-section {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border: 2px solid #0ea5e9;
+    border-radius: 20px;
+    margin: 30px 0;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(14, 165, 233, 0.1);
+}
+
+.jeu-lecon-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.jeu-lecon-title {
+    color: #0c4a6e;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+}
+
+.jeu-lecon-subtitle {
+    color: #0369a1;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.lecon-game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.lecon-game-card {
+    background: white;
+    border: 2px solid #0ea5e9;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(14, 165, 233, 0.1);
+    transition: all 0.3s ease;
+}
+
+.lecon-game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(14, 165, 233, 0.2);
+}
+
+.lecon-game-header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.lecon-game-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.lecon-game-card h3 {
+    color: #0c4a6e;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0 0 5px 0;
+}
+
+.lecon-game-subtitle {
+    color: #0369a1;
+    font-size: 0.9rem;
+    margin: 0 0 15px 0;
+}
+
+.lecon-game-content {
+    text-align: center;
+}
+
+.lecon-game-exemple {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 15px;
+    color: #0c4a6e;
+    font-style: italic;
+}
+
+.btn-lecon-game {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-lecon-game:hover {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(14, 165, 233, 0.3);
+}
+
+/* Styles pour le jeu interactif des leçons */
+.jeu-lecon-interactif {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 20px;
+    margin: 30px 0;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.1);
+}
+
+.jeu-lecon-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.score-display {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.score-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid #f59e0b;
+}
+
+.score-item i {
+    color: #f59e0b;
+}
+
+.score-item span {
+    color: #92400e;
+    font-weight: 600;
+}
+
+.jeu-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.question-area {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.question-display {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.aram-avatar {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.question-content {
+    flex: 1;
+}
+
+.question-content h3 {
+    color: #92400e;
+    font-size: 1.2rem;
+    margin: 0 0 15px 0;
+    line-height: 1.4;
+}
+
+.reponse-area {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.reponse-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 15px;
+    border: 2px solid #f59e0b;
+    border-radius: 25px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.reponse-input:focus {
+    border-color: #d97706;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.feedback-area {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.aram-message {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.aram-avatar-small {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.aram-message p {
+    color: #92400e;
+    font-size: 1rem;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Responsive pour le jeu des leçons */
+@media (max-width: 768px) {
+    .lecon-game-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .jeu-lecon-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .score-display {
+        justify-content: center;
+    }
+    
+    .question-display {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .reponse-area {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .reponse-input {
+        min-width: auto;
+    }
+}
+
+/* Styles pour la section Anglais */
+.anglais-section {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 20px;
+    margin: 30px 0;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.1);
+}
+
+.anglais-section .section-title {
+    color: #92400e;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    text-align: center;
+}
+
+.anglais-section .section-subtitle {
+    color: #b45309;
+    font-size: 1.2rem;
+    margin: 0 0 30px 0;
+    text-align: center;
+}
+
+/* Styles pour les cartes de méthodes anglaises */
+.anglais-section .methode-card {
+    background: white;
+    border: 2px solid #f59e0b;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(245, 158, 11, 0.1);
+    transition: all 0.3s ease;
+}
+
+.anglais-section .methode-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.2);
+}
+
+.anglais-section .methode-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.anglais-section .methode-card h2 {
+    color: #92400e;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+    text-align: center;
+}
+
+.anglais-section .methode-subtitle {
+    color: #b45309;
+    font-size: 1rem;
+    margin: 0 0 20px 0;
+    text-align: center;
+}
+
+.anglais-section .calcul-exemple {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    color: #92400e;
+    font-style: italic;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.anglais-section .btn-methode {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.anglais-section .btn-methode:hover {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+}
+
+/* Styles pour les leçons d'anglais */
+.anglais-section .lecon-card {
+    background: white;
+    border: 2px solid #f59e0b;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(245, 158, 11, 0.1);
+    transition: all 0.3s ease;
+}
+
+.anglais-section .lecon-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.2);
+}
+
+.anglais-section .lecon-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.anglais-section .lecon-card h3 {
+    color: #92400e;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+    text-align: center;
+}
+
+.anglais-section .lecon-subtitle {
+    color: #b45309;
+    font-size: 0.9rem;
+    margin: 0 0 15px 0;
+    text-align: center;
+}
+
+.anglais-section .lecon-exemple {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 15px;
+    color: #92400e;
+    font-style: italic;
+    text-align: center;
+}
+
+.anglais-section .btn-lecon {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.anglais-section .btn-lecon:hover {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+}
+
+/* Styles pour les jeux d'anglais */
+.anglais-section .jeu-card {
+    background: white;
+    border: 2px solid #f59e0b;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(245, 158, 11, 0.1);
+    transition: all 0.3s ease;
+}
+
+.anglais-section .jeu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.2);
+}
+
+.anglais-section .jeu-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.anglais-section .jeu-card h3 {
+    color: #92400e;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+    text-align: center;
+}
+
+.anglais-section .jeu-card p {
+    color: #b45309;
+    font-size: 1rem;
+    margin: 0 0 20px 0;
+    text-align: center;
+}
+
+.anglais-section .btn-jeu {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.anglais-section .btn-jeu:hover {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+}
+
+/* Styles pour les vidéos d'anglais */
+.video-lesson {
+    text-align: center;
+    padding: 20px;
+}
+
+.video-lesson h3 {
+    color: #92400e;
+    font-size: 1.5rem;
+    margin: 0 0 15px 0;
+}
+
+.video-lesson p {
+    color: #b45309;
+    font-size: 1.1rem;
+    margin: 0 0 20px 0;
+}
+
+.video-link {
+    display: inline-block;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(245, 158, 11, 0.2);
+}
+
+.video-link:hover {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+.video-link i {
+    margin-right: 8px;
+    font-size: 1.2rem;
+}
+
+/* Styles pour le jeu chrono anglais */
+.jeu-chrono-anglais {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 20px;
+    margin: 30px 0;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.1);
+}
+
+.jeu-chrono-anglais .jeu-title {
+    color: #92400e;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    text-align: center;
+}
+
+.jeu-chrono-anglais .jeu-subtitle {
+    color: #b45309;
+    font-size: 1.1rem;
+    margin: 0 0 30px 0;
+    text-align: center;
+}
+
+.jeu-chrono-anglais .chrono-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.jeu-chrono-anglais .chrono-timer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.jeu-chrono-anglais .timer-display {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 25px;
+    border: 2px solid #f59e0b;
+    box-shadow: 0 5px 15px rgba(245, 158, 11, 0.1);
+}
+
+.jeu-chrono-anglais .timer-display i {
+    color: #f59e0b;
+    font-size: 1.5rem;
+}
+
+.jeu-chrono-anglais .timer-display span {
+    color: #92400e;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.jeu-chrono-anglais .timer-status {
+    color: #b45309;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.jeu-chrono-anglais .chrono-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.jeu-chrono-anglais .btn {
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.jeu-chrono-anglais .btn-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+}
+
+.jeu-chrono-anglais .btn-warning {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+}
+
+.jeu-chrono-anglais .btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+}
+
+.jeu-chrono-anglais .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.jeu-chrono-anglais .poeme-chrono-display {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.jeu-chrono-anglais .poeme-title-chrono h3 {
+    color: #92400e;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0 0 20px 0;
+    text-align: center;
+}
+
+.jeu-chrono-anglais .poeme-vers-chrono {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.jeu-chrono-anglais .vers-ligne {
+    color: #b45309;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 8px 0;
+    text-align: center;
+    border-bottom: 1px solid #fef3c7;
+}
+
+.jeu-chrono-anglais .vers-ligne:last-child {
+    border-bottom: none;
+}
+
+.jeu-chrono-anglais .chrono-results {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.jeu-chrono-anglais .results-content h3 {
+    color: #92400e;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 20px 0;
+    text-align: center;
+}
+
+.jeu-chrono-anglais .result-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #fef3c7;
+    border-radius: 10px;
+    border: 1px solid #f59e0b;
+}
+
+.jeu-chrono-anglais .result-item i {
+    color: #f59e0b;
+    font-size: 1.2rem;
+}
+
+.jeu-chrono-anglais .result-item span {
+    color: #92400e;
+    font-weight: 600;
+}
+
+.jeu-chrono-anglais .aram-message-chrono {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 15px;
+    background: #fef3c7;
+    border-radius: 10px;
+    border: 1px solid #f59e0b;
+}
+
+.jeu-chrono-anglais .aram-avatar-small {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.jeu-chrono-anglais .aram-message-chrono p {
+    color: #92400e;
+    font-size: 1rem;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Responsive pour la section anglais */
+@media (max-width: 768px) {
+    .anglais-section {
+        padding: 20px;
+    }
+    
+    .anglais-section .section-title {
+        font-size: 2rem;
+    }
+    
+    .anglais-section .section-subtitle {
+        font-size: 1rem;
+    }
+    
+    .jeu-chrono-anglais .chrono-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .jeu-chrono-anglais .chrono-buttons {
+        justify-content: center;
+    }
+    
+    .jeu-chrono-anglais .timer-display {
+        padding: 10px 20px;
+    }
+    
+    .jeu-chrono-anglais .timer-display span {
+        font-size: 1.2rem;
+    }
+}
+
+.lecon-detail-header {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+}
+
+.lecon-number-display {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.lecon-detail-title {
+    flex: 1;
+}
+
+.lecon-detail-title h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.lecon-detail-title p {
+    margin: 5px 0 0 0;
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+.lecon-detail-content {
+    padding: 30px;
+}
+
+/* Styles pour les éléments interactifs des leçons */
+.visual-example {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    border-left: 5px solid #3b82f6;
+}
+
+.verb-animation {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.verb-box {
+    background: linear-gradient(45deg, #48cae4, #0096c7);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.conjugation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.conjugation-item {
+    background: linear-gradient(45deg, #a8e6cf, #7fcdcd);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.plural-rules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.rule-box {
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.rule-general {
+    background: linear-gradient(45deg, #84fab0, #8fd3f4);
+}
+
+.rule-exception {
+    background: linear-gradient(45deg, #ffecd2, #fcb69f);
+}
+
+.rule-special {
+    background: linear-gradient(45deg, #ff9a9e, #fecfef);
+}
+
+.examples {
+    margin-top: 15px;
+}
+
+.example-word {
+    display: inline-block;
+    background: rgba(255,255,255,0.8);
+    padding: 8px 15px;
+    margin: 5px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.arrow {
+    font-size: 1.5em;
+    color: #e74c3c;
+    margin: 0 10px;
+}
+
+.interactive-demo {
+    background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+.demo-button {
+    background: white;
+    color: #3b82f6;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+    transition: transform 0.2s;
+}
+
+.demo-button:hover {
+    transform: scale(1.1);
+}
+
+.result {
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    min-height: 30px;
+}
+
+/* Styles pour la carte poème dans les jeux */
+.poeme-card {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 2px solid #f59e0b;
+}
+
+.poeme-card .jeu-icon {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+}
+
+.poeme-btn {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+}
+
+.poeme-btn:hover {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    transform: translateY(-2px);
+}
+
+/* Styles pour la page Pas Touché */
+.pas-touche-section {
+    padding: 40px 0;
+    background: linear-gradient(135deg, #87CEEB 0%, #98FB98 100%);
+    min-height: 100vh;
+}
+
+.pas-touche-section .section-title {
+    color: #2d5016;
+    text-align: center;
+    margin-bottom: 10px;
+    font-family: 'Fredoka One', cursive;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.pas-touche-section .section-subtitle {
+    color: #4a7c59;
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 30px 0;
+}
+
+.game-card {
+    background: white;
+    border: 3px solid #4CAF50;
+    border-radius: 20px;
+    padding: 25px;
+    position: relative;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.card-header {
+    background: linear-gradient(45deg, #4CAF50, #45a049);
+    color: white;
+    text-align: center;
+    margin: -25px -25px 20px -25px;
+    padding: 15px;
+    border-radius: 17px 17px 0 0;
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.stars {
+    color: #FFD700;
+    font-size: 1.3em;
+    margin: 8px 0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.word-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.word {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #4CAF50;
+    transition: all 0.3s ease;
+}
+
+.word:hover {
+    background: #e8f5e8;
+    transform: translateX(5px);
+}
+
+.word span {
+    font-weight: 600;
+    color: #333;
+    font-size: 1rem;
+}
+
+.circles {
+    display: flex;
+    gap: 5px;
+}
+
+.circle {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.circle.filled {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    transform: scale(1.1);
+}
+
+.circle:hover {
+    transform: scale(1.3);
+    border-color: #4CAF50;
+}
+
+.color-dot {
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.color-dot:hover {
+    transform: scale(1.2);
+}
+
+.game-instructions {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.instructions-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 2px solid #4CAF50;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 600px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.instructions-card h3 {
+    color: #2d5016;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    font-family: 'Fredoka One', cursive;
+}
+
+.instructions-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.instruction-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: white;
+    border-radius: 12px;
+    border-left: 4px solid #4CAF50;
+    transition: all 0.3s ease;
+}
+
+.instruction-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.instruction-item i {
+    color: #4CAF50;
+    font-size: 1.2rem;
+    width: 20px;
+    text-align: center;
+}
+
+.instruction-item span {
+    color: #333;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* Responsive pour Pas Touché */
+@media (max-width: 768px) {
+    .game-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px 0;
+    }
+    
+    .game-card {
+        padding: 20px;
+    }
+    
+    .card-header {
+        margin: -20px -20px 15px -20px;
+        padding: 12px;
+        font-size: 1.1rem;
+    }
+    
+    .word {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .instructions-content {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .instruction-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+}
+
+/* Styles spécifiques pour la carte poème */
+.francais-section .methode-card[data-method="5"] {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 2px solid #f59e0b;
+    position: relative;
+    overflow: hidden;
+}
+
+.francais-section .methode-card[data-method="5"]:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(245, 158, 11, 0.3);
+    border-color: #d97706;
+}
+
+.francais-section .methode-card[data-method="5"] .methode-icon {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+}
+
+.francais-section .methode-card[data-method="5"] .calcul-exemple {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid #f59e0b;
+    color: #92400e;
+    font-weight: 600;
+    font-style: italic;
+}
+
+.francais-section .methode-card[data-method="5"] .btn-methode {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    border: none;
+}
+
+.francais-section .methode-card[data-method="5"] .btn-methode:hover {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    transform: translateY(-2px);
+}
+
+/* Animation pour les cartes de français */
+.francais-section .methode-card {
+    animation: slideInUp 0.6s ease-out;
+}
+
+.francais-section .methode-card:nth-child(1) { animation-delay: 0.1s; }
+.francais-section .methode-card:nth-child(2) { animation-delay: 0.2s; }
+.francais-section .methode-card:nth-child(3) { animation-delay: 0.3s; }
+.francais-section .methode-card:nth-child(4) { animation-delay: 0.4s; }
+.francais-section .methode-card:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,1063 @@
+{% extends "base.html" %}
+
+{% block title %}Français avec Aram - MHF{% endblock %}
+
+{% block content %}
+<div class="methodes-section">
+    <div class="container">
+        <div class="section-header">
+            <h1 class="section-title">Français avec Aram</h1>
+            <p class="section-subtitle">Aram dit : "Je vais t'apprendre le français avec mes méthodes spéciales !" 📚</p>
+        </div>
+
+        <div class="methodes-grid">
+            <div class="methode-card" data-method="5">
+                <div class="methode-header">
+                    <div class="methode-icon">
+                        <i class="fas fa-feather-alt"></i>
+                    </div>
+                    <h2>Poème de Rentrée</h2>
+                    <p class="methode-subtitle">Aram dit : "Récite le poème !" 🎭</p>
+                </div>
+                <div class="methode-content">
+                    <div class="calcul-exemple">"Quelle belle rentrée !"</div>
+                    <button class="btn btn-methode" onclick="afficherMethodeFrancais(5)">
+                        <i class="fas fa-play"></i> Voir le Poème
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Section Leçon Détaillée -->
+        <div id="leconDetailSection" class="lecon-detail-section" style="display: none;">
+            <div class="lecon-detail-header">
+                <div class="lecon-number-display">
+                    <span id="leconNumber">8</span>
+                </div>
+                <div class="lecon-detail-title">
+                    <h2 id="leconDetailTitle">Le Verbe</h2>
+                    <p id="leconDetailSubtitle">Aram dit : "Le verbe exprime une action !"</p>
+                </div>
+                <button class="btn btn-close" onclick="fermerLecon()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="lecon-detail-content" id="leconDetailContent">
+                <!-- Le contenu de la leçon sera chargé ici -->
+            </div>
+        </div>
+
+        <!-- Section Aram Résout intégrée -->
+        <div id="aramResoutSection" class="aram-resout-section" style="display: none;">
+            <div class="aram-resout-header">
+                <div class="aram-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="aram-resout-title">
+                    <h2 id="aramResoutTitle">Aram Résout</h2>
+                    <p id="aramResoutSubtitle">Aram dit : "Je vais t'expliquer !"</p>
+                </div>
+                <button class="btn btn-close" onclick="fermerAramResout()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="aram-resout-content">
+                <div class="aram-message">
+                    <div class="aram-avatar-small">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <p id="aramMessage">Aram dit : "..."</p>
+                </div>
+                
+                <div class="exercice-display">
+                    <h3 id="exerciceDisplay">Exercice</h3>
+                </div>
+                
+                <div class="etapes-container">
+                    <h4>Étapes :</h4>
+                    <div id="etapesList" class="etapes-list"></div>
+                </div>
+                
+                <div class="resultat-container">
+                    <div class="resultat">
+                        <span id="resultatDisplay">Résultat</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="aram-resout-footer">
+                <button class="btn btn-primary" onclick="fermerAramResout()">
+                    <i class="fas fa-check"></i> Compris !
+                </button>
+            </div>
+        </div>
+
+        <!-- Section Leçons Français -->
+        <div class="lecons-section">
+            <div class="lecons-header">
+                <h2 class="lecons-title">📚 Leçons de Français Illustrées</h2>
+                <p class="lecons-subtitle">Aram dit : "Apprends avec mes leçons interactives !" 🎓</p>
+            </div>
+            <div class="lecons-content">
+                <div class="lecons-grid">
+                    <div class="lecon-card" data-lecon="8">
+                        <div class="lecon-header">
+                            <div class="lecon-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h3>Leçon 8: Le Verbe</h3>
+                            <p class="lecon-subtitle">Aram dit : "Le verbe exprime une action !" 🎯</p>
+                        </div>
+                        <div class="lecon-content">
+                            <div class="lecon-exemple">COURIR, MANGER, ÊTRE, AVOIR</div>
+                            <button class="btn btn-lecon" onclick="ouvrirLecon(8)">
+                                <i class="fas fa-play"></i> Voir la Leçon
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lecon-card" data-lecon="9">
+                        <div class="lecon-header">
+                            <div class="lecon-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h3>Leçon 9: Le Présent</h3>
+                            <p class="lecon-subtitle">Aram dit : "Conjugue au présent !" ⏰</p>
+                        </div>
+                        <div class="lecon-content">
+                            <div class="lecon-exemple">Je parle, Tu parles, Il parle...</div>
+                            <button class="btn btn-lecon" onclick="ouvrirLecon(9)">
+                                <i class="fas fa-play"></i> Voir la Leçon
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lecon-card" data-lecon="25">
+                        <div class="lecon-header">
+                            <div class="lecon-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <h3>Leçon 25: Le Pluriel</h3>
+                            <p class="lecon-subtitle">Aram dit : "Forme le pluriel des noms !" 🔢</p>
+                        </div>
+                        <div class="lecon-content">
+                            <div class="lecon-exemple">chat → chats, cheval → chevaux</div>
+                            <button class="btn btn-lecon" onclick="ouvrirLecon(25)">
+                                <i class="fas fa-play"></i> Voir la Leçon
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Jeu des Leçons -->
+        <div class="jeu-lecon-section">
+            <div class="jeu-lecon-header">
+                <h2 class="jeu-lecon-title">🎓 Jeu des Leçons</h2>
+                <p class="jeu-lecon-subtitle">Aram dit : "Teste tes connaissances sur les leçons !" 📚</p>
+            </div>
+            <div class="jeu-lecon-content">
+                <div class="lecon-game-grid">
+                    <div class="lecon-game-card" data-lecon="8">
+                        <div class="lecon-game-header">
+                            <div class="lecon-game-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h3>Jeu : Le Verbe</h3>
+                            <p class="lecon-game-subtitle">Aram dit : "Trouve les verbes !" 🎯</p>
+                        </div>
+                        <div class="lecon-game-content">
+                            <div class="lecon-game-exemple">Dans la phrase : "Le chat mange sa nourriture."</div>
+                            <button class="btn btn-lecon-game" onclick="commencerJeuLecon(8)">
+                                <i class="fas fa-play"></i> Jouer
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lecon-game-card" data-lecon="9">
+                        <div class="lecon-game-header">
+                            <div class="lecon-game-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h3>Jeu : Le Présent</h3>
+                            <p class="lecon-game-subtitle">Aram dit : "Conjugue au présent !" ⏰</p>
+                        </div>
+                        <div class="lecon-game-content">
+                            <div class="lecon-game-exemple">Je ... (chanter au présent)</div>
+                            <button class="btn btn-lecon-game" onclick="commencerJeuLecon(9)">
+                                <i class="fas fa-play"></i> Jouer
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lecon-game-card" data-lecon="25">
+                        <div class="lecon-game-header">
+                            <div class="lecon-game-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <h3>Jeu : Le Pluriel</h3>
+                            <p class="lecon-game-subtitle">Aram dit : "Forme le pluriel !" 🔢</p>
+                        </div>
+                        <div class="lecon-game-content">
+                            <div class="lecon-game-exemple">chat → ...</div>
+                            <button class="btn btn-lecon-game" onclick="commencerJeuLecon(25)">
+                                <i class="fas fa-play"></i> Jouer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Jeu Français -->
+        <div class="jeu-section">
+            <div class="jeu-header">
+                <h2 class="jeu-title">🎮 Jouer avec Aram en Français</h2>
+                <p class="jeu-subtitle">Aram dit : "Maintenant, jouons avec le français !" 🎯</p>
+            </div>
+            <div class="jeu-content">
+                <div class="jeu-card">
+                    <div class="jeu-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Exercices de Français</h3>
+                    <p>Pratique les 5 méthodes de français avec des exercices amusants !</p>
+                    <button class="btn btn-jeu" onclick="commencerJeuFrancais()">
+                        <i class="fas fa-play"></i> Commencer le Jeu
+                    </button>
+                </div>
+                
+                <div class="jeu-card poeme-card">
+                    <div class="jeu-icon">
+                        <i class="fas fa-stopwatch"></i>
+                    </div>
+                    <h3>Jeu Chrono Poème</h3>
+                    <p>Récite le poème de rentrée le plus rapidement possible !</p>
+                    <button class="btn btn-jeu poeme-btn" onclick="commencerJeuChronoPoeme()">
+                        <i class="fas fa-stopwatch"></i> Défi Chrono
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Jeu Français Interactive -->
+        <div id="jeuFrancaisSection" class="jeu-interactif" style="display: none;">
+            <div class="jeu-header">
+                <h2 class="jeu-title">🎯 Jeu de Français avec Aram</h2>
+                <p class="jeu-subtitle">Aram dit : "Réponds aux questions de français !" 📚</p>
+            </div>
+            
+            <div class="jeu-controls">
+                <div class="score-display">
+                    <div class="score-item">
+                        <i class="fas fa-trophy"></i>
+                        <span>Score: <span id="scoreFrancais">0</span></span>
+                    </div>
+                    <div class="score-item">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Exercices: <span id="nbExercicesFrancais">0</span></span>
+                    </div>
+                </div>
+                <div class="jeu-buttons">
+                    <button class="btn btn-secondary" onclick="nouveauDefiFrancais()">
+                        <i class="fas fa-refresh"></i> Nouveau Défi
+                    </button>
+                    <button class="btn btn-danger" onclick="arreterJeuFrancais()">
+                        <i class="fas fa-stop"></i> Arrêter
+                    </button>
+                </div>
+            </div>
+
+            <div class="question-area">
+                <div class="question-display">
+                    <div class="aram-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="question-content">
+                        <h3 id="questionFrancais">Question</h3>
+                        <div class="reponse-area">
+                            <input type="text" id="reponseFrancais" placeholder="Ta réponse..." class="reponse-input">
+                            <button class="btn btn-primary" onclick="verifierReponseFrancais()">
+                                <i class="fas fa-check"></i> Vérifier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="feedbackFrancais" class="feedback-area" style="display: none;">
+                <div class="feedback-content">
+                    <div class="aram-message">
+                        <div class="aram-avatar-small">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <p id="messageFeedbackFrancais">Aram dit : "..."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Jeu Chrono Poème -->
+        <div id="jeuChronoPoemeSection" class="jeu-chrono-poeme" style="display: none;">
+            <div class="jeu-header">
+                <h2 class="jeu-title">⏱️ Défi Chrono Poème</h2>
+                <p class="jeu-subtitle">Aram dit : "Récite le poème le plus vite possible !" 🏃‍♂️</p>
+            </div>
+            
+            <div class="chrono-controls">
+                <div class="chrono-timer">
+                    <div class="timer-display">
+                        <i class="fas fa-stopwatch"></i>
+                        <span id="chronoTimer">00:00</span>
+                    </div>
+                    <div class="timer-status">
+                        <span id="timerStatus">Prêt à commencer !</span>
+                    </div>
+                </div>
+                
+                <div class="chrono-buttons">
+                    <button class="btn btn-success" onclick="demarrerChrono()" id="btnDemarrer">
+                        <i class="fas fa-play"></i> Démarrer
+                    </button>
+                    <button class="btn btn-warning" onclick="arreterChrono()" id="btnArreter" disabled>
+                        <i class="fas fa-pause"></i> Arrêter
+                    </button>
+                    <button class="btn btn-danger" onclick="arreterJeuChrono()">
+                        <i class="fas fa-stop"></i> Quitter
+                    </button>
+                </div>
+            </div>
+
+            <div class="poeme-chrono-display">
+                <div class="poeme-title-chrono">
+                    <h3>🌟 Quelle belle rentrée ! 🌟</h3>
+                </div>
+                <div class="poeme-vers-chrono">
+                    <div class="vers-ligne" data-vers="1">Youpi, c'est enfin la rentrée,</div>
+                    <div class="vers-ligne" data-vers="2">Les élèves sont arrivés.</div>
+                    <div class="vers-ligne" data-vers="3"></div>
+                    <div class="vers-ligne" data-vers="4">Un beau cartable sur le dos,</div>
+                    <div class="vers-ligne" data-vers="5">Tous se pressent sous le préau.</div>
+                    <div class="vers-ligne" data-vers="6"></div>
+                    <div class="vers-ligne" data-vers="7">Déjà, la directrice attend</div>
+                    <div class="vers-ligne" data-vers="8">Que les enfants fassent un rang.</div>
+                    <div class="vers-ligne" data-vers="9"></div>
+                    <div class="vers-ligne" data-vers="10">Les parents restent dans la cour,</div>
+                    <div class="vers-ligne" data-vers="11">Sagement, chacun attend son tour.</div>
+                    <div class="vers-ligne" data-vers="12"></div>
+                    <div class="vers-ligne" data-vers="13">Youpi, cela va démarrer !</div>
+                    <div class="vers-ligne" data-vers="14"></div>
+                    <div class="vers-ligne" data-vers="15">📚 Un poème MSF 📚</div>
+                </div>
+            </div>
+
+            <div class="chrono-results" id="chronoResults" style="display: none;">
+                <div class="results-content">
+                    <h3>🏆 Résultats du Défi !</h3>
+                    <div class="result-item">
+                        <i class="fas fa-stopwatch"></i>
+                        <span>Temps : <span id="tempsFinal">00:00</span></span>
+                    </div>
+                    <div class="result-item">
+                        <i class="fas fa-trophy"></i>
+                        <span>Niveau : <span id="niveauFinal">Débutant</span></span>
+                    </div>
+                    <div class="result-item">
+                        <i class="fas fa-star"></i>
+                        <span>Score : <span id="scoreFinal">0</span> points</span>
+                    </div>
+                    <div class="aram-message-chrono">
+                        <div class="aram-avatar-small">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <p id="messageChrono">Aram dit : "Bravo !"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let methodeFrancaisActuelle = 1;
+let scoreFrancais = 0;
+let nbExercicesFrancais = 0;
+
+// Variables pour le jeu chrono
+let chronoInterval = null;
+let tempsChrono = 0;
+let chronoActif = false;
+
+function afficherMethodeFrancais(methodeId) {
+    fetch(`/api/methode-francais/${methodeId}`)
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('aramResoutTitle').textContent = data.methode;
+            document.getElementById('aramResoutSubtitle').textContent = `Aram dit : "${data.message_aram}"`;
+            document.getElementById('aramMessage').textContent = `Aram dit : "${data.message_aram}"`;
+            document.getElementById('exerciceDisplay').textContent = data.exercice;
+            
+            const etapesList = document.getElementById('etapesList');
+            etapesList.innerHTML = '';
+            data.etapes.forEach(etape => {
+                const etapeDiv = document.createElement('div');
+                etapeDiv.className = 'etape';
+                etapeDiv.textContent = etape;
+                etapesList.appendChild(etapeDiv);
+            });
+            
+            // Affichage spécial pour le poème
+            if (methodeId === 5) {
+                afficherPoemeFormate(data.resultat);
+            } else {
+                document.getElementById('resultatDisplay').textContent = data.resultat;
+            }
+            
+            document.getElementById('aramResoutSection').style.display = 'block';
+            
+            // Scroll vers la section
+            document.getElementById('aramResoutSection').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'start' 
+            });
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+        });
+}
+
+function afficherPoemeFormate(poeme) {
+    const resultatDisplay = document.getElementById('resultatDisplay');
+    resultatDisplay.innerHTML = '';
+    
+    // Créer un conteneur spécial pour le poème
+    const poemeContainer = document.createElement('div');
+    poemeContainer.className = 'poeme-display';
+    
+    // Diviser le poème en lignes
+    const lignes = poeme.split('\n');
+    
+    lignes.forEach((ligne, index) => {
+        if (ligne.trim()) {
+            const ligneDiv = document.createElement('div');
+            
+            if (ligne.includes('🌟')) {
+                // Titre du poème
+                ligneDiv.className = 'poeme-title';
+                ligneDiv.textContent = ligne;
+            } else if (ligne.includes('📚')) {
+                // Signature
+                ligneDiv.className = 'poeme-signature';
+                ligneDiv.textContent = ligne;
+            } else {
+                // Vers du poème
+                ligneDiv.className = 'poeme-vers';
+                ligneDiv.textContent = ligne;
+            }
+            
+            poemeContainer.appendChild(ligneDiv);
+        }
+    });
+    
+    resultatDisplay.appendChild(poemeContainer);
+}
+
+function fermerAramResout() {
+    document.getElementById('aramResoutSection').style.display = 'none';
+}
+
+function commencerJeuFrancais() {
+    document.getElementById('jeuFrancaisSection').style.display = 'block';
+    nouveauDefiFrancais();
+}
+
+function nouveauDefiFrancais() {
+    // Choisir la méthode poème
+    methodeFrancaisActuelle = 5;
+    
+    fetch(`/api/methode-francais/${methodeFrancaisActuelle}`)
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('questionFrancais').textContent = data.exercice;
+            document.getElementById('reponseFrancais').value = '';
+            document.getElementById('feedbackFrancais').style.display = 'none';
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+        });
+}
+
+function verifierReponseFrancais() {
+    const reponse = document.getElementById('reponseFrancais').value.trim();
+    if (!reponse) {
+        alert('Veuillez entrer une réponse !');
+        return;
+    }
+
+    fetch(`/api/methode-francais/${methodeFrancaisActuelle}`)
+        .then(response => response.json())
+        .then(data => {
+            const reponseCorrecte = data.resultat.toLowerCase();
+            const reponseUtilisateur = reponse.toLowerCase();
+            
+            if (reponseUtilisateur === reponseCorrecte) {
+                scoreFrancais++;
+                nbExercicesFrancais++;
+                document.getElementById('scoreFrancais').textContent = scoreFrancais;
+                document.getElementById('nbExercicesFrancais').textContent = nbExercicesFrancais;
+                
+                document.getElementById('messageFeedbackFrancais').innerHTML = 
+                    `Aram dit : "BRAVO ! ${data.resultat} est correct ! ${data.message_aram}"`;
+                document.getElementById('feedbackFrancais').style.display = 'block';
+            } else {
+                nbExercicesFrancais++;
+                document.getElementById('nbExercicesFrancais').textContent = nbExercicesFrancais;
+                
+                document.getElementById('messageFeedbackFrancais').innerHTML = 
+                    `Aram dit : "Non ! La bonne réponse est : ${data.resultat}. Essaie encore ! 💪"`;
+                document.getElementById('feedbackFrancais').style.display = 'block';
+            }
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+        });
+}
+
+function arreterJeuFrancais() {
+    document.getElementById('jeuFrancaisSection').style.display = 'none';
+    scoreFrancais = 0;
+    nbExercicesFrancais = 0;
+    document.getElementById('scoreFrancais').textContent = '0';
+    document.getElementById('nbExercicesFrancais').textContent = '0';
+}
+
+// Permettre de fermer avec la touche Échap
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        fermerAramResout();
+    }
+});
+
+// Permettre de valider avec Entrée
+document.getElementById('reponseFrancais').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        verifierReponseFrancais();
+    }
+});
+
+// Fonctions pour le jeu chrono poème
+function commencerJeuChronoPoeme() {
+    document.getElementById('jeuChronoPoemeSection').style.display = 'block';
+    resetChrono();
+}
+
+function demarrerChrono() {
+    if (!chronoActif) {
+        chronoActif = true;
+        tempsChrono = 0;
+        
+        document.getElementById('btnDemarrer').disabled = true;
+        document.getElementById('btnArreter').disabled = false;
+        document.getElementById('timerStatus').textContent = 'Récite le poème !';
+        
+        chronoInterval = setInterval(function() {
+            tempsChrono++;
+            afficherTemps();
+        }, 100);
+    }
+}
+
+function arreterChrono() {
+    if (chronoActif) {
+        chronoActif = false;
+        clearInterval(chronoInterval);
+        
+        document.getElementById('btnDemarrer').disabled = false;
+        document.getElementById('btnArreter').disabled = true;
+        document.getElementById('timerStatus').textContent = 'Temps arrêté !';
+        
+        afficherResultats();
+    }
+}
+
+function afficherTemps() {
+    const minutes = Math.floor(tempsChrono / 600);
+    const secondes = Math.floor((tempsChrono % 600) / 10);
+    const centiemes = tempsChrono % 10;
+    
+    const tempsFormate = `${minutes.toString().padStart(2, '0')}:${secondes.toString().padStart(2, '0')}.${centiemes}`;
+    document.getElementById('chronoTimer').textContent = tempsFormate;
+}
+
+function afficherResultats() {
+    const tempsFinal = document.getElementById('tempsFinal');
+    const niveauFinal = document.getElementById('niveauFinal');
+    const scoreFinal = document.getElementById('scoreFinal');
+    const messageChrono = document.getElementById('messageChrono');
+    
+    // Calculer le temps en secondes
+    const tempsEnSecondes = tempsChrono / 10;
+    
+    // Afficher le temps final
+    const minutes = Math.floor(tempsChrono / 600);
+    const secondes = Math.floor((tempsChrono % 600) / 10);
+    const centiemes = tempsChrono % 10;
+    tempsFinal.textContent = `${minutes.toString().padStart(2, '0')}:${secondes.toString().padStart(2, '0')}.${centiemes}`;
+    
+    // Déterminer le niveau et le score
+    let niveau, score, message;
+    
+    if (tempsEnSecondes <= 15) {
+        niveau = "🏆 Champion";
+        score = 100;
+        message = "Incroyable ! Tu es un vrai champion de la récitation ! 🏆";
+    } else if (tempsEnSecondes <= 25) {
+        niveau = "🥇 Excellent";
+        score = 80;
+        message = "Excellent ! Tu récites très bien ! 🥇";
+    } else if (tempsEnSecondes <= 35) {
+        niveau = "🥈 Très bien";
+        score = 60;
+        message = "Très bien ! Continue à t'entraîner ! 🥈";
+    } else if (tempsEnSecondes <= 45) {
+        niveau = "🥉 Bien";
+        score = 40;
+        message = "Bien ! Tu peux encore t'améliorer ! 🥉";
+    } else {
+        niveau = "📚 À améliorer";
+        score = 20;
+        message = "Continue à t'entraîner, tu vas y arriver ! 📚";
+    }
+    
+    niveauFinal.textContent = niveau;
+    scoreFinal.textContent = score;
+    messageChrono.textContent = `Aram dit : "${message}"`;
+    
+    document.getElementById('chronoResults').style.display = 'block';
+}
+
+function resetChrono() {
+    chronoActif = false;
+    tempsChrono = 0;
+    
+    if (chronoInterval) {
+        clearInterval(chronoInterval);
+    }
+    
+    document.getElementById('chronoTimer').textContent = '00:00';
+    document.getElementById('timerStatus').textContent = 'Prêt à commencer !';
+    document.getElementById('btnDemarrer').disabled = false;
+    document.getElementById('btnArreter').disabled = true;
+    document.getElementById('chronoResults').style.display = 'none';
+}
+
+function arreterJeuChrono() {
+    document.getElementById('jeuChronoPoemeSection').style.display = 'none';
+    resetChrono();
+}
+
+// Fonctions pour les leçons interactives
+function ouvrirLecon(leconId) {
+    const leconData = getLeconData(leconId);
+    
+    document.getElementById('leconNumber').textContent = leconData.number;
+    document.getElementById('leconDetailTitle').textContent = leconData.title;
+    document.getElementById('leconDetailSubtitle').textContent = `Aram dit : "${leconData.subtitle}"`;
+    
+    document.getElementById('leconDetailContent').innerHTML = leconData.content;
+    
+    document.getElementById('leconDetailSection').style.display = 'block';
+    
+    // Scroll vers la section
+    document.getElementById('leconDetailSection').scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'start' 
+    });
+}
+
+function fermerLecon() {
+    document.getElementById('leconDetailSection').style.display = 'none';
+}
+
+function getLeconData(leconId) {
+    const lecons = {
+        8: {
+            number: 8,
+            title: "🎯 Le Verbe",
+            subtitle: "Le verbe exprime une action !",
+            content: `
+                <div class="visual-example">
+                    <h3>Qu'est-ce qu'un verbe ?</h3>
+                    <p>Le verbe exprime une <strong>action</strong> ou un <strong>état</strong>.</p>
+                    
+                    <div class="verb-animation">
+                        <div class="verb-box">COURIR</div>
+                        <div class="verb-box">MANGER</div>
+                        <div class="verb-box">ÊTRE</div>
+                        <div class="verb-box">AVOIR</div>
+                    </div>
+                </div>
+                
+                <div class="interactive-demo">
+                    <h3>🎮 Trouve le verbe !</h3>
+                    <p>Dans la phrase : "Le chat <strong>mange</strong> sa nourriture."</p>
+                    <button class="demo-button" onclick="showVerbResult('mange')">MANGE</button>
+                    <button class="demo-button" onclick="showVerbResult('chat')">CHAT</button>
+                    <button class="demo-button" onclick="showVerbResult('nourriture')">NOURRITURE</button>
+                    <div class="result" id="verbResult"></div>
+                </div>
+            `
+        },
+        9: {
+            number: 9,
+            title: "⏰ Le Présent du Verbe",
+            subtitle: "Conjugue au présent !",
+            content: `
+                <div class="visual-example">
+                    <h3>Conjugaison au présent</h3>
+                    <p>Exemple avec le verbe <strong>PARLER</strong> :</p>
+                    
+                    <div class="conjugation-grid">
+                        <div class="conjugation-item">Je parle</div>
+                        <div class="conjugation-item">Tu parles</div>
+                        <div class="conjugation-item">Il/Elle parle</div>
+                        <div class="conjugation-item">Nous parlons</div>
+                        <div class="conjugation-item">Vous parlez</div>
+                        <div class="conjugation-item">Ils/Elles parlent</div>
+                    </div>
+                </div>
+                
+                <div class="interactive-demo">
+                    <h3>🎮 Conjugue le verbe CHANTER !</h3>
+                    <p>Clique pour voir la conjugaison :</p>
+                    <button class="demo-button" onclick="showConjugation()">Voir la conjugaison</button>
+                    <div class="result" id="conjugationResult"></div>
+                </div>
+            `
+        },
+        25: {
+            number: 25,
+            title: "🔢 Le Pluriel des Noms",
+            subtitle: "Forme le pluriel des noms !",
+            content: `
+                <div class="plural-rules">
+                    <div class="rule-box rule-general">
+                        <h3>📏 Règle Générale</h3>
+                        <p><strong>+ S</strong> au pluriel</p>
+                        <div class="examples">
+                            <span class="example-word">chat</span>
+                            <span class="arrow">→</span>
+                            <span class="example-word">chats</span>
+                        </div>
+                        <div class="examples">
+                            <span class="example-word">livre</span>
+                            <span class="arrow">→</span>
+                            <span class="example-word">livres</span>
+                        </div>
+                    </div>
+                    
+                    <div class="rule-box rule-exception">
+                        <h3>❌ Exceptions</h3>
+                        <p><strong>-al, -au, -eau, -eu → -x</strong></p>
+                        <div class="examples">
+                            <span class="example-word">cheval</span>
+                            <span class="arrow">→</span>
+                            <span class="example-word">chevaux</span>
+                        </div>
+                        <div class="examples">
+                            <span class="example-word">eau</span>
+                            <span class="arrow">→</span>
+                            <span class="example-word">eaux</span>
+                        </div>
+                    </div>
+                    
+                    <div class="rule-box rule-special">
+                        <h3>⚡ Cas Particuliers</h3>
+                        <p><strong>-s, -x, -z → pas de changement</strong></p>
+                        <div class="examples">
+                            <span class="example-word">nez</span>
+                            <span class="arrow">→</span>
+                            <span class="example-word">nez</span>
+                        </div>
+                        <div class="examples">
+                            <span class="example-word">prix</span>
+                            <span class="arrow">→</span>
+                            <span class="example-word">prix</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="interactive-demo">
+                    <h3>🎮 Transforme au pluriel !</h3>
+                    <button class="demo-button" onclick="showPlural('chat', 'chats')">chat</button>
+                    <button class="demo-button" onclick="showPlural('cheval', 'chevaux')">cheval</button>
+                    <button class="demo-button" onclick="showPlural('bijou', 'bijoux')">bijou</button>
+                    <button class="demo-button" onclick="showPlural('nez', 'nez')">nez</button>
+                    <div class="result" id="pluralResult"></div>
+                </div>
+            `
+        }
+    };
+    
+    return lecons[leconId] || lecons[8];
+}
+
+// Fonctions interactives pour les leçons
+function showVerbResult(word) {
+    const result = document.getElementById('verbResult');
+    if (word === 'mange') {
+        result.innerHTML = '🎉 Bravo ! "MANGE" est bien le verbe de la phrase !';
+        result.style.background = 'rgba(46, 204, 113, 0.3)';
+    } else {
+        result.innerHTML = '❌ Non, "' + word.toUpperCase() + '" n\'est pas un verbe. Le verbe est "MANGE" !';
+        result.style.background = 'rgba(231, 76, 60, 0.3)';
+    }
+}
+
+function showConjugation() {
+    const result = document.getElementById('conjugationResult');
+    result.innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px;">
+            <div>Je chante</div>
+            <div>Nous chantons</div>
+            <div>Tu chantes</div>
+            <div>Vous chantez</div>
+            <div>Il/Elle chante</div>
+            <div>Ils/Elles chantent</div>
+        </div>
+    `;
+}
+
+function showPlural(singular, plural) {
+    const result = document.getElementById('pluralResult');
+    result.innerHTML = `
+        <div style="font-size: 1.2em; text-align: center;">
+            <strong>${singular}</strong> <span style="color: #f39c12;">→</span> <strong>${plural}</strong>
+            <div style="margin-top: 10px; font-size: 0.9em;">
+                ${getPluralRule(singular, plural)}
+            </div>
+        </div>
+    `;
+}
+
+function getPluralRule(singular, plural) {
+    if (singular === plural) return 'Pas de changement (se termine par -z)';
+    if (singular === 'cheval') return 'Exception : -al → -aux';
+    if (singular === 'bijou') return 'Cas particulier : +x';
+    return 'Règle générale : +s';
+}
+
+// Variables pour le jeu des leçons
+let jeuLeconActuel = null;
+let scoreJeuLecon = 0;
+let nbQuestionsJeuLecon = 0;
+
+// Fonction pour commencer un jeu de leçon
+function commencerJeuLecon(leconId) {
+    jeuLeconActuel = leconId;
+    scoreJeuLecon = 0;
+    nbQuestionsJeuLecon = 0;
+    
+    // Créer la section de jeu
+    creerSectionJeuLecon(leconId);
+}
+
+function creerSectionJeuLecon(leconId) {
+    // Supprimer l'ancienne section si elle existe
+    const ancienneSection = document.getElementById('jeuLeconSection');
+    if (ancienneSection) {
+        ancienneSection.remove();
+    }
+    
+    // Créer la nouvelle section
+    const sectionJeu = document.createElement('div');
+    sectionJeu.id = 'jeuLeconSection';
+    sectionJeu.className = 'jeu-lecon-interactif';
+    sectionJeu.innerHTML = `
+        <div class="jeu-lecon-header">
+            <h2 class="jeu-lecon-title">🎓 Jeu de Leçon ${leconId}</h2>
+            <p class="jeu-lecon-subtitle">Aram dit : "Teste tes connaissances !" 📚</p>
+        </div>
+        
+        <div class="jeu-lecon-controls">
+            <div class="score-display">
+                <div class="score-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>Score: <span id="scoreJeuLecon">0</span></span>
+                </div>
+                <div class="score-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Questions: <span id="nbQuestionsJeuLecon">0</span></span>
+                </div>
+            </div>
+            <div class="jeu-buttons">
+                <button class="btn btn-danger" onclick="arreterJeuLecon()">
+                    <i class="fas fa-stop"></i> Arrêter
+                </button>
+            </div>
+        </div>
+
+        <div class="question-area">
+            <div class="question-display">
+                <div class="aram-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="question-content">
+                    <h3 id="questionJeuLecon">Question</h3>
+                    <div class="reponse-area">
+                        <input type="text" id="reponseJeuLecon" placeholder="Ta réponse..." class="reponse-input">
+                        <button class="btn btn-primary" onclick="verifierReponseJeuLecon()">
+                            <i class="fas fa-check"></i> Vérifier
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="feedbackJeuLecon" class="feedback-area" style="display: none;">
+            <div class="feedback-content">
+                <div class="aram-message">
+                    <div class="aram-avatar-small">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <p id="messageFeedbackJeuLecon">Aram dit : "..."</p>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Ajouter la section après la section des leçons
+    const leconsSection = document.querySelector('.lecons-section');
+    leconsSection.parentNode.insertBefore(sectionJeu, leconsSection.nextSibling);
+    
+    // Générer la première question
+    genererQuestionJeuLecon(leconId);
+}
+
+function genererQuestionJeuLecon(leconId) {
+    let question, reponseCorrecte, messageAram;
+    
+    switch(leconId) {
+        case 8: // Le Verbe
+            const phrases = [
+                { phrase: "Le chat mange sa nourriture.", verbe: "mange" },
+                { phrase: "Les enfants jouent dans le jardin.", verbe: "jouent" },
+                { phrase: "Maman cuisine un gâteau.", verbe: "cuisine" },
+                { phrase: "Papa lit le journal.", verbe: "lit" },
+                { phrase: "Les oiseaux chantent le matin.", verbe: "chantent" }
+            ];
+            const phraseChoisie = phrases[Math.floor(Math.random() * phrases.length)];
+            question = `Dans la phrase : "${phraseChoisie.phrase}"\nQuel est le verbe ?`;
+            reponseCorrecte = phraseChoisie.verbe.toLowerCase();
+            messageAram = "Bravo ! Tu as trouvé le verbe ! 🎯";
+            break;
+            
+        case 9: // Le Présent
+            const verbes = [
+                { verbe: "chanter", conjugaison: "chante" },
+                { verbe: "manger", conjugaison: "mange" },
+                { verbe: "jouer", conjugaison: "joue" },
+                { verbe: "lire", conjugaison: "lit" },
+                { verbe: "écrire", conjugaison: "écrit" }
+            ];
+            const verbeChoisi = verbes[Math.floor(Math.random() * verbes.length)];
+            question = `Conjugue le verbe "${verbeChoisi.verbe}" à la 3ème personne du singulier (il/elle) au présent :`;
+            reponseCorrecte = verbeChoisi.conjugaison.toLowerCase();
+            messageAram = "Excellent ! Conjugaison parfaite ! ⏰";
+            break;
+            
+        case 25: // Le Pluriel
+            const noms = [
+                { singulier: "chat", pluriel: "chats" },
+                { singulier: "cheval", pluriel: "chevaux" },
+                { singulier: "livre", pluriel: "livres" },
+                { singulier: "oiseau", pluriel: "oiseaux" },
+                { singulier: "nez", pluriel: "nez" }
+            ];
+            const nomChoisi = noms[Math.floor(Math.random() * noms.length)];
+            question = `Quel est le pluriel de "${nomChoisi.singulier}" ?`;
+            reponseCorrecte = nomChoisi.pluriel.toLowerCase();
+            messageAram = "Parfait ! Tu maîtrises le pluriel ! 🔢";
+            break;
+    }
+    
+    document.getElementById('questionJeuLecon').textContent = question;
+    document.getElementById('reponseJeuLecon').value = '';
+    document.getElementById('feedbackJeuLecon').style.display = 'none';
+}
+
+function verifierReponseJeuLecon() {
+    const reponse = document.getElementById('reponseJeuLecon').value.trim();
+    if (!reponse) {
+        alert('Veuillez entrer une réponse !');
+        return;
+    }
+
+    // Pour simplifier, on utilise des réponses prédéfinies
+    // Dans une vraie application, on ferait un appel API
+    const reponseCorrecte = getReponseCorrecteJeuLecon(jeuLeconActuel);
+    const reponseUtilisateur = reponse.toLowerCase();
+    
+    nbQuestionsJeuLecon++;
+    document.getElementById('nbQuestionsJeuLecon').textContent = nbQuestionsJeuLecon;
+    
+    if (reponseUtilisateur === reponseCorrecte) {
+        scoreJeuLecon++;
+        document.getElementById('scoreJeuLecon').textContent = scoreJeuLecon;
+        
+        document.getElementById('messageFeedbackJeuLecon').innerHTML = 
+            `Aram dit : "BRAVO ! ${reponse} est correct ! 🎉"`;
+    } else {
+        document.getElementById('messageFeedbackJeuLecon').innerHTML = 
+            `Aram dit : "Non ! La bonne réponse est : ${reponseCorrecte}. Essaie encore ! 💪"`;
+    }
+    
+    document.getElementById('feedbackJeuLecon').style.display = 'block';
+    
+    // Générer une nouvelle question après 2 secondes
+    setTimeout(() => {
+        genererQuestionJeuLecon(jeuLeconActuel);
+    }, 2000);
+}
+
+function getReponseCorrecteJeuLecon(leconId) {
+    // Cette fonction devrait normalement faire un appel API
+    // Pour l'instant, on retourne des réponses prédéfinies
+    const reponses = {
+        8: ["mange", "jouent", "cuisine", "lit", "chantent"],
+        9: ["chante", "mange", "joue", "lit", "écrit"],
+        25: ["chats", "chevaux", "livres", "oiseaux", "nez"]
+    };
+    
+    const reponsesLecon = reponses[leconId] || [];
+    return reponsesLecon[Math.floor(Math.random() * reponsesLecon.length)];
+}
+
+function arreterJeuLecon() {
+    const sectionJeu = document.getElementById('jeuLeconSection');
+    if (sectionJeu) {
+        sectionJeu.remove();
+    }
+    jeuLeconActuel = null;
+    scoreJeuLecon = 0;
+    nbQuestionsJeuLecon = 0;
+}
+
+// Permettre de valider avec Entrée
+document.addEventListener('DOMContentLoaded', function() {
+    // Ajouter l'event listener pour la touche Entrée
+    document.addEventListener('keypress', function(e) {
+        if (e.target.id === 'reponseJeuLecon' && e.key === 'Enter') {
+            verifierReponseJeuLecon();
+        }
+    });
+});
+
+</script>
+{% endblock %}

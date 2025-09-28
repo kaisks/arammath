@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Pas Touché - Jeu de Vocabulaire{% endblock %}
+
+{% block content %}
+<div class="pas-touche-section">
+    <div class="container">
+        <div class="section-header">
+            <h1 class="section-title">🎯 Pas Touché - Jeu de Vocabulaire</h1>
+            <p class="section-subtitle">Aram dit : "Apprends les mots de vocabulaire en t'amusant !" 📚</p>
+        </div>
+
+        <div class="game-grid" id="gameGrid">
+            <!-- Les cartes seront générées par JavaScript -->
+        </div>
+
+        <div class="game-instructions">
+            <div class="instructions-card">
+                <h3>📖 Comment jouer ?</h3>
+                <div class="instructions-content">
+                    <div class="instruction-item">
+                        <i class="fas fa-mouse-pointer"></i>
+                        <span>Clique sur les cercles pour les remplir</span>
+                    </div>
+                    <div class="instruction-item">
+                        <i class="fas fa-star"></i>
+                        <span>3 étoiles = Mot maîtrisé</span>
+                    </div>
+                    <div class="instruction-item">
+                        <i class="fas fa-palette"></i>
+                        <span>Chaque carte a sa couleur</span>
+                    </div>
+                    <div class="instruction-item">
+                        <i class="fas fa-trophy"></i>
+                        <span>Entraîne-toi régulièrement !</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const gameData = [
+    {
+        title: "TACHE BLEUE",
+        words: ["chez", "assez", "beaucoup", "tout à coup", "trop", "déjà", "là-bas", "d'abord", "tard", "quand"],
+        color: "#4169E1"
+    },
+    {
+        title: "TACHE VERTE", 
+        words: ["dedans", "dehors", "dessous", "dessus", "ailleurs", "alors", "longtemps", "moins", "sans", "toujours"],
+        color: "#32CD32"
+    },
+    {
+        title: "TACHE ORANGE",
+        words: ["avant", "autant", "pendant", "souvent", "vraiment", "seulement"],
+        color: "#FF8C00"
+    },
+    {
+        title: "TACHE ROSE",
+        words: ["demain", "maintenant", "soudain", "puis", "depuis", "autrefois", "parfois", "quelques fois", "mais", "jamais"],
+        color: "#FF69B4"
+    },
+    {
+        title: "TACHE MARRON",
+        words: ["pour", "pourquoi", "pourtant", "combien", "comment", "comme"],
+        color: "#8B4513"
+    },
+    {
+        title: "TACHE VIOLETTE",
+        words: ["sur", "surtout", "autour", "aujourd'hui", "plus", "plusieurs", "encore", "enfin", "ensuite"],
+        color: "#8A2BE2"
+    },
+    {
+        title: "TACHE ROUGE",
+        words: ["avec", "cela", "debout", "derrière", "hier", "ici", "loin", "même", "mieux", "personne", "un peu de", "peut-être"],
+        color: "#DC143C"
+    },
+    {
+        title: "TACHE JAUNE",
+        words: ["tôt", "bien", "bientôt", "aussi", "aussitôt", "plutôt", "après", "très", "près de", "presque", "parce que", "dès que"],
+        color: "#FFD700"
+    }
+];
+
+function createGameCard(data) {
+    const card = document.createElement('div');
+    card.className = 'game-card';
+    
+    let wordSections = '';
+    data.words.forEach(word => {
+        wordSections += `
+            <div class="word">
+                <span>${word}</span>
+                <div class="circles">
+                    ${Array.from({length: 5}, () => 
+                        `<div class="circle" onclick="toggleCircle(this)"></div>`
+                    ).join('')}
+                </div>
+            </div>
+        `;
+    });
+
+    card.innerHTML = `
+        <div class="card-header">
+            ${data.title}
+            <div class="stars">⭐⭐⭐</div>
+        </div>
+        <div class="word-grid">
+            ${wordSections}
+        </div>
+        <div class="color-dot" style="background-color: ${data.color}"></div>
+    `;
+
+    return card;
+}
+
+function toggleCircle(circle) {
+    circle.classList.toggle('filled');
+    
+    // Animation de feedback
+    circle.style.transform = 'scale(1.2)';
+    setTimeout(() => {
+        circle.style.transform = 'scale(1)';
+    }, 150);
+}
+
+function initializeGame() {
+    const gameGrid = document.getElementById('gameGrid');
+    gameData.forEach((data, index) => {
+        const card = createGameCard(data);
+        // Animation d'apparition échelonnée
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        gameGrid.appendChild(card);
+        
+        setTimeout(() => {
+            card.style.transition = 'all 0.6s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, index * 100);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', initializeGame);
+</script>
+{% endblock %}
