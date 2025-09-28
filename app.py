@@ -374,6 +374,9 @@ def api_methode(methode_id):
             (9, 6)    # Double supérieur
         ]
         
+        if methode_id < 1 or methode_id > 4:
+            return jsonify({'error': 'Méthode non trouvée'}), 404
+            
         a, b = exemples[methode_id - 1]
         
         if methode_id == 1:
@@ -384,8 +387,6 @@ def api_methode(methode_id):
             result = aram.decomposition(a, b)
         elif methode_id == 4:
             result = aram.double_superieur(a, b)
-        else:
-            return jsonify({'error': 'Méthode non trouvée'}), 404
     
     return jsonify(result)
 
