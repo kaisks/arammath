@@ -222,6 +222,22 @@
                     </div>
                     <h3>Jeu Tables d'Addition</h3>
                     <p>Chronomètre tes tables d'addition avec Aram !</p>
+                    <div class="table-selector">
+                        <label for="additionGameTable">Choisis une table :</label>
+                        <select id="additionGameTable">
+                            <option value="">Sélectionne...</option>
+                            <option value="1">Table de 1</option>
+                            <option value="2">Table de 2</option>
+                            <option value="3">Table de 3</option>
+                            <option value="4">Table de 4</option>
+                            <option value="5">Table de 5</option>
+                            <option value="6">Table de 6</option>
+                            <option value="7">Table de 7</option>
+                            <option value="8">Table de 8</option>
+                            <option value="9">Table de 9</option>
+                            <option value="10">Table de 10</option>
+                        </select>
+                    </div>
                     <button class="btn btn-jeu" onclick="commencerJeuTable('addition')">
                         <i class="fas fa-stopwatch"></i> Jouer
                     </button>
@@ -233,6 +249,22 @@
                     </div>
                     <h3>Jeu Tables de Multiplication</h3>
                     <p>Chronomètre tes tables de multiplication avec Aram !</p>
+                    <div class="table-selector">
+                        <label for="multiplicationGameTable">Choisis une table :</label>
+                        <select id="multiplicationGameTable">
+                            <option value="">Sélectionne...</option>
+                            <option value="1">Table de 1</option>
+                            <option value="2">Table de 2</option>
+                            <option value="3">Table de 3</option>
+                            <option value="4">Table de 4</option>
+                            <option value="5">Table de 5</option>
+                            <option value="6">Table de 6</option>
+                            <option value="7">Table de 7</option>
+                            <option value="8">Table de 8</option>
+                            <option value="9">Table de 9</option>
+                            <option value="10">Table de 10</option>
+                        </select>
+                    </div>
                     <button class="btn btn-jeu" onclick="commencerJeuTable('multiplication')">
                         <i class="fas fa-stopwatch"></i> Jouer
                     </button>
@@ -348,18 +380,27 @@ let jeuTableStartTime = null;
 let jeuTableInterval = null;
 
 function commencerJeuTable(type) {
+    // Vérifier qu'une table est sélectionnée
+    const selectId = type === 'addition' ? 'additionGameTable' : 'multiplicationGameTable';
+    const tableNumber = parseInt(document.getElementById(selectId).value);
+    
+    if (!tableNumber) {
+        alert('Aram dit : "Choisis d\'abord une table !" 🤖');
+        return;
+    }
+    
     jeuTableType = type;
     jeuTableCurrentQuestion = 0;
     jeuTableScore = 0;
     jeuTableStartTime = Date.now();
     
-    // Générer 10 questions aléatoires
+    // Générer 10 questions pour la table sélectionnée
     jeuTableQuestions = [];
-    for (let i = 0; i < 10; i++) {
-        const num1 = Math.floor(Math.random() * 10) + 1;
-        const num2 = Math.floor(Math.random() * 10) + 1;
+    for (let i = 1; i <= 10; i++) {
+        const num1 = tableNumber;
+        const num2 = i;
         const reponse = type === 'addition' ? num1 + num2 : num1 * num2;
-        jeuTableQuestions.push({ num1, num2, reponse });
+        jeuTableQuestions.push({ num1, num2, reponse, tableNumber });
     }
     
     // Créer l'interface de jeu
@@ -376,8 +417,11 @@ function creerInterfaceJeuTable() {
         ancienJeu.remove();
     }
     
+    const tableNumber = jeuTableQuestions[0].tableNumber;
     const operateur = jeuTableType === 'addition' ? '+' : '×';
-    const titre = jeuTableType === 'addition' ? 'Tables d\'Addition' : 'Tables de Multiplication';
+    const titre = jeuTableType === 'addition' 
+        ? `Table d'Addition de ${tableNumber}` 
+        : `Table de Multiplication de ${tableNumber}`;
     
     const interfaceHTML = `
         <div id="jeuTableInterface" class="jeu-table-interface">

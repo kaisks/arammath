@@ -3800,3 +3800,40 @@ body {
         width: 100%;
     }
 }
+
+/* Styles pour les sélecteurs de tables dans les jeux */
+.table-game-card .table-selector {
+    margin: 15px 0 20px 0;
+}
+
+.table-game-card .table-selector label {
+    display: block;
+    font-weight: 600;
+    color: #92400e;
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.table-game-card .table-selector select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #f59e0b;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: white;
+    color: #92400e;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.table-game-card .table-selector select:hover {
+    border-color: #d97706;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.table-game-card .table-selector select:focus {
+    outline: none;
+    border-color: #d97706;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+}
