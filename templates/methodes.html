@@ -215,6 +215,28 @@
                         <i class="fas fa-play"></i> Commencer le Jeu
                     </a>
                 </div>
+                
+                <div class="jeu-card table-game-card">
+                    <div class="jeu-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <h3>Jeu Tables d'Addition</h3>
+                    <p>Chronomètre tes tables d'addition avec Aram !</p>
+                    <button class="btn btn-jeu" onclick="commencerJeuTable('addition')">
+                        <i class="fas fa-stopwatch"></i> Jouer
+                    </button>
+                </div>
+                
+                <div class="jeu-card table-game-card">
+                    <div class="jeu-icon">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <h3>Jeu Tables de Multiplication</h3>
+                    <p>Chronomètre tes tables de multiplication avec Aram !</p>
+                    <button class="btn btn-jeu" onclick="commencerJeuTable('multiplication')">
+                        <i class="fas fa-stopwatch"></i> Jouer
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -315,6 +337,234 @@ function afficherTableMultiplication() {
     
     tableHTML += '</div>';
     display.innerHTML = tableHTML;
+}
+
+// Variables pour le jeu de tables
+let jeuTableType = null;
+let jeuTableQuestions = [];
+let jeuTableCurrentQuestion = 0;
+let jeuTableScore = 0;
+let jeuTableStartTime = null;
+let jeuTableInterval = null;
+
+function commencerJeuTable(type) {
+    jeuTableType = type;
+    jeuTableCurrentQuestion = 0;
+    jeuTableScore = 0;
+    jeuTableStartTime = Date.now();
+    
+    // Générer 10 questions aléatoires
+    jeuTableQuestions = [];
+    for (let i = 0; i < 10; i++) {
+        const num1 = Math.floor(Math.random() * 10) + 1;
+        const num2 = Math.floor(Math.random() * 10) + 1;
+        const reponse = type === 'addition' ? num1 + num2 : num1 * num2;
+        jeuTableQuestions.push({ num1, num2, reponse });
+    }
+    
+    // Créer l'interface de jeu
+    creerInterfaceJeuTable();
+    afficherQuestionTable();
+}
+
+function creerInterfaceJeuTable() {
+    const jeuSection = document.querySelector('.jeu-section');
+    
+    // Supprimer l'ancien jeu s'il existe
+    const ancienJeu = document.getElementById('jeuTableInterface');
+    if (ancienJeu) {
+        ancienJeu.remove();
+    }
+    
+    const operateur = jeuTableType === 'addition' ? '+' : '×';
+    const titre = jeuTableType === 'addition' ? 'Tables d\'Addition' : 'Tables de Multiplication';
+    
+    const interfaceHTML = `
+        <div id="jeuTableInterface" class="jeu-table-interface">
+            <div class="jeu-table-header">
+                <h2>${titre}</h2>
+                <div class="jeu-table-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-stopwatch"></i>
+                        <span id="jeuTableTime">00:00</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-trophy"></i>
+                        <span id="jeuTableScore">0/10</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="jeu-table-question">
+                <div class="aram-avatar-small">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="question-content">
+                    <h3 id="questionTableText">Question</h3>
+                    <div class="reponse-area">
+                        <input type="number" id="reponseTableInput" placeholder="Ta réponse..." autofocus>
+                        <button class="btn btn-primary" onclick="verifierReponseTable()">
+                            <i class="fas fa-check"></i> Vérifier
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="feedbackTable" class="feedback-table" style="display: none;"></div>
+            
+            <button class="btn btn-danger" onclick="arreterJeuTable()">
+                <i class="fas fa-stop"></i> Arrêter le Jeu
+            </button>
+        </div>
+    `;
+    
+    jeuSection.insertAdjacentHTML('afterend', interfaceHTML);
+    
+    // Démarrer le chronomètre
+    jeuTableInterval = setInterval(updateChronometre, 1000);
+    
+    // Permettre de valider avec Entrée
+    document.getElementById('reponseTableInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            verifierReponseTable();
+        }
+    });
+    
+    // Scroll vers le jeu
+    document.getElementById('jeuTableInterface').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function updateChronometre() {
+    const elapsed = Math.floor((Date.now() - jeuTableStartTime) / 1000);
+    const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+    const seconds = (elapsed % 60).toString().padStart(2, '0');
+    document.getElementById('jeuTableTime').textContent = `${minutes}:${seconds}`;
+}
+
+function afficherQuestionTable() {
+    const question = jeuTableQuestions[jeuTableCurrentQuestion];
+    const operateur = jeuTableType === 'addition' ? '+' : '×';
+    
+    document.getElementById('questionTableText').textContent = 
+        `Question ${jeuTableCurrentQuestion + 1}/10 : ${question.num1} ${operateur} ${question.num2} = ?`;
+    document.getElementById('reponseTableInput').value = '';
+    document.getElementById('reponseTableInput').focus();
+    document.getElementById('feedbackTable').style.display = 'none';
+}
+
+function verifierReponseTable() {
+    const reponseUtilisateur = parseInt(document.getElementById('reponseTableInput').value);
+    const question = jeuTableQuestions[jeuTableCurrentQuestion];
+    const feedback = document.getElementById('feedbackTable');
+    
+    if (isNaN(reponseUtilisateur)) {
+        alert('Entre un nombre !');
+        return;
+    }
+    
+    if (reponseUtilisateur === question.reponse) {
+        jeuTableScore++;
+        feedback.innerHTML = `
+            <div class="feedback-correct">
+                <i class="fas fa-check-circle"></i>
+                <p>Aram dit : "BRAVO ! ${question.num1} ${jeuTableType === 'addition' ? '+' : '×'} ${question.num2} = ${question.reponse} !" 🎉</p>
+            </div>
+        `;
+    } else {
+        feedback.innerHTML = `
+            <div class="feedback-incorrect">
+                <i class="fas fa-times-circle"></i>
+                <p>Aram dit : "Non ! ${question.num1} ${jeuTableType === 'addition' ? '+' : '×'} ${question.num2} = ${question.reponse}. Continue !" 💪</p>
+            </div>
+        `;
+    }
+    
+    feedback.style.display = 'block';
+    document.getElementById('jeuTableScore').textContent = `${jeuTableScore}/10`;
+    
+    jeuTableCurrentQuestion++;
+    
+    if (jeuTableCurrentQuestion < jeuTableQuestions.length) {
+        setTimeout(() => {
+            afficherQuestionTable();
+        }, 1500);
+    } else {
+        setTimeout(() => {
+            terminerJeuTable();
+        }, 1500);
+    }
+}
+
+function terminerJeuTable() {
+    clearInterval(jeuTableInterval);
+    
+    const elapsed = Math.floor((Date.now() - jeuTableStartTime) / 1000);
+    const minutes = Math.floor(elapsed / 60);
+    const seconds = elapsed % 60;
+    
+    let niveau = '';
+    let emoji = '';
+    
+    if (jeuTableScore === 10) {
+        niveau = 'PARFAIT ! 🏆';
+        emoji = '🌟🌟🌟';
+    } else if (jeuTableScore >= 8) {
+        niveau = 'EXCELLENT ! 🥇';
+        emoji = '🌟🌟';
+    } else if (jeuTableScore >= 6) {
+        niveau = 'TRÈS BIEN ! 🥈';
+        emoji = '🌟';
+    } else if (jeuTableScore >= 4) {
+        niveau = 'BIEN ! 🥉';
+        emoji = '👍';
+    } else {
+        niveau = 'CONTINUE ! 💪';
+        emoji = '📚';
+    }
+    
+    const resultatHTML = `
+        <div class="jeu-table-resultat">
+            <div class="aram-avatar-large">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h2>${niveau}</h2>
+            <div class="resultat-stats">
+                <div class="stat-final">
+                    <i class="fas fa-trophy"></i>
+                    <p>Score : ${jeuTableScore}/10</p>
+                </div>
+                <div class="stat-final">
+                    <i class="fas fa-stopwatch"></i>
+                    <p>Temps : ${minutes}m ${seconds}s</p>
+                </div>
+            </div>
+            <p class="aram-message-final">Aram dit : "${niveau} ${emoji}"</p>
+            <div class="resultat-buttons">
+                <button class="btn btn-primary" onclick="commencerJeuTable('${jeuTableType}')">
+                    <i class="fas fa-redo"></i> Rejouer
+                </button>
+                <button class="btn btn-secondary" onclick="arreterJeuTable()">
+                    <i class="fas fa-home"></i> Retour
+                </button>
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('jeuTableInterface').innerHTML = resultatHTML;
+}
+
+function arreterJeuTable() {
+    if (jeuTableInterval) {
+        clearInterval(jeuTableInterval);
+    }
+    const jeuInterface = document.getElementById('jeuTableInterface');
+    if (jeuInterface) {
+        jeuInterface.remove();
+    }
+    jeuTableType = null;
+    jeuTableQuestions = [];
+    jeuTableCurrentQuestion = 0;
+    jeuTableScore = 0;
 }
 </script>
 {% endblock %}
