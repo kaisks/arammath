@@ -90,6 +90,22 @@
                     </button>
                 </div>
             </div>
+
+            <div class="methode-card" data-method="6">
+                <div class="methode-header">
+                    <div class="methode-icon">
+                        <i class="fas fa-clone"></i>
+                    </div>
+                    <h2>Méthode des Doubles</h2>
+                    <p class="methode-subtitle">Aram dit : "Double d'un nombre !" 🔄🔄</p>
+                </div>
+                <div class="methode-content">
+                    <div class="calcul-exemple">16 + 16 = ?</div>
+                    <button class="btn btn-methode" onclick="afficherMethode(6)">
+                        <i class="fas fa-play"></i> Voir la Méthode
+                    </button>
+                </div>
+            </div>
         </div>
 
         <!-- Modal pour afficher la méthode -->
@@ -287,12 +303,48 @@ function afficherMethode(methodeId) {
             
             const etapesList = document.getElementById('etapesList');
             etapesList.innerHTML = '';
-            data.etapes.forEach(etape => {
-                const etapeDiv = document.createElement('div');
-                etapeDiv.className = 'etape';
-                etapeDiv.textContent = etape;
-                etapesList.appendChild(etapeDiv);
-            });
+            
+            // Affichage spécial pour la méthode des doubles (méthode 6)
+            if (methodeId === 6 && data.decomposition) {
+                const decomp = data.decomposition;
+                etapesList.innerHTML = `
+                    <div class="etape">
+                        <strong>Étape 1 : Je décompose ${decomp.nombre} en dizaines et unités</strong>
+                        <div class="decomposition-visual">
+                            ${decomp.nombre} = ${decomp.dizaines} + ${decomp.unites}
+                        </div>
+                    </div>
+                    <div class="etape">
+                        <strong>Étape 2 : Je double chaque partie</strong>
+                        <div class="double-visual">
+                            <div class="double-item">
+                                <div class="double-number">${decomp.dizaines}</div>
+                                <div class="arrow-down">↓</div>
+                                <div class="double-result">${decomp.double_dizaines}</div>
+                            </div>
+                            <div class="double-plus">+</div>
+                            <div class="double-item">
+                                <div class="double-number">${decomp.unites}</div>
+                                <div class="arrow-down">↓</div>
+                                <div class="double-result">${decomp.double_unites}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="etape">
+                        <strong>Étape 3 : J'additionne les doubles</strong>
+                        <div class="addition-finale">
+                            ${decomp.double_dizaines} + ${decomp.double_unites} = <strong>${data.resultat}</strong>
+                        </div>
+                    </div>
+                `;
+            } else {
+                data.etapes.forEach(etape => {
+                    const etapeDiv = document.createElement('div');
+                    etapeDiv.className = 'etape';
+                    etapeDiv.textContent = etape;
+                    etapesList.appendChild(etapeDiv);
+                });
+            }
             
             document.getElementById('resultatDisplay').textContent = `= ${data.resultat}`;
             

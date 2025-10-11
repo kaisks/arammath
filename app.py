@@ -19,10 +19,36 @@ class AramMath:
     
     def complement_a_10(self, a, b):
         """Méthode du complément à 10"""
-        # S'assurer que les nombres ne dépassent pas 10
+        resultat = a + b
+        
+        # Pour les nombres > 10, on travaille avec les unités
+        if a >= 10 or b >= 10:
+            a_unites = a % 10
+            b_unites = b % 10
+            complement = 10 - a_unites
+            
+            if b_unites >= complement:
+                dizaine_a = (a // 10) * 10
+                nouvelle_dizaine = dizaine_a + 10
+                reste = b_unites - complement
+                
+                return {
+                    'methode': 'Complément à 10',
+                    'calcul': f"{a} + {b}",
+                    'etapes': [
+                        f"Étape 1 : Je regarde les unités de {a} : {a_unites}",
+                        f"Étape 2 : Complément de {a_unites} à 10 = {complement}",
+                        f"Étape 3 : {a} + {complement} = {nouvelle_dizaine}",
+                        f"Étape 4 : Il reste {reste} unités à ajouter",
+                        f"Étape 5 : {nouvelle_dizaine} + {reste} = {resultat}"
+                    ],
+                    'resultat': resultat,
+                    'message_aram': "Complément à 10 avec dizaines ! ✨"
+                }
+        
+        # Pour les petits nombres (< 10)
         a = min(a, 9)
         b = min(b, 9)
-        
         complement = 10 - a
         return {
             'methode': 'Complément à 10',
@@ -143,6 +169,40 @@ class AramMath:
             ],
             'resultat': complement,
             'message_aram': "Parfait ! Tu maîtrises l'addition à la dizaine ! 🔢"
+        }
+    
+    def methode_des_doubles(self, nombre):
+        """Méthode des doubles pour doubler un nombre"""
+        # Décomposer le nombre en dizaines et unités
+        dizaines = (nombre // 10) * 10
+        unites = nombre % 10
+        
+        # Calculer les doubles
+        double_dizaines = dizaines * 2
+        double_unites = unites * 2
+        resultat = nombre * 2
+        
+        return {
+            'methode': 'Méthode des Doubles',
+            'calcul': f"{nombre} + {nombre} = ?",
+            'etapes': [
+                f"Étape 1 : Je décompose {nombre} en dizaines et unités",
+                f"{nombre} = {dizaines} + {unites}",
+                f"Étape 2 : Je double chaque partie",
+                f"{dizaines} → {double_dizaines}",
+                f"{unites} → {double_unites}",
+                f"Étape 3 : J'additionne les doubles",
+                f"{double_dizaines} + {double_unites} = {resultat}"
+            ],
+            'resultat': resultat,
+            'decomposition': {
+                'nombre': nombre,
+                'dizaines': dizaines,
+                'unites': unites,
+                'double_dizaines': double_dizaines,
+                'double_unites': double_unites
+            },
+            'message_aram': "Super ! Tu maîtrises la méthode des doubles ! 🔄🔄"
         }
 
 class AramFrancais:
@@ -365,6 +425,10 @@ def api_methode(methode_id):
         # Addition à la Dizaine - générer un nombre aléatoire
         nombre = random.randint(20, 90)
         result = aram.addition_dizaine(nombre)
+    elif methode_id == 6:
+        # Méthode des Doubles - générer un nombre aléatoire
+        nombre = random.randint(12, 45)
+        result = aram.methode_des_doubles(nombre)
     else:
         # Exemples adaptés pour un enfant de 8 ans (nombres <= 9)
         exemples = [
@@ -393,9 +457,24 @@ def api_methode(methode_id):
 @app.route('/api/exercice')
 def api_exercice():
     """API pour générer un exercice"""
-    # Générer des nombres entre 1 et 9 pour un enfant de 8 ans
-    a = random.randint(1, 9)
+    # b est toujours une unité (1-9)
     b = random.randint(1, 9)
+    
+    # a varie selon le niveau :
+    # 30% petits nombres (1-9)
+    # 40% dizaines (10-99)
+    # 30% centaines (100-999)
+    choix = random.randint(1, 10)
+    
+    if choix <= 3:
+        # Petits nombres (1-9)
+        a = random.randint(1, 9)
+    elif choix <= 7:
+        # Dizaines (10-99)
+        a = random.randint(10, 99)
+    else:
+        # Centaines (100-999)
+        a = random.randint(100, 999)
     
     return jsonify({
         'calcul': f"{a} + {b}",
@@ -443,6 +522,9 @@ def api_methode_exercice():
     elif methode_id == 5:
         # Pour l'addition à la dizaine, on utilise le nombre a comme base
         result = aram.addition_dizaine(a)
+    elif methode_id == 6:
+        # Pour la méthode des doubles, on utilise le nombre a comme base
+        result = aram.methode_des_doubles(a)
     else:
         return jsonify({'error': 'Méthode non trouvée'}), 404
     
