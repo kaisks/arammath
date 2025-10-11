@@ -103,6 +103,21 @@
             </div>
             <div class="lecons-content">
                 <div class="lecons-grid">
+                    <div class="lecon-card" data-lecon="11">
+                        <div class="lecon-header">
+                            <div class="lecon-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <h3>Leçon 11: L'imparfait</h3>
+                            <p class="lecon-subtitle">Aram dit : "Je connais l'imparfait !" ⏳</p>
+                        </div>
+                        <div class="lecon-content">
+                            <div class="lecon-exemple">je parlais, tu avais, il était…</div>
+                            <button class="btn btn-lecon" onclick="ouvrirLecon(11)">
+                                <i class="fas fa-play"></i> Voir la Leçon
+                            </button>
+                        </div>
+                    </div>
                     <div class="lecon-card" data-lecon="8">
                         <div class="lecon-header">
                             <div class="lecon-icon">
@@ -162,6 +177,21 @@
             </div>
             <div class="jeu-lecon-content">
                 <div class="lecon-game-grid">
+                    <div class="lecon-game-card" data-lecon="11">
+                        <div class="lecon-game-header">
+                            <div class="lecon-game-icon">
+                                <i class="fas fa-pencil-alt"></i>
+                            </div>
+                            <h3>Jeu : L'imparfait</h3>
+                            <p class="lecon-game-subtitle">Aram dit : "Conjugue à l'imparfait !" ✍️</p>
+                        </div>
+                        <div class="lecon-game-content">
+                            <div class="lecon-game-exemple">nous (être) → ...</div>
+                            <button class="btn btn-lecon-game" onclick="commencerJeuLecon(11)">
+                                <i class="fas fa-play"></i> Jouer
+                            </button>
+                        </div>
+                    </div>
                     <div class="lecon-game-card" data-lecon="8">
                         <div class="lecon-game-header">
                             <div class="lecon-game-icon">
@@ -687,6 +717,93 @@ function fermerLecon() {
 
 function getLeconData(leconId) {
     const lecons = {
+        11: {
+            number: 11,
+            title: "⏳ L'imparfait",
+            subtitle: "Je connais l'imparfait des verbes réguliers et être/avoir",
+            content: `
+                <div class="imparfait-lesson">
+                    <h3>Qu'est-ce que l'imparfait ?</h3>
+                    <ul>
+                        <li>L'imparfait est un <strong>temps du passé</strong>.</li>
+                        <li>Il sert à décrire une <strong>habitude</strong> ou une <strong>action qui dure</strong>.</li>
+                    </ul>
+                    <div class="examples">
+                        <p>Exemples :</p>
+                        <ul>
+                            <li>Quand j'étais petit, je <strong>jouais</strong> au football tous les mercredis.</li>
+                            <li>Il <strong>pleuvait</strong> ce jour-là.</li>
+                        </ul>
+                    </div>
+
+                    <hr/>
+                    <h3>Formation (verbes réguliers)</h3>
+                    <p><strong>Radical</strong> (base) + <strong>terminaison</strong> de l'imparfait</p>
+                    <div class="conjugation-grid">
+                        <div><strong>Terminaisons</strong></div>
+                        <div></div>
+                        <div>je / tu</div><div>-ais</div>
+                        <div>il/elle/on</div><div>-ait</div>
+                        <div>nous</div><div>-ions</div>
+                        <div>vous</div><div>-iez</div>
+                        <div>ils/elles</div><div>-aient</div>
+                    </div>
+
+                    <h4>Exemple avec PARLER</h4>
+                    <div class="conjugation-grid">
+                        <div>je</div><div><strong>parlais</strong></div>
+                        <div>tu</div><div><strong>parlais</strong></div>
+                        <div>il/elle/on</div><div><strong>parlait</strong></div>
+                        <div>nous</div><div><strong>parlions</strong></div>
+                        <div>vous</div><div><strong>parliez</strong></div>
+                        <div>ils/elles</div><div><strong>parlaient</strong></div>
+                    </div>
+
+                    <hr/>
+                    <h3>ÊTRE (irrégulier)</h3>
+                    <div class="conjugation-grid">
+                        <div>j'</div><div><strong>étais</strong></div>
+                        <div>tu</div><div><strong>étais</strong></div>
+                        <div>il/elle/on</div><div><strong>était</strong></div>
+                        <div>nous</div><div><strong>étions</strong></div>
+                        <div>vous</div><div><strong>étiez</strong></div>
+                        <div>ils/elles</div><div><strong>étaient</strong></div>
+                    </div>
+
+                    <h3>AVOIR (irrégulier)</h3>
+                    <div class="conjugation-grid">
+                        <div>j'</div><div><strong>avais</strong></div>
+                        <div>tu</div><div><strong>avais</strong></div>
+                        <div>il/elle/on</div><div><strong>avait</strong></div>
+                        <div>nous</div><div><strong>avions</strong></div>
+                        <div>vous</div><div><strong>aviez</strong></div>
+                        <div>ils/elles</div><div><strong>avaient</strong></div>
+                    </div>
+
+                    <hr/>
+                    <h3>Astuce</h3>
+                    <ol>
+                        <li>Prends <strong>nous</strong> au présent</li>
+                        <li>Enlève <strong>-ons</strong> → tu as le radical</li>
+                    </ol>
+                    <ul>
+                        <li>MANGER → nous mange<strong>ons</strong> → radical : <strong>mange-</strong> → je mangeais</li>
+                        <li>FINIR → nous finiss<strong>ons</strong> → radical : <strong>finiss-</strong> → je finissais</li>
+                        <li>FAIRE → nous fais<strong>ons</strong> → radical : <strong>fais-</strong> → je faisais</li>
+                    </ul>
+
+                    <hr/>
+                    <h3>Phrases exemples</h3>
+                    <ul>
+                        <li>Avant, nous <strong>habitions</strong> en Espagne.</li>
+                        <li>Tu <strong>avais</strong> un vélo rouge.</li>
+                        <li>Ils <strong>étaient</strong> contents de te voir.</li>
+                        <li>Chaque dimanche, ma grand-mère <strong>préparait</strong> des gâteaux.</li>
+                        <li>Vous <strong>aimiez</strong> jouer dehors quand vous étiez petits.</li>
+                    </ul>
+                </div>
+            `
+        },
         8: {
             number: 8,
             title: "🎯 Le Verbe",
@@ -857,6 +974,8 @@ function getPluralRule(singular, plural) {
 let jeuLeconActuel = null;
 let scoreJeuLecon = 0;
 let nbQuestionsJeuLecon = 0;
+let reponseJeuLeconCourante = null;
+let imparfaitParts = null;
 
 // Fonction pour commencer un jeu de leçon
 function commencerJeuLecon(leconId) {
@@ -944,6 +1063,44 @@ function genererQuestionJeuLecon(leconId) {
     let question, reponseCorrecte, messageAram;
     
     switch(leconId) {
+        case 11: // L'imparfait
+            const personnes = [
+                { label: 'je', key: 'je' },
+                { label: 'tu', key: 'tu' },
+                { label: 'il/elle/on', key: 'il' },
+                { label: 'nous', key: 'nous' },
+                { label: 'vous', key: 'vous' },
+                { label: 'ils/elles', key: 'ils' }
+            ];
+            const verbesImparfait = [
+                { verbe: 'parler', conj: { je:'parlais', tu:'parlais', il:'parlait', nous:'parlions', vous:'parliez', ils:'parlaient' } },
+                { verbe: 'finir', conj: { je:'finissais', tu:'finissais', il:'finissait', nous:'finissions', vous:'finissiez', ils:'finissaient' } },
+                { verbe: 'manger', conj: { je:'mangeais', tu:'mangeais', il:'mangeait', nous:'mangions', vous:'mangiez', ils:'mangeaient' } },
+                { verbe: 'faire', conj: { je:'faisais', tu:'faisais', il:'faisait', nous:'faisions', vous:'faisiez', ils:'faisaient' } },
+                { verbe: 'être', conj: { je:'étais', tu:'étais', il:'était', nous:'étions', vous:'étiez', ils:'étaient' } },
+                { verbe: 'avoir', conj: { je:'avais', tu:'avais', il:'avait', nous:'avions', vous:'aviez', ils:'avaient' } }
+            ];
+            const v = verbesImparfait[Math.floor(Math.random() * verbesImparfait.length)];
+            const p = personnes[Math.floor(Math.random() * personnes.length)];
+            question = `Conjugue le verbe "${v.verbe}" à <strong>${p.label}</strong> à l'imparfait :`;
+            reponseCorrecte = v.conj[p.key];
+            messageAram = "Super ! Tu maîtrises l'imparfait ! ⏳";
+            reponseJeuLeconCourante = reponseCorrecte.toLowerCase();
+            // Préparer séparation radical + terminaison
+            const terminaisons = { je:'ais', tu:'ais', il:'ait', nous:'ions', vous:'iez', ils:'aient' };
+            const ending = terminaisons[p.key];
+            const radical = reponseCorrecte.slice(0, reponseCorrecte.length - ending.length);
+            const poolRadicaux = Array.from(new Set([
+                radical,
+                v.verbe === 'être' ? 'ét' : 'parl',
+                v.verbe === 'avoir' ? 'av' : 'finiss',
+                'mang',
+                'fais'
+            ])).filter(r => r && r.length >= 2);
+            const radicalOptions = poolRadicaux.slice(0, 5);
+            const endingOptions = ['ais','ait','ions','iez','aient'];
+            imparfaitParts = { radicalCorrect: radical.toLowerCase(), endingCorrect: ending, radicalOptions, endingOptions };
+            break;
         case 8: // Le Verbe
             const phrases = [
                 { phrase: "Le chat mange sa nourriture.", verbe: "mange" },
@@ -987,22 +1144,68 @@ function genererQuestionJeuLecon(leconId) {
             break;
     }
     
-    document.getElementById('questionJeuLecon').textContent = question;
-    document.getElementById('reponseJeuLecon').value = '';
+    document.getElementById('questionJeuLecon').innerHTML = question;
     document.getElementById('feedbackJeuLecon').style.display = 'none';
+    const reponseArea = document.querySelector('#jeuLeconSection .reponse-area');
+    if (jeuLeconActuel === 11 && imparfaitParts) {
+        const radicalOptionsHTML = imparfaitParts.radicalOptions
+            .map(opt => `<option value="${opt}">${opt}-</option>`)
+            .join('');
+        const endingOptionsHTML = imparfaitParts.endingOptions
+            .map(opt => `<option value="${opt}">-${opt}</option>`)
+            .join('');
+        reponseArea.innerHTML = `
+            <select id="radicalSelect" class="reponse-input" style="max-width:220px;">
+                <option value="">Choisis le radical</option>
+                ${radicalOptionsHTML}
+            </select>
+            <select id="endingSelect" class="reponse-input" style="max-width:220px;">
+                <option value="">Choisis la terminaison</option>
+                ${endingOptionsHTML}
+            </select>
+            <button class="btn btn-primary" onclick="verifierReponseJeuLecon()">
+                <i class="fas fa-check"></i> Vérifier
+            </button>
+        `;
+    } else {
+        reponseArea.innerHTML = `
+            <input type="text" id="reponseJeuLecon" placeholder="Ta réponse..." class="reponse-input">
+            <button class="btn btn-primary" onclick="verifierReponseJeuLecon()">
+                <i class="fas fa-check"></i> Vérifier
+            </button>
+        `;
+    }
 }
 
 function verifierReponseJeuLecon() {
-    const reponse = document.getElementById('reponseJeuLecon').value.trim();
-    if (!reponse) {
-        alert('Veuillez entrer une réponse !');
-        return;
+    let reponseCorrecte;
+    // Priorité: si une réponse courante a été fixée (ex: leçon 11), on l'utilise
+    if (reponseJeuLeconCourante) {
+        reponseCorrecte = reponseJeuLeconCourante;
+    } else {
+        // Fallback legacy
+        reponseCorrecte = getReponseCorrecteJeuLecon(jeuLeconActuel);
     }
-
-    // Pour simplifier, on utilise des réponses prédéfinies
-    // Dans une vraie application, on ferait un appel API
-    const reponseCorrecte = getReponseCorrecteJeuLecon(jeuLeconActuel);
-    const reponseUtilisateur = reponse.toLowerCase();
+    let reponseUtilisateur = '';
+    const radicalSel = document.getElementById('radicalSelect');
+    const endingSel = document.getElementById('endingSelect');
+    if (radicalSel && endingSel) {
+        const rad = radicalSel.value.trim();
+        const end = endingSel.value.trim();
+        if (!rad || !end) {
+            alert('Choisis un radical ET une terminaison !');
+            return;
+        }
+        reponseUtilisateur = (rad + end).toLowerCase();
+    } else {
+        const input = document.getElementById('reponseJeuLecon');
+        const reponse = input ? input.value.trim() : '';
+        if (!reponse) {
+            alert('Veuillez entrer une réponse !');
+            return;
+        }
+        reponseUtilisateur = reponse.toLowerCase();
+    }
     
     nbQuestionsJeuLecon++;
     document.getElementById('nbQuestionsJeuLecon').textContent = nbQuestionsJeuLecon;
@@ -1012,13 +1215,15 @@ function verifierReponseJeuLecon() {
         document.getElementById('scoreJeuLecon').textContent = scoreJeuLecon;
         
         document.getElementById('messageFeedbackJeuLecon').innerHTML = 
-            `Aram dit : "BRAVO ! ${reponse} est correct ! 🎉"`;
+            `Aram dit : "BRAVO ! ${reponseUtilisateur} est correct ! 🎉"`;
     } else {
         document.getElementById('messageFeedbackJeuLecon').innerHTML = 
             `Aram dit : "Non ! La bonne réponse est : ${reponseCorrecte}. Essaie encore ! 💪"`;
     }
     
     document.getElementById('feedbackJeuLecon').style.display = 'block';
+    reponseJeuLeconCourante = null;
+    imparfaitParts = null;
     
     // Générer une nouvelle question après 2 secondes
     setTimeout(() => {
@@ -1030,6 +1235,7 @@ function getReponseCorrecteJeuLecon(leconId) {
     // Cette fonction devrait normalement faire un appel API
     // Pour l'instant, on retourne des réponses prédéfinies
     const reponses = {
+        11: ["parlais","parlais","parlait","parlions","parliez","parlaient","finissais","finissais","finissait","finissions","finissiez","finissaient","mangeais","mangeais","mangeait","mangions","mangiez","mangeaient","faisais","faisais","faisait","faisions","faisiez","faisaient","étais","étais","était","étions","étiez","étaient","avais","avais","avait","avions","aviez","avaient"],
         8: ["mange", "jouent", "cuisine", "lit", "chantent"],
         9: ["chante", "mange", "joue", "lit", "écrit"],
         25: ["chats", "chevaux", "livres", "oiseaux", "nez"]
