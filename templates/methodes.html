@@ -1161,12 +1161,24 @@ function genererChoixFacile(reponseCorrecte) {
     const choix = [reponseCorrecte];
     
     // Générer seulement 2 mauvaises réponses
-    while (choix.length < 3) {
-        const variation = Math.floor(Math.random() * 3) - 1; // -1, 0, ou +1
+    const tentativesMax = 50; // Éviter boucle infinie
+    let tentatives = 0;
+    
+    while (choix.length < 3 && tentatives < tentativesMax) {
+        tentatives++;
+        const variation = Math.floor(Math.random() * 5) - 2; // -2, -1, 0, +1, +2
         const mauvaiseReponse = reponseCorrecte + variation;
         
-        if (mauvaiseReponse >= 0 && mauvaiseReponse <= 10 && !choix.includes(mauvaiseReponse) && mauvaiseReponse !== reponseCorrecte) {
+        if (mauvaiseReponse >= 0 && mauvaiseReponse <= 10 && !choix.includes(mauvaiseReponse)) {
             choix.push(mauvaiseReponse);
+        }
+    }
+    
+    // Si on n'a pas assez de choix, compléter avec des valeurs aléatoires
+    while (choix.length < 3) {
+        const valeurAleatoire = Math.floor(Math.random() * 11); // 0 à 10
+        if (!choix.includes(valeurAleatoire)) {
+            choix.push(valeurAleatoire);
         }
     }
     
