@@ -297,6 +297,18 @@
                         <i class="fas fa-play"></i> Jouer
                     </button>
                 </div>
+                
+                <!-- Jeu de Soustractions Très Facile -->
+                <div class="jeu-card subtraction-easy-game-card">
+                    <div class="jeu-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <h3>Soustractions Très Faciles</h3>
+                    <p>Apprends avec des images ! Pour les débutants 🎈</p>
+                    <button class="btn btn-jeu" onclick="commencerJeuSoustractionFacile()">
+                        <i class="fas fa-play"></i> Jouer
+                    </button>
+                </div>
             </div>
         </div>
         
@@ -351,6 +363,70 @@
                 </div>
                 
                 <div id="celebrationSoustraction" class="celebration-soustraction">
+                    <!-- Animation de célébration -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Interface du Jeu de Soustractions Facile -->
+        <div id="jeuSoustractionFacileInterface" class="jeu-soustraction-facile-interface" style="display: none;">
+            <div class="jeu-soustraction-facile-container">
+                <div class="jeu-soustraction-facile-header">
+                    <h2 class="jeu-soustraction-facile-title">🎈 Soustractions Très Faciles</h2>
+                    <div class="jeu-soustraction-facile-score">
+                        <div class="score-item-facile">
+                            <i class="fas fa-trophy"></i>
+                            <span id="scoreSoustractionFacile">0</span> / <span id="totalQuestionsFacile">0</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-close-game" onclick="fermerJeuSoustractionFacile()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="jeu-soustraction-facile-content">
+                    <div class="aram-encouragement-facile">
+                        <div class="aram-avatar-facile">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <p id="aramEncouragementFacile">Aram dit : "Compte bien les objets ! 🎈"</p>
+                    </div>
+                    
+                    <div class="question-visuelle">
+                        <h3 id="questionFacile">5 - 2 = ?</h3>
+                        <div class="explication-visuelle">
+                            <div class="objets-container">
+                                <div id="objetsTotaux" class="objets-totaux">
+                                    <!-- Les objets seront générés ici -->
+                                </div>
+                            </div>
+                            <div class="instruction-visuelle">
+                                <p id="instructionFacile">Je commence avec <strong id="nombreDepart">5</strong> 🎈</p>
+                                <p id="instructionEnlever">J'enlève <strong id="nombreEnlever">2</strong> 🎈</p>
+                                <p class="question-finale">Combien reste-t-il ? 🤔</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="choixReponsesFacile" class="choix-reponses-facile">
+                        <!-- Les boutons de réponses seront générés ici -->
+                    </div>
+                    
+                    <div id="feedbackFacile" class="feedback-facile">
+                        <!-- Feedback après réponse -->
+                    </div>
+                    
+                    <div class="jeu-facile-buttons">
+                        <button id="btnNouvelleFacile" class="btn btn-primary" onclick="nouvelleQuestionFacile()" style="display: none;">
+                            <i class="fas fa-forward"></i> Question Suivante
+                        </button>
+                        <button class="btn btn-warning" onclick="recommencerJeuFacile()">
+                            <i class="fas fa-redo"></i> Recommencer
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="celebrationFacile" class="celebration-facile">
                     <!-- Animation de célébration -->
                 </div>
             </div>
@@ -958,6 +1034,273 @@ function fermerJeuSoustraction() {
             message = `👍 BIEN JOUÉ ! ${soustractionScore} points ! Tu progresses bien !`;
         } else {
             message = `💪 CONTINUE ! ${soustractionScore} points ! Plus tu pratiques, meilleur tu deviens !`;
+        }
+        
+        alert(`Aram dit : "${message}"`);
+    }
+}
+
+// ============================================
+// JEU DE SOUSTRACTIONS TRÈS FACILE
+// ============================================
+
+let scoreFacile = 0;
+let totalQuestionsFacile = 0;
+let soustractionFacileActuelle = null;
+let reponseFacileCorrecte = null;
+let dejaReponduFacile = false;
+
+const emojisObjets = ['🎈', '🍎', '⭐', '🌸', '🦋', '🎨', '🧸', '🚗', '🍓', '🌈'];
+
+const messagesEncouragementFacile = [
+    "Bravo ! Tu comptes très bien ! 🎉",
+    "Super ! Continue comme ça ! ⭐",
+    "Excellent ! Tu es fort ! 💪",
+    "Génial ! Tu as trouvé ! 🌟",
+    "Fantastique ! 🎊",
+    "Magnifique travail ! 🏆"
+];
+
+const messagesErreurFacile = [
+    "Presque ! Regarde bien les objets ! 👀",
+    "Pas grave ! Compte encore une fois ! 🤗",
+    "On réessaie ? Tu vas y arriver ! 💫",
+    "C'est en pratiquant qu'on apprend ! 😊"
+];
+
+function commencerJeuSoustractionFacile() {
+    document.getElementById('jeuSoustractionFacileInterface').style.display = 'block';
+    
+    scoreFacile = 0;
+    totalQuestionsFacile = 0;
+    dejaReponduFacile = false;
+    
+    document.getElementById('scoreSoustractionFacile').textContent = scoreFacile;
+    document.getElementById('totalQuestionsFacile').textContent = totalQuestionsFacile;
+    document.getElementById('feedbackFacile').innerHTML = '';
+    document.getElementById('btnNouvelleFacile').style.display = 'none';
+    
+    genererQuestionFacile();
+    
+    setTimeout(() => {
+        document.getElementById('jeuSoustractionFacileInterface').scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+}
+
+function genererQuestionFacile() {
+    dejaReponduFacile = false;
+    document.getElementById('feedbackFacile').innerHTML = '';
+    document.getElementById('btnNouvelleFacile').style.display = 'none';
+    
+    // Nombres de 1 à 10 maximum, soustraction jusqu'à 5
+    const a = Math.floor(Math.random() * 8) + 3; // 3 à 10
+    const b = Math.floor(Math.random() * Math.min(a - 1, 5)) + 1; // 1 à min(a-1, 5)
+    
+    reponseFacileCorrecte = a - b;
+    soustractionFacileActuelle = { a, b };
+    
+    // Choisir un emoji aléatoire pour cette question
+    const emojiChoisi = emojisObjets[Math.floor(Math.random() * emojisObjets.length)];
+    
+    // Afficher la question
+    document.getElementById('questionFacile').textContent = `${a} - ${b} = ?`;
+    document.getElementById('nombreDepart').textContent = a;
+    document.getElementById('nombreEnlever').textContent = b;
+    document.getElementById('instructionFacile').innerHTML = `Je commence avec <strong>${a}</strong> ${emojiChoisi}`;
+    document.getElementById('instructionEnlever').innerHTML = `J'enlève <strong>${b}</strong> ${emojiChoisi}`;
+    
+    // Afficher les objets visuellement
+    afficherObjetsVisuels(a, b, emojiChoisi);
+    
+    // Générer les choix de réponses (seulement 3 choix pour le jeu facile)
+    const choix = genererChoixFacile(reponseFacileCorrecte);
+    afficherChoixFacile(choix);
+    
+    // Message d'encouragement
+    const encouragements = [
+        "Compte bien les objets ! 🎈",
+        "Regarde combien il en reste ! 👀",
+        "Tu peux compter sur tes doigts ! ✋",
+        "Prends ton temps ! 😊",
+        "À toi de jouer ! 🌟"
+    ];
+    document.getElementById('aramEncouragementFacile').textContent = 
+        `Aram dit : "${encouragements[Math.floor(Math.random() * encouragements.length)]}"`;
+}
+
+function afficherObjetsVisuels(total, aEnlever, emoji) {
+    const container = document.getElementById('objetsTotaux');
+    container.innerHTML = '';
+    
+    for (let i = 0; i < total; i++) {
+        const objet = document.createElement('div');
+        objet.className = 'objet-item';
+        objet.textContent = emoji;
+        
+        // Marquer les objets à enlever
+        if (i >= (total - aEnlever)) {
+            objet.classList.add('objet-enleve');
+        }
+        
+        container.appendChild(objet);
+    }
+    
+    // Animation progressive pour montrer quels objets sont enlevés
+    setTimeout(() => {
+        const objetsEnleves = container.querySelectorAll('.objet-enleve');
+        objetsEnleves.forEach((obj, index) => {
+            setTimeout(() => {
+                obj.style.opacity = '0.3';
+                obj.style.textDecoration = 'line-through';
+            }, index * 200);
+        });
+    }, 500);
+}
+
+function genererChoixFacile(reponseCorrecte) {
+    const choix = [reponseCorrecte];
+    
+    // Générer seulement 2 mauvaises réponses
+    while (choix.length < 3) {
+        const variation = Math.floor(Math.random() * 3) - 1; // -1, 0, ou +1
+        const mauvaiseReponse = reponseCorrecte + variation;
+        
+        if (mauvaiseReponse >= 0 && mauvaiseReponse <= 10 && !choix.includes(mauvaiseReponse) && mauvaiseReponse !== reponseCorrecte) {
+            choix.push(mauvaiseReponse);
+        }
+    }
+    
+    return choix.sort(() => Math.random() - 0.5);
+}
+
+function afficherChoixFacile(choix) {
+    const container = document.getElementById('choixReponsesFacile');
+    container.innerHTML = '';
+    
+    choix.forEach(reponse => {
+        const button = document.createElement('button');
+        button.className = 'btn-choix-facile';
+        button.textContent = reponse;
+        button.onclick = () => verifierReponseFacile(reponse, button);
+        container.appendChild(button);
+    });
+}
+
+function verifierReponseFacile(reponse, buttonElement) {
+    if (dejaReponduFacile) return;
+    
+    dejaReponduFacile = true;
+    totalQuestionsFacile++;
+    document.getElementById('totalQuestionsFacile').textContent = totalQuestionsFacile;
+    
+    const feedbackDiv = document.getElementById('feedbackFacile');
+    const allButtons = document.querySelectorAll('.btn-choix-facile');
+    
+    if (reponse === reponseFacileCorrecte) {
+        // Bonne réponse
+        scoreFacile++;
+        document.getElementById('scoreSoustractionFacile').textContent = scoreFacile;
+        
+        buttonElement.classList.add('correct-facile');
+        
+        // Mettre en évidence les objets restants
+        const objetsRestants = document.querySelectorAll('.objet-item:not(.objet-enleve)');
+        objetsRestants.forEach((obj, index) => {
+            setTimeout(() => {
+                obj.style.transform = 'scale(1.3)';
+                obj.style.filter = 'brightness(1.5)';
+            }, index * 100);
+        });
+        
+        const messageAleatoire = messagesEncouragementFacile[Math.floor(Math.random() * messagesEncouragementFacile.length)];
+        feedbackDiv.innerHTML = `
+            <div class="feedback-correct-facile">
+                <div class="feedback-icon-facile">✅</div>
+                <div class="feedback-message-facile">${messageAleatoire}</div>
+                <div class="feedback-calcul-facile">
+                    ${soustractionFacileActuelle.a} - ${soustractionFacileActuelle.b} = ${reponseFacileCorrecte}
+                    <br>Il reste bien <strong>${reponseFacileCorrecte}</strong> objets ! 🎉
+                </div>
+            </div>
+        `;
+        
+        afficherCelebrationFacile();
+        allButtons.forEach(btn => btn.disabled = true);
+        document.getElementById('btnNouvelleFacile').style.display = 'inline-block';
+        
+    } else {
+        // Mauvaise réponse
+        buttonElement.classList.add('incorrect-facile');
+        
+        allButtons.forEach(btn => {
+            if (parseInt(btn.textContent) === reponseFacileCorrecte) {
+                btn.classList.add('correct-facile');
+            }
+            btn.disabled = true;
+        });
+        
+        const messageAleatoire = messagesErreurFacile[Math.floor(Math.random() * messagesErreurFacile.length)];
+        feedbackDiv.innerHTML = `
+            <div class="feedback-incorrect-facile">
+                <div class="feedback-icon-facile">❌</div>
+                <div class="feedback-message-facile">${messageAleatoire}</div>
+                <div class="feedback-calcul-facile">
+                    La bonne réponse est : ${reponseFacileCorrecte}
+                    <br>Compte les objets qui restent ! 👀
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('btnNouvelleFacile').style.display = 'inline-block';
+    }
+}
+
+function afficherCelebrationFacile() {
+    const celebration = document.getElementById('celebrationFacile');
+    
+    const emojis = ['🎉', '🎊', '⭐', '🌟', '✨', '🎈', '🏆', '👏'];
+    
+    for (let i = 0; i < 15; i++) {
+        const emoji = document.createElement('div');
+        emoji.className = 'celebration-emoji-facile';
+        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        emoji.style.left = Math.random() * 100 + '%';
+        emoji.style.animationDelay = Math.random() * 0.5 + 's';
+        celebration.appendChild(emoji);
+        
+        setTimeout(() => {
+            emoji.remove();
+        }, 2500);
+    }
+}
+
+function nouvelleQuestionFacile() {
+    genererQuestionFacile();
+}
+
+function recommencerJeuFacile() {
+    scoreFacile = 0;
+    totalQuestionsFacile = 0;
+    document.getElementById('scoreSoustractionFacile').textContent = scoreFacile;
+    document.getElementById('totalQuestionsFacile').textContent = totalQuestionsFacile;
+    genererQuestionFacile();
+}
+
+function fermerJeuSoustractionFacile() {
+    document.getElementById('jeuSoustractionFacileInterface').style.display = 'none';
+    
+    if (totalQuestionsFacile > 0) {
+        const pourcentage = Math.round((scoreFacile / totalQuestionsFacile) * 100);
+        let message = '';
+        
+        if (pourcentage === 100) {
+            message = `🏆 PARFAIT ! ${totalQuestionsFacile}/${totalQuestionsFacile} ! Tu es un champion !`;
+        } else if (pourcentage >= 80) {
+            message = `🌟 SUPER ! ${scoreFacile}/${totalQuestionsFacile} bonnes réponses ! Continue comme ça !`;
+        } else if (pourcentage >= 50) {
+            message = `👍 BIEN ! ${scoreFacile}/${totalQuestionsFacile} ! Tu progresses !`;
+        } else {
+            message = `💪 COURAGE ! ${scoreFacile}/${totalQuestionsFacile} ! Plus tu joues, plus tu apprends !`;
         }
         
         alert(`Aram dit : "${message}"`);
