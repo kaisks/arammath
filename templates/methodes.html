@@ -285,6 +285,74 @@
                         <i class="fas fa-stopwatch"></i> Jouer
                     </button>
                 </div>
+                
+                <!-- Jeu de Soustractions Simples -->
+                <div class="jeu-card subtraction-game-card">
+                    <div class="jeu-icon">
+                        <i class="fas fa-minus-circle"></i>
+                    </div>
+                    <h3>Jeu Soustractions Simples</h3>
+                    <p>Pratique les soustractions avec Aram ! 🌟</p>
+                    <button class="btn btn-jeu" onclick="commencerJeuSoustraction()">
+                        <i class="fas fa-play"></i> Jouer
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Interface du Jeu de Soustractions -->
+        <div id="jeuSoustractionInterface" class="jeu-soustraction-interface" style="display: none;">
+            <div class="jeu-soustraction-container">
+                <div class="jeu-soustraction-header">
+                    <h2 class="jeu-soustraction-title">🎯 Soustractions avec Aram</h2>
+                    <div class="jeu-soustraction-score">
+                        <div class="score-item">
+                            <i class="fas fa-star"></i>
+                            <span id="scoreSoustraction">0</span> points
+                        </div>
+                        <div class="score-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="questionsSoustraction">0</span> questions
+                        </div>
+                    </div>
+                    <button class="btn btn-close-game" onclick="fermerJeuSoustraction()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="jeu-soustraction-content">
+                    <div class="aram-encouragement">
+                        <div class="aram-avatar-game">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <p id="aramEncouragement">Aram dit : "Tu peux le faire ! 💪"</p>
+                    </div>
+                    
+                    <div class="question-soustraction">
+                        <h3 id="questionSoustraction">? - ? = ?</h3>
+                    </div>
+                    
+                    <div id="choixReponses" class="choix-reponses">
+                        <!-- Les boutons de réponses seront générés ici -->
+                    </div>
+                    
+                    <div id="feedbackSoustraction" class="feedback-soustraction">
+                        <!-- Feedback après réponse -->
+                    </div>
+                    
+                    <div class="jeu-soustraction-buttons">
+                        <button id="btnNouvelleSoustraction" class="btn btn-primary" onclick="nouvelleQuestionSoustraction()" style="display: none;">
+                            <i class="fas fa-forward"></i> Question Suivante
+                        </button>
+                        <button class="btn btn-warning" onclick="recommencerJeuSoustraction()">
+                            <i class="fas fa-redo"></i> Recommencer
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="celebrationSoustraction" class="celebration-soustraction">
+                    <!-- Animation de célébration -->
+                </div>
             </div>
         </div>
     </div>
@@ -661,6 +729,239 @@ function arreterJeuTable() {
     jeuTableQuestions = [];
     jeuTableCurrentQuestion = 0;
     jeuTableScore = 0;
+}
+
+// ============================================
+// JEU DE SOUSTRACTIONS SIMPLES
+// ============================================
+
+let soustractionScore = 0;
+let soustractionQuestions = 0;
+let soustractionActuelle = null;
+let soustractionReponseCorrecte = null;
+let soustractionDejaRepondu = false;
+
+const messagesEncouragement = [
+    "Super ! Continue comme ça ! 🌟",
+    "Excellent travail ! 💪",
+    "Tu es incroyable ! 🎉",
+    "Bravo champion ! 🏆",
+    "Fantastique ! 🌈",
+    "Tu assures ! 🚀",
+    "Magnifique ! ✨",
+    "Tu es un pro ! 🎯"
+];
+
+const messagesMauvaisReponse = [
+    "Pas grave ! Essaie encore ! 💪",
+    "On apprend de ses erreurs ! 😊",
+    "Presque ! Tu vas y arriver ! 🌟",
+    "Continue d'essayer ! 💫",
+    "Ne te décourage pas ! 🤗"
+];
+
+function commencerJeuSoustraction() {
+    // Afficher l'interface du jeu
+    document.getElementById('jeuSoustractionInterface').style.display = 'block';
+    
+    // Réinitialiser le jeu
+    soustractionScore = 0;
+    soustractionQuestions = 0;
+    soustractionDejaRepondu = false;
+    
+    // Mettre à jour l'affichage
+    document.getElementById('scoreSoustraction').textContent = soustractionScore;
+    document.getElementById('questionsSoustraction').textContent = soustractionQuestions;
+    document.getElementById('feedbackSoustraction').innerHTML = '';
+    document.getElementById('btnNouvelleSoustraction').style.display = 'none';
+    
+    // Générer la première question
+    genererQuestionSoustraction();
+    
+    // Scroller vers le jeu
+    setTimeout(() => {
+        document.getElementById('jeuSoustractionInterface').scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+}
+
+function genererQuestionSoustraction() {
+    soustractionDejaRepondu = false;
+    document.getElementById('feedbackSoustraction').innerHTML = '';
+    document.getElementById('btnNouvelleSoustraction').style.display = 'none';
+    
+    // Générer deux nombres (résultat toujours positif, nombres de 1 à 20)
+    const a = Math.floor(Math.random() * 20) + 1; // 1 à 20
+    const b = Math.floor(Math.random() * Math.min(a, 15)) + 1; // 1 à min(a, 15)
+    
+    soustractionReponseCorrecte = a - b;
+    soustractionActuelle = { a, b };
+    
+    // Afficher la question
+    document.getElementById('questionSoustraction').textContent = `${a} - ${b} = ?`;
+    
+    // Générer les choix de réponses
+    const choix = genererChoixReponses(soustractionReponseCorrecte);
+    afficherChoixReponses(choix);
+    
+    // Message d'encouragement aléatoire
+    const encouragements = [
+        "Tu peux le faire ! 💪",
+        "Réfléchis bien ! 🤔",
+        "Quelle est la bonne réponse ? 🎯",
+        "À toi de jouer ! 🌟",
+        "Je crois en toi ! 💫"
+    ];
+    document.getElementById('aramEncouragement').textContent = 
+        `Aram dit : "${encouragements[Math.floor(Math.random() * encouragements.length)]}"`;
+}
+
+function genererChoixReponses(reponseCorrecte) {
+    const choix = [reponseCorrecte];
+    
+    // Générer 3 mauvaises réponses proches
+    while (choix.length < 4) {
+        // Variation de -3 à +3
+        const variation = Math.floor(Math.random() * 7) - 3;
+        const mauvaiseReponse = reponseCorrecte + variation;
+        
+        // Vérifier que la réponse est valide et unique
+        if (mauvaiseReponse >= 0 && mauvaiseReponse <= 20 && !choix.includes(mauvaiseReponse)) {
+            choix.push(mauvaiseReponse);
+        }
+    }
+    
+    // Mélanger les choix
+    return choix.sort(() => Math.random() - 0.5);
+}
+
+function afficherChoixReponses(choix) {
+    const container = document.getElementById('choixReponses');
+    container.innerHTML = '';
+    
+    choix.forEach(reponse => {
+        const button = document.createElement('button');
+        button.className = 'btn-choix-soustraction';
+        button.textContent = reponse;
+        button.onclick = () => verifierReponseSoustraction(reponse, button);
+        container.appendChild(button);
+    });
+}
+
+function verifierReponseSoustraction(reponse, buttonElement) {
+    if (soustractionDejaRepondu) return;
+    
+    soustractionDejaRepondu = true;
+    soustractionQuestions++;
+    document.getElementById('questionsSoustraction').textContent = soustractionQuestions;
+    
+    const feedbackDiv = document.getElementById('feedbackSoustraction');
+    const allButtons = document.querySelectorAll('.btn-choix-soustraction');
+    
+    if (reponse === soustractionReponseCorrecte) {
+        // Bonne réponse
+        soustractionScore += 10;
+        document.getElementById('scoreSoustraction').textContent = soustractionScore;
+        
+        buttonElement.classList.add('correct');
+        
+        // Message de félicitation
+        const messageAleatoire = messagesEncouragement[Math.floor(Math.random() * messagesEncouragement.length)];
+        feedbackDiv.innerHTML = `
+            <div class="feedback-correct">
+                <div class="feedback-icon">✅</div>
+                <div class="feedback-message">${messageAleatoire}</div>
+                <div class="feedback-calcul">${soustractionActuelle.a} - ${soustractionActuelle.b} = ${soustractionReponseCorrecte}</div>
+            </div>
+        `;
+        
+        // Animation de célébration
+        afficherCelebration();
+        
+        // Désactiver tous les boutons
+        allButtons.forEach(btn => btn.disabled = true);
+        
+        // Afficher le bouton "Question Suivante"
+        document.getElementById('btnNouvelleSoustraction').style.display = 'inline-block';
+        
+    } else {
+        // Mauvaise réponse
+        buttonElement.classList.add('incorrect');
+        
+        // Afficher la bonne réponse en vert
+        allButtons.forEach(btn => {
+            if (parseInt(btn.textContent) === soustractionReponseCorrecte) {
+                btn.classList.add('correct');
+            }
+            btn.disabled = true;
+        });
+        
+        const messageAleatoire = messagesMauvaisReponse[Math.floor(Math.random() * messagesMauvaisReponse.length)];
+        feedbackDiv.innerHTML = `
+            <div class="feedback-incorrect">
+                <div class="feedback-icon">❌</div>
+                <div class="feedback-message">${messageAleatoire}</div>
+                <div class="feedback-calcul">La bonne réponse était : ${soustractionActuelle.a} - ${soustractionActuelle.b} = ${soustractionReponseCorrecte}</div>
+            </div>
+        `;
+        
+        // Afficher le bouton "Question Suivante"
+        document.getElementById('btnNouvelleSoustraction').style.display = 'inline-block';
+    }
+}
+
+function afficherCelebration() {
+    const celebration = document.getElementById('celebrationSoustraction');
+    
+    // Créer des émojis animés
+    const emojis = ['⭐', '🌟', '✨', '🎉', '🎊', '💫', '🏆'];
+    
+    for (let i = 0; i < 12; i++) {
+        const emoji = document.createElement('div');
+        emoji.className = 'celebration-emoji';
+        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        emoji.style.left = Math.random() * 100 + '%';
+        emoji.style.animationDelay = Math.random() * 0.5 + 's';
+        celebration.appendChild(emoji);
+        
+        // Retirer l'émoji après l'animation
+        setTimeout(() => {
+            emoji.remove();
+        }, 2000);
+    }
+}
+
+function nouvelleQuestionSoustraction() {
+    genererQuestionSoustraction();
+}
+
+function recommencerJeuSoustraction() {
+    soustractionScore = 0;
+    soustractionQuestions = 0;
+    document.getElementById('scoreSoustraction').textContent = soustractionScore;
+    document.getElementById('questionsSoustraction').textContent = soustractionQuestions;
+    genererQuestionSoustraction();
+}
+
+function fermerJeuSoustraction() {
+    document.getElementById('jeuSoustractionInterface').style.display = 'none';
+    
+    // Message de fin si le joueur a joué
+    if (soustractionQuestions > 0) {
+        const pourcentage = Math.round((soustractionScore / (soustractionQuestions * 10)) * 100);
+        let message = '';
+        
+        if (pourcentage === 100) {
+            message = `🏆 PARFAIT ! ${soustractionQuestions} questions, 100% de réussite ! Tu es un champion !`;
+        } else if (pourcentage >= 80) {
+            message = `🌟 EXCELLENT ! ${soustractionScore} points sur ${soustractionQuestions} questions ! Continue comme ça !`;
+        } else if (pourcentage >= 60) {
+            message = `👍 BIEN JOUÉ ! ${soustractionScore} points ! Tu progresses bien !`;
+        } else {
+            message = `💪 CONTINUE ! ${soustractionScore} points ! Plus tu pratiques, meilleur tu deviens !`;
+        }
+        
+        alert(`Aram dit : "${message}"`);
+    }
 }
 </script>
 {% endblock %}
