@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Profil - {{ user.username }} - Aram{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <i class="fas fa-user-circle"></i>
+        </div>
+        <h1 class="profile-title">Profil de {{ user.username }}</h1>
+        <p class="profile-subtitle">Membre depuis {{ user.created_at.strftime('%d/%m/%Y') }}</p>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ stats.total_score }}</h3>
+                <p>Score total</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-tasks"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ stats.total_exercises }}</h3>
+                <p>Exercices complétés</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ stats.success_rate }}%</h3>
+                <p>Taux de réussite</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ stats.favorite_method or 'Aucune' }}</h3>
+                <p>Méthode favorite</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="exercises-breakdown">
+        <h2 class="section-title">Répartition des exercices</h2>
+        <div class="breakdown-grid">
+            <div class="breakdown-item">
+                <i class="fas fa-calculator"></i>
+                <span>{{ stats.math_count }} Mathématiques</span>
+            </div>
+            <div class="breakdown-item">
+                <i class="fas fa-book"></i>
+                <span>{{ stats.francais_count }} Français</span>
+            </div>
+            <div class="breakdown-item">
+                <i class="fas fa-globe"></i>
+                <span>{{ stats.anglais_count }} Anglais</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="recent-exercises">
+        <h2 class="section-title">Derniers exercices</h2>
+        {% if exercises %}
+        <div class="exercises-list">
+            {% for exercise in exercises %}
+            <div class="exercise-item {% if exercise.correct %}correct{% else %}incorrect{% endif %}">
+                <div class="exercise-result">
+                    {% if exercise.correct %}
+                    <i class="fas fa-check-circle"></i>
+                    {% else %}
+                    <i class="fas fa-times-circle"></i>
+                    {% endif %}
+                </div>
+                <div class="exercise-info">
+                    <div class="exercise-calcul">{{ exercise.calcul }}</div>
+                    <div class="exercise-meta">
+                        <span>{{ exercise.exercise_type }}</span>
+                        {% if exercise.methode %}
+                        <span>• {{ exercise.methode }}</span>
+                        {% endif %}
+                        <span>• {{ exercise.date.strftime('%d/%m/%Y %H:%M') }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-exercises">
+            <i class="fas fa-inbox"></i>
+            <p>Tu n'as pas encore fait d'exercices. Va jouer avec Aram ! 🎲</p>
+            <a href="{{ url_for('jeu') }}" class="btn btn-primary">
+                <i class="fas fa-gamepad"></i> Commencer à jouer
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+

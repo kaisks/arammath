@@ -16,6 +16,23 @@
                 <span>Aram</span>
             </div>
             <div class="nav-menu">
+                {% if session.get('parent_id') %}
+                <a href="{{ url_for('dashboard_parent') }}" class="nav-link">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="{{ url_for('enfant_create') }}" class="nav-link">
+                    <i class="fas fa-user-plus"></i> Enfants
+                </a>
+                <a href="{{ url_for('session_create') }}" class="nav-link">
+                    <i class="fas fa-book"></i> Sessions
+                </a>
+                <a href="{{ url_for('chat') }}" class="nav-link">
+                    <i class="fas fa-comments"></i> Chat
+                </a>
+                <a href="{{ url_for('logout') }}" class="nav-link">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </a>
+                {% else %}
                 <a href="{{ url_for('index') }}" class="nav-link">
                     <i class="fas fa-home"></i> Accueil
                 </a>
@@ -31,12 +48,16 @@
                 <a href="{{ url_for('anglais') }}" class="nav-link">
                     <i class="fas fa-globe"></i> Anglais
                 </a>
-                <a href="{{ url_for('pas_touche') }}" class="nav-link">
-                    <i class="fas fa-gamepad"></i> Pas Touché
+                <a href="{{ url_for('chat') }}" class="nav-link">
+                    <i class="fas fa-comments"></i> Chat
                 </a>
-                <a href="{{ url_for('devoirs') }}" class="nav-link">
-                    <i class="fas fa-tasks"></i> Devoirs du jour
+                <a href="{{ url_for('login') }}" class="nav-link btn-nav-login">
+                    <i class="fas fa-sign-in-alt"></i> Connexion
                 </a>
+                <a href="{{ url_for('register') }}" class="nav-link btn-nav-register">
+                    <i class="fas fa-user-plus"></i> Inscription
+                </a>
+                {% endif %}
             </div>
         </div>
     </nav>
@@ -50,6 +71,43 @@
             <p>&copy; 2024 Aram - Ton assistant pour les additions ! 🤖</p>
         </div>
     </footer>
+
+    <!-- Bouton chat flottant -->
+    <div class="chat-widget" id="chatWidget">
+        <button class="chat-toggle" id="chatToggle">
+            <i class="fas fa-comments"></i>
+            <span class="chat-badge" id="chatBadge">1</span>
+        </button>
+        <div class="chat-popup" id="chatPopup">
+            <div class="chat-popup-header">
+                <div class="chat-popup-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>Chat avec Aram</h3>
+                <button class="chat-close" id="chatClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-popup-messages" id="chatPopupMessages">
+                <div class="message message-assistant">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            Salut ! 👋 Je suis Aram ! Pose-moi tes questions, je suis là pour t'aider ! 😊
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-popup-input">
+                <input type="text" id="chatPopupInput" placeholder="Écris ton message..." autocomplete="off">
+                <button id="chatPopupSend">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     {% block scripts %}{% endblock %}

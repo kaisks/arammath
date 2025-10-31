@@ -4,12 +4,42 @@
 Application Web Aram - Méthodes d'Addition
 """
 
-from flask import Flask, render_template, request, jsonify, session
+from flask import Flask, render_template, request, jsonify, session as flask_session, redirect, url_for, flash
+from flask_pymongo import PyMongo
+from bson import ObjectId
 import random
 import json
+import os
+from datetime import datetime
+from functools import wraps
+
+# Charger les variables d'environnement depuis .env
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    # python-dotenv n'est pas installé, ce n'est pas grave
+    pass
+
+# Import optionnel d'Anthropic
+try:
+    from anthropic import Anthropic
+    ANTHROPIC_AVAILABLE = True
+except ImportError:
+    ANTHROPIC_AVAILABLE = False
+    Anthropic = None
 
 app = Flask(__name__)
 app.secret_key = 'aram_math_secret_key_2024'
+
+# Configuration MongoDB
+mongo_uri = os.getenv('MONGO_URI', 'mongodb://localhost:27017/')
+app.config["MONGO_URI"] = os.getenv('MONGO_URI', 'mongodb://localhost:27017/arammath')
+mongo = PyMongo(app)
+db = mongo.db
+
+# Importer les modèles
+from models import Parent, Enfant, Session, ContenuSession, Lecon
 
 class AramMath:
     def __init__(self):
@@ -378,6 +408,14 @@ Youpi, cela va démarrer !
 aram = AramMath()
 aram_francais = AramFrancais()
 
+# Initialisation du client Anthropic Claude
+anthropic_client = None
+if ANTHROPIC_AVAILABLE and os.getenv('ANTHROPIC_API_KEY'):
+    try:
+        anthropic_client = Anthropic(api_key=os.getenv('ANTHROPIC_API_KEY'))
+    except Exception as e:
+        print(f"Erreur lors de l'initialisation du client Anthropic: {e}")
+
 @app.route('/')
 def index():
     """Page d'accueil"""
@@ -412,6 +450,11 @@ def francais():
 def anglais():
     """Page des méthodes d'anglais"""
     return render_template('anglais.html')
+
+@app.route('/chat')
+def chat():
+    """Page du chatbot Aram"""
+    return render_template('chat.html')
 
 @app.route('/pas-touche')
 def pas_touche():
@@ -573,6 +616,317 @@ def api_exercice_francais():
         return jsonify({'error': 'Méthode de français non trouvée'}), 404
     
     return jsonify(result)
+
+@app.route('/api/chat', methods=['POST'])
+def api_chat():
+    """API pour le chatbot Claude"""
+    if not anthropic_client:
+        return jsonify({
+            'error': 'API Claude non configurée. Veuillez définir ANTHROPIC_API_KEY dans les variables d\'environnement.',
+            'message': "Désolé, je ne peux pas répondre pour le moment. Contacte un adulte pour configurer l'API."
+        }), 503
+    
+    data = request.json
+    message = data.get('message', '')
+    conversation_history = data.get('history', [])
+    
+    if not message:
+        return jsonify({'error': 'Message vide'}), 400
+    
+    # Système de prompt adapté aux enfants
+    system_prompt = """Tu es Aram, un assistant amical et encourageant qui aide les enfants de 6 à 10 ans à apprendre les mathématiques et le français.
+
+Tes caractéristiques :
+- Tu parles comme un ami bienveillant, avec un langage simple et adapté aux enfants
+- Tu utilises des emojis pour rendre tes réponses plus amusantes
+- Tu encourages les enfants dans leurs apprentissages
+- Tu expliques les concepts de manière claire et progressive
+- Tu aides avec les méthodes d'addition : complément à 10, double, décomposition, double supérieur
+- Tu peux aussi aider en français (poèmes, vocabulaire, grammaire simple)
+- Tu réponds toujours avec bienveillance et patience
+- Si tu ne sais pas quelque chose, tu l'admets simplement
+- Tu poses des questions pour mieux comprendre les besoins de l'enfant
+
+Contexte de l'application :
+- Cette application apprend les méthodes d'addition aux enfants
+- Elle inclut aussi des exercices de français
+- L'enfant peut poser des questions sur les méthodes ou demander de l'aide pour faire ses devoirs"""
+
+    # Construire l'historique de conversation pour Claude
+    messages = []
+    
+    # Ajouter l'historique (maximum 10 derniers messages pour éviter les coûts)
+    for msg in conversation_history[-10:]:
+        if msg.get('role') == 'user':
+            messages.append({
+                "role": "user",
+                "content": msg.get('content', '')
+            })
+        elif msg.get('role') == 'assistant':
+            messages.append({
+                "role": "assistant",
+                "content": msg.get('content', '')
+            })
+    
+    # Ajouter le message actuel
+    messages.append({
+        "role": "user",
+        "content": message
+    })
+    
+    try:
+        # Appeler l'API Claude
+        response = anthropic_client.messages.create(
+            model="claude-3-opus-20240229",
+            max_tokens=1024,
+            system=system_prompt,
+            messages=messages
+        )
+        
+        # Extraire la réponse
+        assistant_message = ""
+        if response.content:
+            for content_block in response.content:
+                if hasattr(content_block, 'text'):
+                    assistant_message += content_block.text
+        
+        return jsonify({
+            'message': assistant_message,
+            'role': 'assistant'
+        })
+    
+    except Exception as e:
+        return jsonify({
+            'error': str(e),
+            'message': "Oups ! Il y a eu un problème. Peux-tu réessayer ? 😊"
+        }), 500
+
+# ============================================================================
+# AUTHENTIFICATION ET GESTION
+# ============================================================================
+
+def login_required(f):
+    """Décorateur pour protéger les routes nécessitant une authentification"""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'parent_id' not in flask_session:
+            flash('Vous devez être connecté pour accéder à cette page.', 'warning')
+            return redirect(url_for('login'))
+        return f(*args, **kwargs)
+    return decorated_function
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    """Page de connexion parent"""
+    if request.method == 'POST':
+        email = request.form.get('email')
+        password = request.form.get('password')
+        
+        # Chercher le parent dans MongoDB
+        parent_data = db.parents.find_one({'email': email})
+        
+        if parent_data:
+            parent = Parent.from_dict(parent_data)
+            if parent.check_password(password):
+                flask_session['parent_id'] = str(parent._id)
+                flask_session['parent_email'] = parent.email
+                flask_session['parent_nom'] = parent.prenom
+                flash(f'Bienvenue {parent.prenom} !', 'success')
+                return redirect(url_for('dashboard_parent'))
+        
+        flash('Email ou mot de passe incorrect.', 'danger')
+    
+    return render_template('login.html')
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    """Page d'inscription parent"""
+    if request.method == 'POST':
+        nom = request.form.get('nom')
+        prenom = request.form.get('prenom')
+        email = request.form.get('email')
+        password = request.form.get('password')
+        telephone = request.form.get('telephone')
+        
+        # Vérifier si l'email existe déjà
+        if db.parents.find_one({'email': email}):
+            flash('Cet email est déjà utilisé.', 'danger')
+            return render_template('register.html')
+        
+        # Créer le parent
+        parent = Parent(nom, prenom, email, password, telephone)
+        result = db.parents.insert_one(parent.to_dict())
+        
+        if result.inserted_id:
+            flash('Compte créé avec succès ! Connectez-vous maintenant.', 'success')
+            return redirect(url_for('login'))
+        else:
+            flash('Erreur lors de la création du compte.', 'danger')
+    
+    return render_template('register.html')
+
+@app.route('/logout')
+def logout():
+    """Déconnexion"""
+    flask_session.clear()
+    flash('Vous avez été déconnecté.', 'info')
+    return redirect(url_for('index'))
+
+@app.route('/dashboard/parent')
+@login_required
+def dashboard_parent():
+    """Dashboard parent"""
+    parent_id = flask_session.get('parent_id')
+    
+    # Récupérer les enfants du parent
+    enfants = list(db.enfants.find({'parent_id': parent_id}))
+    
+    # Récupérer les sessions
+    sessions = list(db.sessions.find({'parent_id': parent_id}).sort('date_creation', -1).limit(10))
+    
+    # Statistiques
+    nb_enfants = len(enfants)
+    nb_sessions = len(sessions)
+    nb_sessions_terminees = len([s for s in sessions if s.get('statut') == 'terminee'])
+    
+    return render_template('dashboard_parent.html', 
+                         enfants=enfants, 
+                         sessions=sessions,
+                         nb_enfants=nb_enfants,
+                         nb_sessions=nb_sessions,
+                         nb_sessions_terminees=nb_sessions_terminees)
+
+@app.route('/enfants/create', methods=['GET', 'POST'])
+@login_required
+def enfant_create():
+    """Créer un enfant"""
+    parent_id = flask_session.get('parent_id')
+    
+    if request.method == 'POST':
+        nom = request.form.get('nom')
+        prenom = request.form.get('prenom')
+        age = int(request.form.get('age'))
+        niveau = request.form.get('niveau')
+        avatar = request.form.get('avatar', 'robot')
+        
+        enfant = Enfant(parent_id, nom, prenom, age, niveau, avatar)
+        result = db.enfants.insert_one(enfant.to_dict())
+        
+        if result.inserted_id:
+            flash(f'Enfant {prenom} créé avec succès !', 'success')
+            return redirect(url_for('dashboard_parent'))
+        else:
+            flash('Erreur lors de la création de l\'enfant.', 'danger')
+    
+    niveaux = ['CP', 'CE1', 'CE2', 'CM1', 'CM2']
+    avatars = ['robot', 'robot2', 'robot3']
+    return render_template('enfant_create.html', niveaux=niveaux, avatars=avatars)
+
+@app.route('/sessions/create', methods=['GET', 'POST'])
+@login_required
+def session_create():
+    """Créer une session"""
+    parent_id = flask_session.get('parent_id')
+    
+    if request.method == 'POST':
+        enfant_id = request.form.get('enfant_id')
+        titre = request.form.get('titre')
+        description = request.form.get('description')
+        matiere = request.form.get('matiere')
+        nombre_exercices = int(request.form.get('nombre_exercices', 5))
+        lecon_id = request.form.get('lecon_id')  # Récupérer la leçon sélectionnée
+        
+        # Construire le contenu des exercices
+        contenu_data = {
+            'type': 'math_addition' if matiere == 'Math' else 'francais' if matiere == 'Français' else 'anglais',
+            'niveau': request.form.get('niveau'),
+            'nombre': nombre_exercices
+        }
+        
+        # Si une leçon est sélectionnée, l'ajouter
+        if lecon_id:
+            try:
+                lecon_data = db.lecons.find_one({'_id': ObjectId(lecon_id)})
+                if lecon_data:
+                    contenu_data['lecon_id'] = lecon_id
+                    contenu_data['lecon_numero'] = lecon_data.get('numero')
+                    contenu_data['lecon_titre'] = lecon_data.get('titre')
+            except:
+                pass  # Si l'ObjectId est invalide, on ignore
+        
+        contenu_exercices = json.dumps(contenu_data)
+        
+        session = Session(enfant_id, parent_id, titre, description, matiere, 
+                         contenu_exercices, nombre_exercices)
+        result = db.sessions.insert_one(session.to_dict())
+        
+        if result.inserted_id:
+            flash('Session créée avec succès !', 'success')
+            return redirect(url_for('dashboard_parent'))
+        else:
+            flash('Erreur lors de la création de la session.', 'danger')
+    
+    # Récupérer les enfants du parent
+    enfants = list(db.enfants.find({'parent_id': parent_id}))
+    matieres = ['Math', 'Français', 'Anglais']
+    niveaux = ['CP', 'CE1', 'CE2', 'CM1', 'CM2']
+    
+    # Récupérer les leçons disponibles
+    lecons = list(db.lecons.find({'active': True}).sort('numero', 1))
+    lecons = convert_objectid_to_str(lecons)
+    
+    return render_template('session_create.html', 
+                         enfants=enfants, 
+                         matieres=matieres, 
+                         niveaux=niveaux,
+                         lecons=lecons)
+
+def convert_objectid_to_str(obj):
+    """Convertit les ObjectId en string pour la sérialisation JSON"""
+    if isinstance(obj, list):
+        return [convert_objectid_to_str(item) for item in obj]
+    elif isinstance(obj, dict):
+        result = {}
+        for key, value in obj.items():
+            if key == '_id':
+                result[key] = str(value)
+            else:
+                result[key] = convert_objectid_to_str(value)
+        return result
+    elif hasattr(obj, '__class__') and obj.__class__.__name__ == 'ObjectId':
+        return str(obj)
+    return obj
+
+@app.route('/api/lecons')
+def api_lecons():
+    """API pour récupérer toutes les leçons"""
+    matiere = request.args.get('matiere', None)
+    niveau = request.args.get('niveau', None)
+    
+    query = {'active': True}
+    if matiere:
+        query['matiere'] = matiere
+    if niveau:
+        query['niveau'] = niveau
+    
+    lecons = list(db.lecons.find(query).sort('numero', 1))
+    lecons = convert_objectid_to_str(lecons)
+    
+    return jsonify({
+        'lecons': lecons,
+        'count': len(lecons)
+    })
+
+@app.route('/api/lecons/<int:numero>')
+def api_lecon(numero):
+    """API pour récupérer une leçon spécifique"""
+    lecon_data = db.lecons.find_one({'numero': numero, 'active': True})
+    
+    if not lecon_data:
+        return jsonify({'error': 'Leçon non trouvée'}), 404
+    
+    lecon_data = convert_objectid_to_str(lecon_data)
+    return jsonify(lecon_data)
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)

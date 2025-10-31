@@ -220,3 +220,123 @@ style.textContent = `
     }
 `;
 document.head.appendChild(style);
+
+    // Widget chat flottant
+    const chatToggle = document.getElementById('chatToggle');
+    const chatPopup = document.getElementById('chatPopup');
+    const chatClose = document.getElementById('chatClose');
+    const chatInput = document.getElementById('chatPopupInput');
+    const chatSend = document.getElementById('chatPopupSend');
+    const chatMessages = document.getElementById('chatPopupMessages');
+    const chatBadge = document.getElementById('chatBadge');
+    
+    if (chatToggle && chatPopup) {
+        // Toggle du popup
+        chatToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            chatPopup.classList.toggle('active');
+            if (chatPopup.classList.contains('active')) {
+                chatBadge.classList.remove('show');
+                if (chatInput) chatInput.focus();
+            }
+        });
+        
+        // Fermer le popup
+        if (chatClose) {
+            chatClose.addEventListener('click', function() {
+                chatPopup.classList.remove('active');
+            });
+        }
+        
+        // Historique de conversation pour le popup
+        let popupHistory = [];
+        
+        // Fonction pour ajouter un message dans le popup
+        function addPopupMessage(content, role) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message message-${role}`;
+            
+            if (role === 'assistant') {
+                messageDiv.innerHTML = `
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">${formatMessage(content)}</div>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="message-content">
+                        <div class="message-text">${formatMessage(content)}</div>
+                    </div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Fonction pour formater le message
+        function formatMessage(text) {
+            let formatted = text.replace(/\n/g, '<br>');
+            formatted = formatted.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            formatted = formatted.replace(/\*(.+?)\*/g, '<em>$1</em>');
+            return formatted;
+        }
+        
+        // Envoyer un message via le popup
+        async function sendPopupMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+            
+            // Désactiver l'input
+            chatInput.disabled = true;
+            chatSend.disabled = true;
+            
+            // Ajouter le message de l'utilisateur
+            addPopupMessage(message, 'user');
+            popupHistory.push({ role: 'user', content: message });
+            
+            // Vider l'input
+            chatInput.value = '';
+            
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message, history: popupHistory })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.message) {
+                    addPopupMessage(data.message, 'assistant');
+                    popupHistory.push({ role: 'assistant', content: data.message });
+                } else {
+                    addPopupMessage(data.message || 'Oups ! Erreur...', 'assistant');
+                }
+            } catch (error) {
+                addPopupMessage('Oups ! Problème de connexion... 😊', 'assistant');
+            } finally {
+                chatInput.disabled = false;
+                chatSend.disabled = false;
+                chatInput.focus();
+            }
+        }
+        
+        // Gérer l'envoi du message
+        if (chatSend) {
+            chatSend.addEventListener('click', sendPopupMessage);
+        }
+        
+        if (chatInput) {
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendPopupMessage();
+                }
+            });
+        }
+    }
+});

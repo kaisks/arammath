@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Créer une session - Aram{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h1 class="form-title"><i class="fas fa-plus-circle"></i> Créer une session</h1>
+        
+        <form method="POST" class="modern-form">
+            <div class="form-group">
+                <label for="enfant_id"><i class="fas fa-user"></i> Enfant</label>
+                <select id="enfant_id" name="enfant_id" required>
+                    {% for enfant in enfants %}
+                    <option value="{{ enfant._id }}">{{ enfant.prenom }} {{ enfant.nom }} - {{ enfant.niveau }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="titre"><i class="fas fa-heading"></i> Titre de la session</label>
+                <input type="text" id="titre" name="titre" placeholder="Ex: Additions niveau CE1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="description"><i class="fas fa-align-left"></i> Description</label>
+                <textarea id="description" name="description" rows="3" placeholder="Description de la session..."></textarea>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="matiere"><i class="fas fa-book"></i> Matière</label>
+                    <select id="matiere" name="matiere" required>
+                        {% for matiere in matieres %}
+                        <option value="{{ matiere }}">{{ matiere }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="nombre_exercices"><i class="fas fa-list-ol"></i> Nombre d'exercices</label>
+                    <input type="number" id="nombre_exercices" name="nombre_exercices" min="1" max="20" value="5" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="niveau"><i class="fas fa-graduation-cap"></i> Niveau de difficulté</label>
+                <select id="niveau" name="niveau" required>
+                    {% for niveau in niveaux %}
+                    <option value="{{ niveau }}">{{ niveau }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="lecon_id"><i class="fas fa-book-open"></i> Leçon (optionnel)</label>
+                <select id="lecon_id" name="lecon_id">
+                    <option value="">Aucune leçon spécifique</option>
+                    {% for lecon in lecons %}
+                    <option value="{{ lecon._id }}">{{ lecon.numero }} - {{ lecon.titre }}</option>
+                    {% endfor %}
+                </select>
+                <small>Choisissez une leçon existante ou laissez vide pour créer une session personnalisée</small>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-large">
+                <i class="fas fa-save"></i> Créer la session
+            </button>
+            <a href="{{ url_for('dashboard_parent') }}" class="btn btn-secondary btn-large">
+                <i class="fas fa-times"></i> Annuler
+            </a>
+        </form>
+    </div>
+</div>
+
+<style>
+.form-container {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.form-card {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding: 40px;
+    box-shadow: var(--shadow-lg);
+}
+
+.form-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.modern-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px 15px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.btn-large {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+    .form-card {
+        padding: 25px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
