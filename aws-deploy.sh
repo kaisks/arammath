@@ -133,7 +133,7 @@ create_task_definition() {
             "image": "$ECR_URI:latest",
             "portMappings": [
                 {
-                    "containerPort": 5000,
+                    "containerPort": 80,
                     "protocol": "tcp"
                 }
             ],
@@ -189,8 +189,10 @@ create_ecs_service() {
         VPC_ID=$(aws ec2 describe-vpcs --query 'Vpcs[0].VpcId' --output text --region $REGION)
     fi
     
-    # Obtenir les subnets
+    # Obtenir les subnets (convertir les espaces en virgules)
     SUBNET_IDS=$(aws ec2 describe-subnets --filters "Name=vpc-id,Values=$VPC_ID" --query 'Subnets[].SubnetId' --output text --region $REGION)
+    # Convertir les espaces en espaces simples pour la syntaxe AWS CLI
+    SUBNET_ARRAY=$(echo $SUBNET_IDS | tr '\t' ' ')
     
     # Vérifier si le service existe déjà
     SERVICE_EXISTS=$(aws ecs describe-services --cluster $APP_NAME-cluster --services $APP_NAME-service --region $REGION 2>&1 | grep -c "ServiceNotFoundException" || echo "1")
@@ -211,11 +213,15 @@ create_ecs_service() {
             --task-definition $APP_NAME-task \
             --desired-count 1 \
             --launch-type FARGATE \
-            --network-configuration "awsvpcConfiguration={subnets=[$SUBNET_IDS],assignPublicIp=ENABLED}" \
+            --network-configuration "awsvpcConfiguration={subnets=[$SUBNET_ARRAY],assignPublicIp=ENABLED}" \
             --region $REGION
         
         log_success "Service ECS créé"
     fi
+    
+    # Attendre que le service soit stable
+    log_info "Attente de la stabilisation du service..."
+    sleep 10
 }
 
 # Afficher les informations de déploiement
