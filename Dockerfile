@@ -13,14 +13,14 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copier le code de l'application
 COPY . .
 
-# Exposer le port 5000
-EXPOSE 5000
+# Exposer le port 80
+EXPOSE 80
 
 # Variables d'environnement
 ENV FLASK_APP=app.py
 ENV FLASK_ENV=production
 ENV FLASK_RUN_HOST=0.0.0.0
-ENV FLASK_RUN_PORT=5000
+ENV PORT=80
 
 # Note: MONGO_URI et ANTHROPIC_API_KEY doivent être définis dans la task definition ECS
 ENV MONGO_URI=${MONGO_URI:-mongodb://localhost:27017/arammath}
