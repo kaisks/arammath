@@ -110,6 +110,15 @@ create_ecs_cluster() {
 create_task_definition() {
     log_info "Création de la définition de tâche ECS..."
     
+    # Lire les variables d'environnement du fichier .env local si disponible
+    if [ -f .env ]; then
+        source .env
+    fi
+    
+    # Utiliser MongoDB Atlas ou un URI MongoDB externe si fourni
+    MONGO_URI_VALUE="${MONGO_URI:-mongodb://localhost:27017/arammath}"
+    ANTHROPIC_KEY_VALUE="${ANTHROPIC_API_KEY:-}"
+    
     cat > task-definition.json << EOF
 {
     "family": "$APP_NAME-task",
@@ -129,6 +138,16 @@ create_task_definition() {
                 }
             ],
             "essential": true,
+            "environment": [
+                {
+                    "name": "MONGO_URI",
+                    "value": "$MONGO_URI_VALUE"
+                },
+                {
+                    "name": "ANTHROPIC_API_KEY",
+                    "value": "$ANTHROPIC_KEY_VALUE"
+                }
+            ],
             "logConfiguration": {
                 "logDriver": "awslogs",
                 "options": {
@@ -162,23 +181,41 @@ create_cloudwatch_logs() {
 create_ecs_service() {
     log_info "Création du service ECS..."
     
-    # Obtenir l'ARN du VPC par défaut
+    # Obtenir le VPC (d'abord chercher un VPC par défaut, sinon prendre le premier)
     VPC_ID=$(aws ec2 describe-vpcs --filters "Name=is-default,Values=true" --query 'Vpcs[0].VpcId' --output text --region $REGION)
+    
+    # Si pas de VPC par défaut, prendre le premier VPC disponible
+    if [ "$VPC_ID" = "None" ] || [ -z "$VPC_ID" ]; then
+        VPC_ID=$(aws ec2 describe-vpcs --query 'Vpcs[0].VpcId' --output text --region $REGION)
+    fi
     
     # Obtenir les subnets
     SUBNET_IDS=$(aws ec2 describe-subnets --filters "Name=vpc-id,Values=$VPC_ID" --query 'Subnets[].SubnetId' --output text --region $REGION)
     
-    # Créer le service
-    aws ecs create-service \
-        --cluster $APP_NAME-cluster \
-        --service-name $APP_NAME-service \
-        --task-definition $APP_NAME-task \
-        --desired-count 1 \
-        --launch-type FARGATE \
-        --network-configuration "awsvpcConfiguration={subnets=[$SUBNET_IDS],assignPublicIp=ENABLED}" \
-        --region $REGION
+    # Vérifier si le service existe déjà
+    SERVICE_EXISTS=$(aws ecs describe-services --cluster $APP_NAME-cluster --services $APP_NAME-service --region $REGION 2>&1 | grep -c "ServiceNotFoundException" || echo "1")
     
-    log_success "Service ECS créé"
+    if [ "$SERVICE_EXISTS" = "0" ]; then
+        log_warning "Le service ECS existe déjà, mise à jour..."
+        aws ecs update-service \
+            --cluster $APP_NAME-cluster \
+            --service $APP_NAME-service \
+            --task-definition $APP_NAME-task \
+            --region $REGION --force-new-deployment
+        log_success "Service ECS mis à jour"
+    else
+        # Créer le service
+        aws ecs create-service \
+            --cluster $APP_NAME-cluster \
+            --service-name $APP_NAME-service \
+            --task-definition $APP_NAME-task \
+            --desired-count 1 \
+            --launch-type FARGATE \
+            --network-configuration "awsvpcConfiguration={subnets=[$SUBNET_IDS],assignPublicIp=ENABLED}" \
+            --region $REGION
+        
+        log_success "Service ECS créé"
+    fi
 }
 
 # Afficher les informations de déploiement
