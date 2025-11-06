@@ -22,11 +22,30 @@ class Parent:
     
     def _hash_password(self, password):
         """Hacher le mot de passe"""
-        return bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
+        if not password:
+            raise ValueError("Le mot de passe ne peut pas être vide")
+        # Générer le salt et hasher le mot de passe
+        salt = bcrypt.gensalt()
+        hashed = bcrypt.hashpw(password.encode('utf-8'), salt)
+        # Convertir en string pour stockage MongoDB
+        return hashed.decode('utf-8')
     
     def check_password(self, password):
         """Vérifier le mot de passe"""
-        return bcrypt.checkpw(password.encode('utf-8'), self.password_hash.encode('utf-8'))
+        if not password or not self.password_hash:
+            return False
+        try:
+            # S'assurer que le hash est bien encodé en bytes
+            if isinstance(self.password_hash, str):
+                hash_bytes = self.password_hash.encode('utf-8')
+            else:
+                hash_bytes = self.password_hash
+            
+            # Vérifier le mot de passe
+            return bcrypt.checkpw(password.encode('utf-8'), hash_bytes)
+        except Exception as e:
+            print(f"Erreur lors de la vérification du mot de passe: {e}")
+            return False
     
     def to_dict(self):
         """Convertir en dictionnaire"""

@@ -34,12 +34,28 @@ app.secret_key = 'aram_math_secret_key_2024'
 
 # Configuration MongoDB
 mongo_uri = os.getenv('MONGO_URI', 'mongodb://localhost:27017/')
-app.config["MONGO_URI"] = os.getenv('MONGO_URI', 'mongodb://localhost:27017/arammath')
+app.config["MONGO_URI"] = os.getenv('MONGO_URI', 'mongodb://localhost:27017/aram_ma')
 mongo = PyMongo(app)
 db = mongo.db
 
 # Importer les modèles
 from models import Parent, Enfant, Session, ContenuSession, Lecon
+
+# Importer les guard rails pour le chatbot
+try:
+    from chatbot_guardrails import (
+        apply_guardrails,
+        sanitize_message,
+        check_blocked_content,
+        check_adult_keywords,
+        validate_history,
+        sanitize_response,
+        enhance_system_prompt
+    )
+    GUARDRAILS_AVAILABLE = True
+except ImportError:
+    GUARDRAILS_AVAILABLE = False
+    print("⚠️  Module chatbot_guardrails non disponible")
 
 class AramMath:
     def __init__(self):
@@ -472,6 +488,27 @@ def api_methode(methode_id):
         # Méthode des Doubles - générer un nombre aléatoire
         nombre = random.randint(12, 45)
         result = aram.methode_des_doubles(nombre)
+    elif methode_id == 7:
+        # Moitié - générer un nombre pair aléatoire
+        nombre = random.choice([20, 24, 30, 36, 40, 48, 50, 60])
+        moitie = nombre // 2
+        dizaines = (nombre // 10) * 10
+        unites = nombre % 10
+        result = {
+            'methode': 'Moitié',
+            'message_aram': f'Je vais te montrer comment trouver la moitié de {nombre} ! ✂️',
+            'calcul': f'Moitié de {nombre} = ?',
+            'resultat': moitie,
+            'etapes': [
+                f'Étape 1 : Je décompose {nombre} en deux parties plus faciles',
+                f'{nombre} = {dizaines} + {unites}',
+                f'Étape 2 : Je calcule la moitié de chaque partie',
+                f'Moitié de {dizaines} = {dizaines // 2}',
+                f'Moitié de {unites} = {unites // 2}',
+                f'Étape 3 : J\'additionne les deux moitiés',
+                f'{dizaines // 2} + {unites // 2} = {moitie}'
+            ]
+        }
     else:
         # Exemples adaptés pour un enfant de 8 ans (nombres <= 9)
         exemples = [
@@ -617,24 +654,37 @@ def api_exercice_francais():
     
     return jsonify(result)
 
-@app.route('/api/chat', methods=['POST'])
-def api_chat():
-    """API pour le chatbot Claude"""
+def _api_chat_internal(has_adult_keywords=False, _validated_message=None, _validated_history=None):
+    """API pour le chatbot Claude avec guard rails de sécurité (fonction interne)"""
     if not anthropic_client:
         return jsonify({
             'error': 'API Claude non configurée. Veuillez définir ANTHROPIC_API_KEY dans les variables d\'environnement.',
             'message': "Désolé, je ne peux pas répondre pour le moment. Contacte un adulte pour configurer l'API."
         }), 503
     
-    data = request.json
-    message = data.get('message', '')
-    conversation_history = data.get('history', [])
-    
-    if not message:
-        return jsonify({'error': 'Message vide'}), 400
+    # Utiliser les données validées des guard rails si disponibles, sinon utiliser request.json
+    if _validated_message is not None and _validated_history is not None:
+        message = _validated_message
+        conversation_history = _validated_history
+    else:
+        # Appliquer les guard rails manuellement si le module n'est pas disponible
+        data = request.json or {}
+        message = data.get('message', '')
+        conversation_history = data.get('history', [])
+        
+        if not GUARDRAILS_AVAILABLE:
+            if not message or len(message) > 500:
+                return jsonify({'error': 'Message invalide'}), 400
+            message = message.strip()[:500]
+            conversation_history = conversation_history[:20] if isinstance(conversation_history, list) else []
+        else:
+            # Si les guard rails sont disponibles mais qu'on arrive ici, 
+            # c'est qu'ils n'ont pas été appliqués (cas de fallback)
+            if not message:
+                return jsonify({'error': 'Message vide'}), 400
     
     # Système de prompt adapté aux enfants
-    system_prompt = """Tu es Aram, un assistant amical et encourageant qui aide les enfants de 6 à 10 ans à apprendre les mathématiques et le français.
+    base_system_prompt = """Tu es Aram, un assistant amical et encourageant qui aide les enfants de 6 à 10 ans à apprendre les mathématiques et le français.
 
 Tes caractéristiques :
 - Tu parles comme un ami bienveillant, avec un langage simple et adapté aux enfants
@@ -651,6 +701,12 @@ Contexte de l'application :
 - Cette application apprend les méthodes d'addition aux enfants
 - Elle inclut aussi des exercices de français
 - L'enfant peut poser des questions sur les méthodes ou demander de l'aide pour faire ses devoirs"""
+
+    # Améliorer le prompt système avec les guard rails
+    if GUARDRAILS_AVAILABLE:
+        system_prompt = enhance_system_prompt(base_system_prompt, has_adult_keywords)
+    else:
+        system_prompt = base_system_prompt
 
     # Construire l'historique de conversation pour Claude
     messages = []
@@ -690,6 +746,10 @@ Contexte de l'application :
                 if hasattr(content_block, 'text'):
                     assistant_message += content_block.text
         
+        # Appliquer les guard rails sur la réponse
+        if GUARDRAILS_AVAILABLE:
+            assistant_message = sanitize_response(assistant_message)
+        
         return jsonify({
             'message': assistant_message,
             'role': 'assistant'
@@ -700,6 +760,47 @@ Contexte de l'application :
             'error': str(e),
             'message': "Oups ! Il y a eu un problème. Peux-tu réessayer ? 😊"
         }), 500
+
+# Appliquer les guard rails si disponibles
+if GUARDRAILS_AVAILABLE:
+    api_chat = apply_guardrails(_api_chat_internal)
+else:
+    api_chat = _api_chat_internal
+
+# Enregistrer la route avec la fonction finale
+app.route('/api/chat', methods=['POST'])(api_chat)
+
+# ============================================================================
+# ROUTE TEMPORAIRE POUR VIDER LA BASE (À SUPPRIMER EN PRODUCTION)
+# ============================================================================
+
+@app.route('/admin/vider-base', methods=['POST'])
+def vider_base_admin():
+    """Route admin pour vider la base de données (TEMPORAIRE)"""
+    # Vérifier que c'est bien localhost
+    if request.remote_addr not in ['127.0.0.1', 'localhost', '::1']:
+        return jsonify({'error': 'Accès refusé'}), 403
+    
+    collections = ['parents', 'enfants', 'sessions', 'contenus_sessions', 'lecons']
+    total = 0
+    result = {}
+    
+    for coll_name in collections:
+        coll = db[coll_name]
+        count = coll.count_documents({})
+        if count > 0:
+            deleted = coll.delete_many({}).deleted_count
+            total += deleted
+            result[coll_name] = deleted
+        else:
+            result[coll_name] = 0
+    
+    return jsonify({
+        'success': True,
+        'total': total,
+        'collections': result,
+        'message': f'{total} document(s) supprimé(s)'
+    })
 
 # ============================================================================
 # AUTHENTIFICATION ET GESTION
@@ -719,22 +820,44 @@ def login_required(f):
 def login():
     """Page de connexion parent"""
     if request.method == 'POST':
-        email = request.form.get('email')
-        password = request.form.get('password')
+        email = request.form.get('email', '').strip()
+        password = request.form.get('password', '')
+        
+        # Validation des champs
+        if not email:
+            flash('Veuillez entrer votre email.', 'danger')
+            return render_template('login.html')
+        
+        if not password:
+            flash('Veuillez entrer votre mot de passe.', 'danger')
+            return render_template('login.html')
         
         # Chercher le parent dans MongoDB
         parent_data = db.parents.find_one({'email': email})
         
         if parent_data:
-            parent = Parent.from_dict(parent_data)
-            if parent.check_password(password):
-                flask_session['parent_id'] = str(parent._id)
-                flask_session['parent_email'] = parent.email
-                flask_session['parent_nom'] = parent.prenom
-                flash(f'Bienvenue {parent.prenom} !', 'success')
-                return redirect(url_for('dashboard_parent'))
-        
-        flash('Email ou mot de passe incorrect.', 'danger')
+            try:
+                parent = Parent.from_dict(parent_data)
+                
+                # Vérifier si le parent est actif
+                if not parent.active:
+                    flash('Ce compte est désactivé.', 'danger')
+                    return render_template('login.html')
+                
+                # Vérifier le mot de passe
+                if parent.check_password(password):
+                    flask_session['parent_id'] = str(parent._id)
+                    flask_session['parent_email'] = parent.email
+                    flask_session['parent_nom'] = parent.prenom
+                    flash(f'Bienvenue {parent.prenom} !', 'success')
+                    return redirect(url_for('dashboard_parent'))
+                else:
+                    flash('Email ou mot de passe incorrect.', 'danger')
+            except Exception as e:
+                print(f"Erreur lors de la connexion: {e}")
+                flash('Erreur lors de la connexion. Veuillez réessayer.', 'danger')
+        else:
+            flash('Email ou mot de passe incorrect.', 'danger')
     
     return render_template('login.html')
 
@@ -742,11 +865,32 @@ def login():
 def register():
     """Page d'inscription parent"""
     if request.method == 'POST':
-        nom = request.form.get('nom')
-        prenom = request.form.get('prenom')
-        email = request.form.get('email')
-        password = request.form.get('password')
-        telephone = request.form.get('telephone')
+        nom = request.form.get('nom', '').strip()
+        prenom = request.form.get('prenom', '').strip()
+        email = request.form.get('email', '').strip().lower()
+        password = request.form.get('password', '')
+        telephone = request.form.get('telephone', '').strip()
+        
+        # Validation des champs
+        if not nom:
+            flash('Le nom est obligatoire.', 'danger')
+            return render_template('register.html')
+        
+        if not prenom:
+            flash('Le prénom est obligatoire.', 'danger')
+            return render_template('register.html')
+        
+        if not email:
+            flash('L\'email est obligatoire.', 'danger')
+            return render_template('register.html')
+        
+        if not password:
+            flash('Le mot de passe est obligatoire.', 'danger')
+            return render_template('register.html')
+        
+        if len(password) < 6:
+            flash('Le mot de passe doit contenir au moins 6 caractères.', 'danger')
+            return render_template('register.html')
         
         # Vérifier si l'email existe déjà
         if db.parents.find_one({'email': email}):
@@ -754,14 +898,18 @@ def register():
             return render_template('register.html')
         
         # Créer le parent
-        parent = Parent(nom, prenom, email, password, telephone)
-        result = db.parents.insert_one(parent.to_dict())
-        
-        if result.inserted_id:
-            flash('Compte créé avec succès ! Connectez-vous maintenant.', 'success')
-            return redirect(url_for('login'))
-        else:
-            flash('Erreur lors de la création du compte.', 'danger')
+        try:
+            parent = Parent(nom, prenom, email, password, telephone)
+            result = db.parents.insert_one(parent.to_dict())
+            
+            if result.inserted_id:
+                flash('Compte créé avec succès ! Connectez-vous maintenant.', 'success')
+                return redirect(url_for('login'))
+            else:
+                flash('Erreur lors de la création du compte.', 'danger')
+        except Exception as e:
+            print(f"Erreur lors de la création du compte: {e}")
+            flash('Erreur lors de la création du compte. Veuillez réessayer.', 'danger')
     
     return render_template('register.html')
 
@@ -821,6 +969,47 @@ def enfant_create():
     niveaux = ['CP', 'CE1', 'CE2', 'CM1', 'CM2']
     avatars = ['robot', 'robot2', 'robot3']
     return render_template('enfant_create.html', niveaux=niveaux, avatars=avatars)
+
+@app.route('/enfants/<enfant_id>')
+@login_required
+def enfant_profile(enfant_id):
+    """Profil d'un enfant"""
+    parent_id = flask_session.get('parent_id')
+    
+    try:
+        # Récupérer l'enfant
+        enfant_data = db.enfants.find_one({
+            '_id': ObjectId(enfant_id),
+            'parent_id': parent_id
+        })
+        
+        if not enfant_data:
+            flash('Enfant non trouvé.', 'danger')
+            return redirect(url_for('dashboard_parent'))
+        
+        # Récupérer les sessions de l'enfant
+        sessions = list(db.sessions.find({
+            'parent_id': parent_id,
+            'enfant_id': enfant_id
+        }).sort('date_creation', -1))
+        
+        # Statistiques
+        nb_sessions = len(sessions)
+        nb_sessions_terminees = len([s for s in sessions if s.get('statut') == 'terminee'])
+        
+        # Calculer le score total (si disponible dans les sessions)
+        score_total = sum([s.get('score', 0) for s in sessions if s.get('score')])
+        
+        return render_template('enfant_profile.html',
+                             enfant=enfant_data,
+                             sessions=sessions,
+                             nb_sessions=nb_sessions,
+                             nb_sessions_terminees=nb_sessions_terminees,
+                             score_total=score_total)
+    except Exception as e:
+        print(f"Erreur lors de la récupération du profil: {e}")
+        flash('Erreur lors de la récupération du profil.', 'danger')
+        return redirect(url_for('dashboard_parent'))
 
 @app.route('/sessions/create', methods=['GET', 'POST'])
 @login_required
