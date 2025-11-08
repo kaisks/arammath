@@ -271,6 +271,28 @@
                         <i class="fas fa-stopwatch"></i> Défi Chrono
                     </button>
                 </div>
+
+                <div class="jeu-card pas-touche-card">
+                    <div class="jeu-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>🎯 Pas Touché - Vocabulaire</h3>
+                    <p>Apprends les mots de vocabulaire en t'amusant avec les taches colorées !</p>
+                    <button class="btn btn-jeu pas-touche-btn" onclick="commencerJeuPasTouche()">
+                        <i class="fas fa-play"></i> Jouer à Pas Touché
+                    </button>
+                </div>
+
+                <div class="jeu-card dictee-card">
+                    <div class="jeu-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3>✨ Dictée à Thème - Magique</h3>
+                    <p>Apprends à écrire les mots liés à la magie avec Aram !</p>
+                    <button class="btn btn-jeu dictee-btn" onclick="commencerDicteeMagique()">
+                        <i class="fas fa-wand-magic-sparkles"></i> Commencer la Dictée
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -326,6 +348,199 @@
                             <i class="fas fa-robot"></i>
                         </div>
                         <p id="messageFeedbackFrancais">Aram dit : "..."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Jeu Pas Touché -->
+        <div id="jeuPasToucheSection" class="pas-touche-section" style="display: none;">
+            <div class="container">
+                <div class="section-header" style="position: relative;">
+                    <button class="btn btn-close" onclick="arreterJeuPasTouche()" style="position: absolute; top: 0; right: 0; z-index: 10;">
+                        <i class="fas fa-times"></i> Fermer
+                    </button>
+                    <h1 class="section-title">🎯 Pas Touché - Jeu de Vocabulaire</h1>
+                    <p class="section-subtitle">Aram dit : "Apprends les mots de vocabulaire en t'amusant !" 📚</p>
+                </div>
+
+                <div class="game-grid" id="gameGrid">
+                    <!-- Les cartes seront générées par JavaScript -->
+                </div>
+
+                <div class="game-instructions">
+                    <div class="instructions-card">
+                        <h3>📖 Comment jouer ?</h3>
+                        <div class="instructions-content">
+                            <div class="instruction-item">
+                                <i class="fas fa-mouse-pointer"></i>
+                                <span>Clique sur les cercles pour les remplir</span>
+                            </div>
+                            <div class="instruction-item">
+                                <i class="fas fa-star"></i>
+                                <span>3 étoiles = Mot maîtrisé</span>
+                            </div>
+                            <div class="instruction-item">
+                                <i class="fas fa-palette"></i>
+                                <span>Chaque carte a sa couleur</span>
+                            </div>
+                            <div class="instruction-item">
+                                <i class="fas fa-trophy"></i>
+                                <span>Entraîne-toi régulièrement !</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Dictée à Thème - Magique -->
+        <div id="dicteeMagiqueSection" class="dictee-section" style="display: none;">
+            <div class="container">
+                <div class="section-header" style="position: relative;">
+                    <button class="btn btn-close" onclick="fermerDicteeMagique()" style="position: absolute; top: 10px; right: 10px; z-index: 10;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <h1 class="section-title">✨ Dictée à Thème - Magique</h1>
+                    <p class="section-subtitle">Aram dit : "Apprends à écrire les mots de la magie !" 🪄</p>
+                </div>
+
+                <div class="dictee-container">
+                    <div class="dictee-controls">
+                        <div class="score-display">
+                            <div class="score-item">
+                                <i class="fas fa-trophy"></i>
+                                <span>Score: <span id="scoreDictee">0</span></span>
+                            </div>
+                            <div class="score-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Mots réussis: <span id="motsReussis">0</span>/<span id="totalMots">0</span></span>
+                            </div>
+                        </div>
+                        <div class="dictee-buttons">
+                            <button class="btn btn-secondary" onclick="nouvelleQuestionDictee()">
+                                <i class="fas fa-refresh"></i> Nouveau mot
+                            </button>
+                            <button class="btn btn-danger" onclick="fermerDicteeMagique()">
+                                <i class="fas fa-stop"></i> Arrêter
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="dictee-content">
+                        <div class="aram-encouragement">
+                            <div class="aram-avatar-small">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <p id="aramMessageDictee">Aram dit : "Prêt à écrire des mots magiques ?" ✨</p>
+                        </div>
+
+                        <div class="categorie-selector">
+                            <label>Choisis une catégorie :</label>
+                            <select id="categorieDictee" class="select-categorie" onchange="changerCategorieDictee()">
+                                <option value="mots">Mots liés au thème</option>
+                                <option value="famille">Mots de la même famille</option>
+                                <option value="verbes">Verbes liés au thème</option>
+                                <option value="autres">Autres mots magiques</option>
+                                <option value="synonymes">Mots de même sens</option>
+                                <option value="contraires">Mots de sens contraire</option>
+                            </select>
+                        </div>
+
+                        <div class="question-dictee">
+                            <h3 id="questionDictee">Écris le mot :</h3>
+                            <p id="indiceDictee" class="indice-dictee"></p>
+                            <div class="input-dictee-container">
+                                <input type="text" id="reponseDictee" class="input-dictee" placeholder="Écris le mot ici..." autocomplete="off" autofocus>
+                                <button class="btn btn-primary" onclick="verifierDictee()">
+                                    <i class="fas fa-check"></i> Vérifier
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="feedbackDictee" class="feedback-dictee" style="display: none;">
+                            <div class="feedback-content">
+                                <i class="fas" id="feedbackIcon"></i>
+                                <p id="feedbackText"></p>
+                            </div>
+                        </div>
+
+                        <div id="celebrationDictee" class="celebration-dictee" style="display: none;">
+                            <div class="celebration-content">
+                                <i class="fas fa-star"></i>
+                                <h3>Bravo ! ✨</h3>
+                                <p>Tu as bien écrit le mot !</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mots-liste">
+                        <h4>📚 Liste des mots du thème "Magique"</h4>
+                        <div class="mots-categories">
+                            <div class="categorie-mots">
+                                <h5>Mots liés au thème</h5>
+                                <div class="mots-tags">
+                                    <span class="mot-tag">un conte de fée</span>
+                                    <span class="mot-tag">une baguette</span>
+                                    <span class="mot-tag">le chapeau</span>
+                                    <span class="mot-tag">des cartes</span>
+                                    <span class="mot-tag">le grimoire</span>
+                                    <span class="mot-tag">la potion</span>
+                                    <span class="mot-tag">un lapin</span>
+                                    <span class="mot-tag">la colombe</span>
+                                    <span class="mot-tag">des tours de magie</span>
+                                    <span class="mot-tag">une école de magie</span>
+                                </div>
+                            </div>
+                            <div class="categorie-mots">
+                                <h5>Mots de la même famille</h5>
+                                <div class="mots-tags">
+                                    <span class="mot-tag">un magicien</span>
+                                    <span class="mot-tag">une magicienne</span>
+                                    <span class="mot-tag">un mage</span>
+                                    <span class="mot-tag">la magie</span>
+                                    <span class="mot-tag">magiquement</span>
+                                </div>
+                            </div>
+                            <div class="categorie-mots">
+                                <h5>Verbes liés au thème</h5>
+                                <div class="mots-tags">
+                                    <span class="mot-tag">disparaître</span>
+                                    <span class="mot-tag">apparaître</span>
+                                    <span class="mot-tag">imaginer</span>
+                                    <span class="mot-tag">émerveiller</span>
+                                    <span class="mot-tag">rêver</span>
+                                </div>
+                            </div>
+                            <div class="categorie-mots">
+                                <h5>Autres mots magiques</h5>
+                                <div class="mots-tags">
+                                    <span class="mot-tag">le rêve</span>
+                                    <span class="mot-tag">les paillettes</span>
+                                    <span class="mot-tag">les étoiles</span>
+                                </div>
+                            </div>
+                            <div class="categorie-mots">
+                                <h5>Mots de même sens</h5>
+                                <div class="mots-tags">
+                                    <span class="mot-tag">imaginaire</span>
+                                    <span class="mot-tag">inventé</span>
+                                    <span class="mot-tag">merveilleux</span>
+                                    <span class="mot-tag">imaginé</span>
+                                    <span class="mot-tag">extraordinaire</span>
+                                    <span class="mot-tag">fantastique</span>
+                                </div>
+                            </div>
+                            <div class="categorie-mots">
+                                <h5>Mots de sens contraire</h5>
+                                <div class="mots-tags">
+                                    <span class="mot-tag">normal</span>
+                                    <span class="mot-tag">vrai</span>
+                                    <span class="mot-tag">réel</span>
+                                    <span class="mot-tag">naturel</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -423,6 +638,50 @@ let nbExercicesFrancais = 0;
 let chronoInterval = null;
 let tempsChrono = 0;
 let chronoActif = false;
+
+// Variables pour le jeu Pas Touché
+const gameData = [
+    {
+        title: "TACHE BLEUE",
+        words: ["chez", "assez", "beaucoup", "tout à coup", "trop", "déjà", "là-bas", "d'abord", "tard", "quand"],
+        color: "#4169E1"
+    },
+    {
+        title: "TACHE VERTE", 
+        words: ["dedans", "dehors", "dessous", "dessus", "ailleurs", "alors", "longtemps", "moins", "sans", "toujours"],
+        color: "#32CD32"
+    },
+    {
+        title: "TACHE ORANGE",
+        words: ["avant", "autant", "pendant", "souvent", "vraiment", "seulement"],
+        color: "#FF8C00"
+    },
+    {
+        title: "TACHE ROSE",
+        words: ["demain", "maintenant", "soudain", "puis", "depuis", "autrefois", "parfois", "quelques fois", "mais", "jamais"],
+        color: "#FF69B4"
+    },
+    {
+        title: "TACHE MARRON",
+        words: ["pour", "pourquoi", "pourtant", "combien", "comment", "comme"],
+        color: "#8B4513"
+    },
+    {
+        title: "TACHE VIOLETTE",
+        words: ["sur", "surtout", "autour", "aujourd'hui", "plus", "plusieurs", "encore", "enfin", "ensuite"],
+        color: "#8A2BE2"
+    },
+    {
+        title: "TACHE ROUGE",
+        words: ["avec", "cela", "debout", "derrière", "hier", "ici", "loin", "même", "mieux", "personne", "un peu de", "peut-être"],
+        color: "#DC143C"
+    },
+    {
+        title: "TACHE JAUNE",
+        words: ["tôt", "bien", "bientôt", "aussi", "aussitôt", "plutôt", "après", "très", "près de", "presque", "parce que", "dès que"],
+        color: "#FFD700"
+    }
+];
 
 function afficherMethodeFrancais(methodeId) {
     fetch(`/api/methode-francais/${methodeId}`)
@@ -1263,6 +1522,297 @@ document.addEventListener('DOMContentLoaded', function() {
             verifierReponseJeuLecon();
         }
     });
+});
+
+// Fonctions pour le jeu Pas Touché
+function commencerJeuPasTouche() {
+    document.getElementById('jeuPasToucheSection').style.display = 'block';
+    initializeGame();
+    
+    // Scroll vers la section
+    document.getElementById('jeuPasToucheSection').scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'start' 
+    });
+}
+
+function arreterJeuPasTouche() {
+    document.getElementById('jeuPasToucheSection').style.display = 'none';
+    const gameGrid = document.getElementById('gameGrid');
+    if (gameGrid) {
+        gameGrid.innerHTML = '';
+    }
+}
+
+function createGameCard(data) {
+    const card = document.createElement('div');
+    card.className = 'game-card';
+    
+    let wordSections = '';
+    data.words.forEach(word => {
+        wordSections += `
+            <div class="word">
+                <span>${word}</span>
+                <div class="circles">
+                    ${Array.from({length: 5}, () => 
+                        `<div class="circle" onclick="toggleCircle(this)"></div>`
+                    ).join('')}
+                </div>
+            </div>
+        `;
+    });
+
+    card.innerHTML = `
+        <div class="card-header">
+            ${data.title}
+            <div class="stars">⭐⭐⭐</div>
+        </div>
+        <div class="word-grid">
+            ${wordSections}
+        </div>
+        <div class="color-dot" style="background-color: ${data.color}"></div>
+    `;
+
+    return card;
+}
+
+function toggleCircle(circle) {
+    circle.classList.toggle('filled');
+    
+    // Animation de feedback
+    circle.style.transform = 'scale(1.2)';
+    setTimeout(() => {
+        circle.style.transform = 'scale(1)';
+    }, 150);
+}
+
+function initializeGame() {
+    const gameGrid = document.getElementById('gameGrid');
+    if (!gameGrid) return;
+    
+    // Vider le contenu précédent
+    gameGrid.innerHTML = '';
+    
+    gameData.forEach((data, index) => {
+        const card = createGameCard(data);
+        // Animation d'apparition échelonnée
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        gameGrid.appendChild(card);
+        
+        setTimeout(() => {
+            card.style.transition = 'all 0.6s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, index * 100);
+    });
+}
+
+// Variables pour la dictée magique
+let dicteeMagiqueData = {
+    mots: [
+        { mot: "un conte de fée", indice: "Une histoire avec des princesses et des fées" },
+        { mot: "une baguette", indice: "L'objet que le magicien utilise pour faire de la magie" },
+        { mot: "le chapeau", indice: "Ce que le magicien porte sur la tête" },
+        { mot: "des cartes", indice: "Des cartes à jouer pour les tours de magie" },
+        { mot: "le grimoire", indice: "Un livre de sorts et de magie" },
+        { mot: "la potion", indice: "Un liquide magique qui peut transformer" },
+        { mot: "un lapin", indice: "L'animal qui sort du chapeau" },
+        { mot: "la colombe", indice: "L'oiseau blanc qui apparaît dans les tours" },
+        { mot: "des tours de magie", indice: "Les spectacles que fait le magicien" },
+        { mot: "une école de magie", indice: "L'endroit où on apprend la magie" }
+    ],
+    famille: [
+        { mot: "un magicien", indice: "Un homme qui fait de la magie" },
+        { mot: "une magicienne", indice: "Une femme qui fait de la magie" },
+        { mot: "un mage", indice: "Un autre mot pour dire magicien" },
+        { mot: "la magie", indice: "L'art de faire des choses extraordinaires" },
+        { mot: "magiquement", indice: "D'une manière magique (adverbe)" }
+    ],
+    verbes: [
+        { mot: "disparaître", indice: "Le contraire d'apparaître" },
+        { mot: "apparaître", indice: "Se montrer soudainement" },
+        { mot: "imaginer", indice: "Créer dans sa tête" },
+        { mot: "émerveiller", indice: "Remplir d'émerveillement et d'admiration" },
+        { mot: "rêver", indice: "Faire des rêves, imaginer" }
+    ],
+    autres: [
+        { mot: "le rêve", indice: "Ce qu'on voit quand on dort" },
+        { mot: "les paillettes", indice: "De petites particules brillantes" },
+        { mot: "les étoiles", indice: "Les points lumineux dans le ciel la nuit" }
+    ],
+    synonymes: [
+        { mot: "imaginaire", indice: "Qui n'existe que dans l'imagination" },
+        { mot: "inventé", indice: "Qui a été créé par l'imagination" },
+        { mot: "merveilleux", indice: "Qui est plein de merveilles" },
+        { mot: "imaginé", indice: "Créé par l'imagination" },
+        { mot: "extraordinaire", indice: "Qui sort de l'ordinaire" },
+        { mot: "fantastique", indice: "Qui ressemble à un conte fantastique" }
+    ],
+    contraires: [
+        { mot: "normal", indice: "Qui est habituel, ordinaire" },
+        { mot: "vrai", indice: "Qui existe vraiment" },
+        { mot: "réel", indice: "Qui existe en réalité" },
+        { mot: "naturel", indice: "Qui vient de la nature" }
+    ]
+};
+
+let dicteeScore = 0;
+let dicteeMotsReussis = 0;
+let dicteeTotalMots = 0;
+let dicteeMotCourant = null;
+let dicteeCategorieCourante = 'mots';
+
+function commencerDicteeMagique() {
+    dicteeScore = 0;
+    dicteeMotsReussis = 0;
+    dicteeTotalMots = 0;
+    dicteeCategorieCourante = 'mots';
+    
+    document.getElementById('dicteeMagiqueSection').style.display = 'block';
+    document.getElementById('scoreDictee').textContent = '0';
+    document.getElementById('motsReussis').textContent = '0';
+    document.getElementById('totalMots').textContent = '0';
+    document.getElementById('categorieDictee').value = 'mots';
+    document.getElementById('reponseDictee').value = '';
+    document.getElementById('feedbackDictee').style.display = 'none';
+    document.getElementById('celebrationDictee').style.display = 'none';
+    
+    nouvelleQuestionDictee();
+    
+    // Scroll vers la section
+    document.getElementById('dicteeMagiqueSection').scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'start' 
+    });
+    
+    // Focus sur l'input
+    setTimeout(() => {
+        document.getElementById('reponseDictee').focus();
+    }, 300);
+}
+
+function fermerDicteeMagique() {
+    document.getElementById('dicteeMagiqueSection').style.display = 'none';
+    document.getElementById('reponseDictee').value = '';
+    document.getElementById('feedbackDictee').style.display = 'none';
+    document.getElementById('celebrationDictee').style.display = 'none';
+}
+
+function changerCategorieDictee() {
+    dicteeCategorieCourante = document.getElementById('categorieDictee').value;
+    nouvelleQuestionDictee();
+}
+
+function nouvelleQuestionDictee() {
+    const categorie = dicteeMagiqueData[dicteeCategorieCourante];
+    if (!categorie || categorie.length === 0) {
+        document.getElementById('questionDictee').textContent = 'Aucun mot disponible';
+        document.getElementById('indiceDictee').textContent = '';
+        return;
+    }
+    
+    // Choisir un mot aléatoire
+    const index = Math.floor(Math.random() * categorie.length);
+    dicteeMotCourant = categorie[index];
+    
+    document.getElementById('questionDictee').textContent = `Écris le mot :`;
+    document.getElementById('indiceDictee').textContent = `Indice : ${dicteeMotCourant.indice}`;
+    document.getElementById('reponseDictee').value = '';
+    document.getElementById('feedbackDictee').style.display = 'none';
+    document.getElementById('celebrationDictee').style.display = 'none';
+    
+    // Messages d'encouragement d'Aram
+    const messages = [
+        "Tu peux y arriver ! ✨",
+        "Concentre-toi bien ! 🪄",
+        "Je crois en toi ! 🌟",
+        "Prends ton temps ! 🎩",
+        "Tu es sur la bonne voie ! ✨"
+    ];
+    const message = messages[Math.floor(Math.random() * messages.length)];
+    document.getElementById('aramMessageDictee').textContent = `Aram dit : "${message}"`;
+    
+    // Focus sur l'input
+    setTimeout(() => {
+        document.getElementById('reponseDictee').focus();
+    }, 100);
+}
+
+function verifierDictee() {
+    const reponse = document.getElementById('reponseDictee').value.trim().toLowerCase();
+    const motCorrect = dicteeMotCourant.mot.toLowerCase();
+    
+    if (!reponse) {
+        alert('Écris un mot avant de vérifier !');
+        return;
+    }
+    
+    dicteeTotalMots++;
+    document.getElementById('totalMots').textContent = dicteeTotalMots;
+    
+    // Vérification (tolérance pour les accents et majuscules)
+    const reponseNormalisee = reponse.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const motCorrectNormalise = motCorrect.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    
+    if (reponseNormalisee === motCorrectNormalise) {
+        // Bonne réponse
+        dicteeScore += 10;
+        dicteeMotsReussis++;
+        document.getElementById('scoreDictee').textContent = dicteeScore;
+        document.getElementById('motsReussis').textContent = dicteeMotsReussis;
+        
+        // Afficher la célébration
+        document.getElementById('celebrationDictee').style.display = 'block';
+        document.getElementById('feedbackDictee').style.display = 'none';
+        
+        // Message d'encouragement
+        const messages = [
+            "Bravo ! Tu as bien écrit ! ✨",
+            "Excellent ! Continue comme ça ! 🌟",
+            "Parfait ! Tu es un vrai magicien ! 🪄",
+            "Super ! Tu maîtrises bien ! 🎩",
+            "Génial ! Tu progresses ! ✨"
+        ];
+        const message = messages[Math.floor(Math.random() * messages.length)];
+        document.getElementById('aramMessageDictee').textContent = `Aram dit : "${message}"`;
+        
+        // Cacher la célébration après 2 secondes
+        setTimeout(() => {
+            document.getElementById('celebrationDictee').style.display = 'none';
+            nouvelleQuestionDictee();
+        }, 2000);
+    } else {
+        // Mauvaise réponse
+        document.getElementById('feedbackDictee').style.display = 'block';
+        document.getElementById('feedbackIcon').className = 'fas fa-times-circle';
+        document.getElementById('feedbackIcon').style.color = '#e74c3c';
+        document.getElementById('feedbackText').innerHTML = `
+            Pas tout à fait. Le mot correct est : <strong>${dicteeMotCourant.mot}</strong>
+        `;
+        document.getElementById('celebrationDictee').style.display = 'none';
+        
+        // Message d'encouragement
+        document.getElementById('aramMessageDictee').textContent = `Aram dit : "Ce n'est pas grave, essaie encore ! Tu vas y arriver ! ✨"`;
+        
+        // Réessayer après 3 secondes
+        setTimeout(() => {
+            document.getElementById('reponseDictee').value = '';
+            document.getElementById('reponseDictee').focus();
+        }, 3000);
+    }
+}
+
+// Gérer la touche Entrée pour vérifier
+document.addEventListener('DOMContentLoaded', function() {
+    const inputDictee = document.getElementById('reponseDictee');
+    if (inputDictee) {
+        inputDictee.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                verifierDictee();
+            }
+        });
+    }
 });
 
 </script>

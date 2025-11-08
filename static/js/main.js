@@ -309,15 +309,25 @@ document.head.appendChild(style);
                     body: JSON.stringify({ message, history: popupHistory })
                 });
                 
+                // Vérifier le type de contenu
+                const contentType = response.headers.get('content-type');
+                if (!contentType || !contentType.includes('application/json')) {
+                    const text = await response.text();
+                    console.error('Réponse non-JSON reçue:', text.substring(0, 200));
+                    addPopupMessage('Oups ! Problème avec le serveur... 😊', 'assistant');
+                    return;
+                }
+                
                 const data = await response.json();
                 
-                if (response.ok && data.message) {
+                if (response.ok && data && data.message) {
                     addPopupMessage(data.message, 'assistant');
                     popupHistory.push({ role: 'assistant', content: data.message });
                 } else {
-                    addPopupMessage(data.message || 'Oups ! Erreur...', 'assistant');
+                    addPopupMessage(data.message || data.error || 'Oups ! Erreur...', 'assistant');
                 }
             } catch (error) {
+                console.error('Erreur chat popup:', error);
                 addPopupMessage('Oups ! Problème de connexion... 😊', 'assistant');
             } finally {
                 chatInput.disabled = false;

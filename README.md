@@ -74,9 +74,9 @@ brew services start mongodb-community@7.0
 
 Créer un fichier `.env` à la racine :
 ```bash
-MONGO_URI=mongodb://localhost:27017/arammath
+MONGO_URI=mongodb://localhost:27017/aram_ma
 # Ou pour MongoDB Atlas :
-# MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/arammath?retryWrites=true&w=majority
+# MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/aram_ma?retryWrites=true&w=majority
 
 ANTHROPIC_API_KEY=votre-clé-api-anthropic
 ```
@@ -211,7 +211,7 @@ L'application sera accessible sur **http://localhost** (port 80)
 
 ### Structure du projet
 ```
-arammath/
+aram_ma/
 ├── app.py                 # Application Flask principale
 ├── models.py              # Modèles MongoDB
 ├── requirements.txt       # Dépendances Python

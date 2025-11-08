@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  arammath:
+    # Remplacez par l'image Docker réelle d'Arammath
+    # Exemples :
+    # image: votre-registry/arammath:latest
+    # image: arammath/arammath:latest
+    # image: ghcr.io/votre-org/arammath:latest
+    image: nginx:alpine  # TEMPORAIRE - À REMPLACER
+    container_name: arammath
+    restart: unless-stopped
+    ports:
+      - "80:80"  # Port 80 pour accès standard HTTP
+    environment:
+      - NODE_ENV=production
+      # Ajoutez vos variables d'environnement ici
+      # - DATABASE_URL=...
+      # - SECRET_KEY=...
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      # Ajoutez d'autres volumes si nécessaire
+    networks:
+      - arammath-network
+    labels:
+      # Labels Traefik (si Traefik est installé)
+      - "traefik.enable=true"
+      - "traefik.http.routers.arammath.rule=Host(`arammath.votredomaine.com`)"
+      - "traefik.http.routers.arammath.entrypoints=websecure"
+      - "traefik.http.routers.arammath.tls.certresolver=letsencrypt"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:80/').read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  arammath-network:
+    driver: bridge
+
+volumes:
+  arammath-data:
+    driver: local
+
+

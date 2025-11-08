@@ -112,10 +112,24 @@ document.addEventListener('DOMContentLoaded', function() {
                 })
             });
             
+            // Vérifier le type de contenu
+            const contentType = response.headers.get('content-type');
+            if (!contentType || !contentType.includes('application/json')) {
+                // Si ce n'est pas du JSON, lire comme texte
+                const text = await response.text();
+                console.error('Réponse non-JSON reçue:', text.substring(0, 200));
+                throw new Error("Oups ! Il y a eu un problème avec le serveur. Peux-tu réessayer ? 😊");
+            }
+            
             const data = await response.json();
             
             if (!response.ok) {
-                throw new Error(data.message || 'Erreur lors de l\'envoi du message');
+                throw new Error(data.message || data.error || 'Erreur lors de l\'envoi du message');
+            }
+            
+            // Vérifier que data.message existe
+            if (!data || !data.message) {
+                throw new Error("Réponse invalide du serveur");
             }
             
             // Ajouter la réponse d'Aram à l'interface
@@ -131,15 +145,13 @@ document.addEventListener('DOMContentLoaded', function() {
             console.error('Erreur:', error);
             
             // Afficher un message d'erreur
-            addMessage(
-                error.message || "Oups ! Il y a eu un problème. Peux-tu réessayer ? 😊",
-                'assistant'
-            );
+            const errorMessage = error.message || "Oups ! Il y a eu un problème. Peux-tu réessayer ? 😊";
+            addMessage(errorMessage, 'assistant');
             
             // Ajouter à l'historique même en cas d'erreur
             conversationHistory.push({
                 role: 'assistant',
-                content: error.message || "Oups ! Il y a eu un problème. Peux-tu réessayer ? 😊"
+                content: errorMessage
             });
         } finally {
             // Réactiver l'input et le bouton

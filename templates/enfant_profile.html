@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Profil de {{ enfant.get('prenom', '') }} - Aram{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <i class="fas fa-{{ enfant.get('avatar', 'robot') }}"></i>
+        </div>
+        <h1 class="profile-title">{{ enfant.get('prenom', '') }} {{ enfant.get('nom', '') }}</h1>
+        <p class="profile-subtitle">Niveau : {{ enfant.get('niveau', '') }} • Âge : {{ enfant.get('age', '') }} ans</p>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                <i class="fas fa-book"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ nb_sessions }}</h3>
+                <p>Sessions créées</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ nb_sessions_terminees }}</h3>
+                <p>Sessions terminées</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{{ score_total }}</h3>
+                <p>Score total</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="stat-content">
+                <h3>{% if nb_sessions > 0 %}{{ ((nb_sessions_terminees / nb_sessions) * 100) | round(0) | int }}{% else %}0{% endif %}%</h3>
+                <p>Taux de réussite</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sessions de l'enfant -->
+    <div class="sessions-section">
+        <h2 class="section-title">
+            <i class="fas fa-calendar-alt"></i> Sessions d'apprentissage
+        </h2>
+        
+        {% if sessions %}
+        <div class="sessions-list">
+            {% for session in sessions %}
+            <div class="session-card">
+                <div class="session-header">
+                    <div class="session-icon">
+                        {% if session.get('matiere') == 'Math' %}
+                        <i class="fas fa-calculator"></i>
+                        {% elif session.get('matiere') == 'Français' %}
+                        <i class="fas fa-book"></i>
+                        {% elif session.get('matiere') == 'Anglais' %}
+                        <i class="fas fa-globe"></i>
+                        {% else %}
+                        <i class="fas fa-book-open"></i>
+                        {% endif %}
+                    </div>
+                    <div class="session-info">
+                        <h3>{{ session.get('titre', 'Session sans titre') }}</h3>
+                        <p class="session-meta">
+                            <span>{{ session.get('matiere', 'Non spécifiée') }}</span>
+                            <span>•</span>
+                            <span>{{ session.get('date_creation', '').strftime('%d/%m/%Y') if session.get('date_creation') else 'Date inconnue' }}</span>
+                        </p>
+                    </div>
+                    <div class="session-status">
+                        {% if session.get('statut') == 'terminee' %}
+                        <span class="badge badge-success">
+                            <i class="fas fa-check"></i> Terminée
+                        </span>
+                        {% else %}
+                        <span class="badge badge-warning">
+                            <i class="fas fa-clock"></i> En cours
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                {% if session.get('description') %}
+                <p class="session-description">{{ session.get('description') }}</p>
+                {% endif %}
+                
+                <div class="session-details">
+                    <div class="detail-item">
+                        <i class="fas fa-list-ol"></i>
+                        <span>{{ session.get('nb_exercices', 0) }} exercice(s)</span>
+                    </div>
+                    {% if session.get('score') %}
+                    <div class="detail-item">
+                        <i class="fas fa-trophy"></i>
+                        <span>Score : {{ session.get('score') }}</span>
+                    </div>
+                    {% endif %}
+                    {% if session.get('niveau_difficulte') %}
+                    <div class="detail-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Difficulté : {{ session.get('niveau_difficulte') }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-calendar-plus"></i>
+            <p>Aucune session créée pour cet enfant.</p>
+            <a href="{{ url_for('session_create') }}" class="btn btn-primary">
+                <i class="fas fa-plus-circle"></i> Créer une session
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Actions -->
+    <div class="profile-actions">
+        <a href="{{ url_for('dashboard_parent') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Retour au dashboard
+        </a>
+        <a href="{{ url_for('session_create') }}" class="btn btn-primary">
+            <i class="fas fa-plus-circle"></i> Créer une session
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+
+

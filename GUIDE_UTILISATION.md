@@ -22,7 +22,7 @@ brew services start mongodb-community@7.0
 ### 3. Configuration
 Fichier `.env` :
 ```
-MONGO_URI=mongodb://localhost:27017/arammath
+MONGO_URI=mongodb://localhost:27017/aram_ma
 ANTHROPIC_API_KEY=votre-clé-api-anthropic
 ```
 
@@ -162,7 +162,7 @@ Le parent peut :
 **Accéder à MongoDB :**
 ```bash
 mongosh
-use arammath
+use aram_ma
 db.parents.find()
 ```
 
@@ -195,7 +195,7 @@ pip install -r requirements.txt
 ### Réinitialiser la base
 ```bash
 mongosh
-use arammath
+use aram_ma
 db.dropDatabase()
 ```
 

@@ -106,6 +106,22 @@
                     </button>
                 </div>
             </div>
+
+            <div class="methode-card" data-method="7">
+                <div class="methode-header">
+                    <div class="methode-icon">
+                        <i class="fas fa-divide"></i>
+                    </div>
+                    <h2>Moitié</h2>
+                    <p class="methode-subtitle">Aram dit : "Moitié d'un nombre pair !" ✂️</p>
+                </div>
+                <div class="methode-content">
+                    <div class="calcul-exemple">Moitié de 20 = ?</div>
+                    <button class="btn btn-methode" onclick="afficherMethode(7)">
+                        <i class="fas fa-play"></i> Voir la Méthode
+                    </button>
+                </div>
+            </div>
         </div>
 
         <!-- Modal pour afficher la méthode -->
@@ -220,94 +236,269 @@
                 <h2 class="jeu-title">🎮 Jouer avec Aram</h2>
                 <p class="jeu-subtitle">Aram dit : "Maintenant, jouons ensemble !" 🎯</p>
             </div>
-            <div class="jeu-content">
-                <div class="jeu-card">
-                    <div class="jeu-icon">
-                        <i class="fas fa-gamepad"></i>
+            
+            <!-- Catégorie : Exercices Généraux -->
+            <div class="jeu-category">
+                <h3 class="jeu-category-title">
+                    <i class="fas fa-star"></i> Exercices Généraux
+                </h3>
+                <div class="jeu-content">
+                    <div class="jeu-card">
+                        <div class="jeu-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3>Exercices Interactifs</h3>
+                        <p>Pratique toutes les méthodes avec des exercices amusants !</p>
+                        <a href="{{ url_for('jeu') }}" class="btn btn-jeu">
+                            <i class="fas fa-play"></i> Commencer le Jeu
+                        </a>
                     </div>
-                    <h3>Exercices Interactifs</h3>
-                    <p>Pratique les 4 méthodes avec des exercices amusants !</p>
-                    <a href="{{ url_for('jeu') }}" class="btn btn-jeu">
-                        <i class="fas fa-play"></i> Commencer le Jeu
-                    </a>
                 </div>
-                
-                <div class="jeu-card table-game-card">
-                    <div class="jeu-icon">
-                        <i class="fas fa-plus-circle"></i>
+            </div>
+            
+            <!-- Catégorie : Calcul Mental -->
+            <div class="jeu-category">
+                <h3 class="jeu-category-title">
+                    <i class="fas fa-brain"></i> Calcul Mental
+                </h3>
+                <div class="jeu-content">
+                    <div class="jeu-card table-game-card">
+                        <div class="jeu-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h3>Tables d'Addition</h3>
+                        <p>Chronomètre tes tables d'addition avec Aram !</p>
+                        <div class="table-selector">
+                            <label for="additionGameTable">Choisis une table :</label>
+                            <select id="additionGameTable">
+                                <option value="">Sélectionne...</option>
+                                <option value="1">Table de 1</option>
+                                <option value="2">Table de 2</option>
+                                <option value="3">Table de 3</option>
+                                <option value="4">Table de 4</option>
+                                <option value="5">Table de 5</option>
+                                <option value="6">Table de 6</option>
+                                <option value="7">Table de 7</option>
+                                <option value="8">Table de 8</option>
+                                <option value="9">Table de 9</option>
+                                <option value="10">Table de 10</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-jeu" onclick="commencerJeuTable('addition')">
+                            <i class="fas fa-stopwatch"></i> Jouer
+                        </button>
                     </div>
-                    <h3>Jeu Tables d'Addition</h3>
-                    <p>Chronomètre tes tables d'addition avec Aram !</p>
-                    <div class="table-selector">
-                        <label for="additionGameTable">Choisis une table :</label>
-                        <select id="additionGameTable">
-                            <option value="">Sélectionne...</option>
-                            <option value="1">Table de 1</option>
-                            <option value="2">Table de 2</option>
-                            <option value="3">Table de 3</option>
-                            <option value="4">Table de 4</option>
-                            <option value="5">Table de 5</option>
-                            <option value="6">Table de 6</option>
-                            <option value="7">Table de 7</option>
-                            <option value="8">Table de 8</option>
-                            <option value="9">Table de 9</option>
-                            <option value="10">Table de 10</option>
-                        </select>
+                    
+                    <div class="jeu-card table-game-card">
+                        <div class="jeu-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <h3>Tables de Multiplication</h3>
+                        <p>Chronomètre tes tables de multiplication avec Aram !</p>
+                        <div class="table-selector">
+                            <label for="multiplicationGameTable">Choisis une table :</label>
+                            <select id="multiplicationGameTable">
+                                <option value="">Sélectionne...</option>
+                                <option value="1">Table de 1</option>
+                                <option value="2">Table de 2</option>
+                                <option value="3">Table de 3</option>
+                                <option value="4">Table de 4</option>
+                                <option value="5">Table de 5</option>
+                                <option value="6">Table de 6</option>
+                                <option value="7">Table de 7</option>
+                                <option value="8">Table de 8</option>
+                                <option value="9">Table de 9</option>
+                                <option value="10">Table de 10</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-jeu" onclick="commencerJeuTable('multiplication')">
+                            <i class="fas fa-stopwatch"></i> Jouer
+                        </button>
                     </div>
-                    <button class="btn btn-jeu" onclick="commencerJeuTable('addition')">
-                        <i class="fas fa-stopwatch"></i> Jouer
+                    
+                    <div class="jeu-card subtraction-game-card">
+                        <div class="jeu-icon">
+                            <i class="fas fa-minus-circle"></i>
+                        </div>
+                        <h3>Soustractions Simples</h3>
+                        <p>Pratique les soustractions avec Aram ! 🌟</p>
+                        <button class="btn btn-jeu" onclick="commencerJeuSoustraction()">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+                    
+                    <div class="jeu-card subtraction-easy-game-card">
+                        <div class="jeu-icon">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <h3>Soustractions Faciles</h3>
+                        <p>Apprends avec des images ! Pour les débutants 🎈</p>
+                        <button class="btn btn-jeu" onclick="commencerJeuSoustractionFacile()">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Catégorie : Méthodes d'Aram -->
+            <div class="jeu-category">
+                <h3 class="jeu-category-title">
+                    <i class="fas fa-graduation-cap"></i> Méthodes d'Aram
+                </h3>
+                <div class="jeu-content">
+                    <div class="jeu-card methode-jeu-card" data-methode="1">
+                        <div class="jeu-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h3>Complément à 10</h3>
+                        <p>Pratique la méthode du complément à 10 ! ✨</p>
+                        <button class="btn btn-jeu" onclick="commencerJeuMethode(1)">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+                    
+                    <div class="jeu-card methode-jeu-card" data-methode="2">
+                        <div class="jeu-icon">
+                            <i class="fas fa-times"></i>
+                        </div>
+                        <h3>Double</h3>
+                        <p>Pratique la méthode des doubles ! 🔄</p>
+                        <button class="btn btn-jeu" onclick="commencerJeuMethode(2)">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+                    
+                    <div class="jeu-card methode-jeu-card" data-methode="3">
+                        <div class="jeu-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <h3>Décomposition</h3>
+                        <p>Pratique la méthode de décomposition ! 🧩</p>
+                        <button class="btn btn-jeu" onclick="commencerJeuMethode(3)">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+                    
+                    <div class="jeu-card methode-jeu-card" data-methode="4">
+                        <div class="jeu-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Double Supérieur</h3>
+                        <p>Pratique la méthode du double supérieur ! ⭐</p>
+                        <button class="btn btn-jeu" onclick="commencerJeuMethode(4)">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+                    
+                    <div class="jeu-card methode-jeu-card" data-methode="5">
+                        <div class="jeu-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <h3>Addition à la Dizaine</h3>
+                        <p>Pratique l'addition à la dizaine ! 🔢</p>
+                        <button class="btn btn-jeu" onclick="commencerJeuMethode(5)">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+                    
+                    <div class="jeu-card methode-jeu-card" data-methode="6">
+                        <div class="jeu-icon">
+                            <i class="fas fa-clone"></i>
+                        </div>
+                        <h3>Méthode des Doubles</h3>
+                        <p>Pratique la méthode des doubles ! 🔄🔄</p>
+                        <button class="btn btn-jeu" onclick="commencerJeuMethode(6)">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Catégorie : Jeux Spécialisés -->
+            <div class="jeu-category">
+                <h3 class="jeu-category-title">
+                    <i class="fas fa-magic"></i> Jeux Spécialisés
+                </h3>
+                <div class="jeu-content">
+                    <div class="jeu-card moitie-game-card">
+                        <div class="jeu-icon">
+                            <i class="fas fa-divide"></i>
+                        </div>
+                        <h3>Jeu des Moitiés</h3>
+                        <p>Apprends les moitiés par cœur et à décomposer ! ✂️</p>
+                        <button class="btn btn-jeu" onclick="commencerJeuMoitie()">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
+                    
+                    <div class="jeu-card money-game-card">
+                        <div class="jeu-icon">
+                            <i class="fas fa-euro-sign"></i>
+                        </div>
+                        <h3>Jeu de la Monnaie</h3>
+                        <p>Apprends à compter avec les euros, pièces et billets ! 💶</p>
+                        <button class="btn btn-jeu" onclick="commencerJeuMonnaie()">
+                            <i class="fas fa-coins"></i> Jouer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Interface du Jeu des Méthodes -->
+        <div id="jeuMethodeInterface" class="jeu-methode-interface" style="display: none;">
+            <div class="jeu-methode-container">
+                <div class="jeu-methode-header">
+                    <h2 id="jeuMethodeTitle" class="jeu-methode-title">🎯 Jeu avec Aram</h2>
+                    <div class="jeu-methode-score">
+                        <div class="score-item-methode">
+                            <i class="fas fa-star"></i>
+                            <span id="scoreMethode">0</span> points
+                        </div>
+                        <div class="score-item-methode">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="questionsMethode">0</span> questions
+                        </div>
+                    </div>
+                    <button class="btn btn-close-game" onclick="fermerJeuMethode()">
+                        <i class="fas fa-times"></i>
                     </button>
                 </div>
                 
-                <div class="jeu-card table-game-card">
-                    <div class="jeu-icon">
-                        <i class="fas fa-times-circle"></i>
+                <div class="jeu-methode-content">
+                    <div class="aram-encouragement-methode">
+                        <div class="aram-avatar-game">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <p id="aramEncouragementMethode">Aram dit : "Pratique avec moi !" 🎯</p>
                     </div>
-                    <h3>Jeu Tables de Multiplication</h3>
-                    <p>Chronomètre tes tables de multiplication avec Aram !</p>
-                    <div class="table-selector">
-                        <label for="multiplicationGameTable">Choisis une table :</label>
-                        <select id="multiplicationGameTable">
-                            <option value="">Sélectionne...</option>
-                            <option value="1">Table de 1</option>
-                            <option value="2">Table de 2</option>
-                            <option value="3">Table de 3</option>
-                            <option value="4">Table de 4</option>
-                            <option value="5">Table de 5</option>
-                            <option value="6">Table de 6</option>
-                            <option value="7">Table de 7</option>
-                            <option value="8">Table de 8</option>
-                            <option value="9">Table de 9</option>
-                            <option value="10">Table de 10</option>
-                        </select>
+                    
+                    <div class="question-methode">
+                        <h3 id="questionMethode">Calcul</h3>
+                        <div id="etapesMethode" class="etapes-methode"></div>
                     </div>
-                    <button class="btn btn-jeu" onclick="commencerJeuTable('multiplication')">
-                        <i class="fas fa-stopwatch"></i> Jouer
-                    </button>
-                </div>
-                
-                <!-- Jeu de Soustractions Simples -->
-                <div class="jeu-card subtraction-game-card">
-                    <div class="jeu-icon">
-                        <i class="fas fa-minus-circle"></i>
+                    
+                    <div class="reponse-methode">
+                        <input type="number" id="reponseMethode" placeholder="Ta réponse..." min="0" autofocus>
+                        <button class="btn btn-primary" onclick="verifierReponseMethode()">
+                            <i class="fas fa-check"></i> Vérifier
+                        </button>
                     </div>
-                    <h3>Jeu Soustractions Simples</h3>
-                    <p>Pratique les soustractions avec Aram ! 🌟</p>
-                    <button class="btn btn-jeu" onclick="commencerJeuSoustraction()">
-                        <i class="fas fa-play"></i> Jouer
-                    </button>
-                </div>
-                
-                <!-- Jeu de Soustractions Très Facile -->
-                <div class="jeu-card subtraction-easy-game-card">
-                    <div class="jeu-icon">
-                        <i class="fas fa-smile"></i>
+                    
+                    <div id="feedbackMethode" class="feedback-methode">
+                        <!-- Feedback après réponse -->
                     </div>
-                    <h3>Soustractions Très Faciles</h3>
-                    <p>Apprends avec des images ! Pour les débutants 🎈</p>
-                    <button class="btn btn-jeu" onclick="commencerJeuSoustractionFacile()">
-                        <i class="fas fa-play"></i> Jouer
-                    </button>
+                    
+                    <div class="jeu-methode-buttons">
+                        <button id="btnNouvelleMethode" class="btn btn-success" onclick="nouvelleQuestionMethode()" style="display: none;">
+                            <i class="fas fa-forward"></i> Question Suivante
+                        </button>
+                        <button class="btn btn-warning" onclick="recommencerJeuMethode()">
+                            <i class="fas fa-redo"></i> Recommencer
+                        </button>
+                    </div>
+                    
+                    <div id="celebrationMethode" class="celebration-methode"></div>
                 </div>
             </div>
         </div>
@@ -427,6 +618,197 @@
                 </div>
                 
                 <div id="celebrationFacile" class="celebration-facile">
+                    <!-- Animation de célébration -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Interface du Jeu de la Monnaie -->
+        <div id="jeuMonnaieInterface" class="jeu-monnaie-interface" style="display: none;">
+            <div class="jeu-monnaie-container">
+                <div class="jeu-monnaie-header">
+                    <h2 class="jeu-monnaie-title">💶 Jeu de la Monnaie avec Aram</h2>
+                    <div class="jeu-monnaie-score">
+                        <div class="score-item-monnaie">
+                            <i class="fas fa-star"></i>
+                            <span id="scoreMonnaie">0</span> points
+                        </div>
+                        <div class="score-item-monnaie">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="questionsMonnaie">0</span> questions
+                        </div>
+                    </div>
+                    <button class="btn btn-close-game" onclick="fermerJeuMonnaie()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="jeu-monnaie-content">
+                    <div class="aram-encouragement-monnaie">
+                        <div class="aram-avatar-game">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <p id="aramEncouragementMonnaie">Aram dit : "Apprends à compter avec les euros ! 💶"</p>
+                    </div>
+                    
+                    <div class="question-monnaie">
+                        <h3 id="questionMonnaie">Combien coûte cet objet ?</h3>
+                        <div class="montant-a-payer">
+                            <span id="montantAPayer">0,00 €</span>
+                        </div>
+                    </div>
+                    
+                    <div class="monnaie-disponible">
+                        <h4>Dispose de ces pièces et billets :</h4>
+                        <div id="monnaieDisponible" class="monnaie-grid">
+                            <!-- Les pièces et billets seront générés ici -->
+                        </div>
+                    </div>
+                    
+                    <div class="monnaie-selectionnee">
+                        <h4>Tu as sélectionné :</h4>
+                        <div id="monnaieSelectionnee" class="monnaie-selection-grid">
+                            <p class="aucune-selection">Aucune pièce ou billet sélectionné</p>
+                        </div>
+                        <div class="total-selection">
+                            <strong>Total : <span id="totalSelectionne">0,00 €</span></strong>
+                        </div>
+                    </div>
+                    
+                    <div id="feedbackMonnaie" class="feedback-monnaie">
+                        <!-- Feedback après réponse -->
+                    </div>
+                    
+                    <div class="jeu-monnaie-buttons">
+                        <button class="btn btn-primary" onclick="verifierMonnaie()">
+                            <i class="fas fa-check"></i> Vérifier
+                        </button>
+                        <button class="btn btn-secondary" onclick="reinitialiserSelection()">
+                            <i class="fas fa-redo"></i> Réinitialiser
+                        </button>
+                        <button id="btnNouvelleMonnaie" class="btn btn-success" onclick="nouvelleQuestionMonnaie()" style="display: none;">
+                            <i class="fas fa-forward"></i> Question Suivante
+                        </button>
+                        <button class="btn btn-warning" onclick="recommencerJeuMonnaie()">
+                            <i class="fas fa-redo"></i> Recommencer
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="celebrationMonnaie" class="celebration-monnaie">
+                    <!-- Animation de célébration -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Interface du Jeu des Moitiés -->
+        <div id="jeuMoitieInterface" class="jeu-moitie-interface" style="display: none;">
+            <div class="jeu-moitie-container">
+                <div class="jeu-moitie-header">
+                    <h2 class="jeu-moitie-title">✂️ Jeu des Moitiés avec Aram</h2>
+                    <div class="jeu-moitie-score">
+                        <div class="score-item-moitie">
+                            <i class="fas fa-star"></i>
+                            <span id="scoreMoitie">0</span> points
+                        </div>
+                        <div class="score-item-moitie">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="questionsMoitie">0</span> questions
+                        </div>
+                    </div>
+                    <button class="btn btn-close-game" onclick="fermerJeuMoitie()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="jeu-moitie-content">
+                    <div class="aram-encouragement-moitie">
+                        <div class="aram-avatar-game">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <p id="aramEncouragementMoitie">Aram dit : "Apprends les moitiés par cœur ! ✂️"</p>
+                    </div>
+                    
+                    <!-- Sélection du mode -->
+                    <div id="selectionModeMoitie" class="selection-mode-moitie">
+                        <h3>Choisis ton mode d'entraînement :</h3>
+                        <div class="mode-buttons">
+                            <button class="btn btn-mode-moitie" onclick="choisirModeMoitie('par-coeur')">
+                                <i class="fas fa-brain"></i>
+                                <span>Par Cœur</span>
+                                <small>Apprends les résultats directement</small>
+                            </button>
+                            <button class="btn btn-mode-moitie" onclick="choisirModeMoitie('decomposition')">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <span>Décomposition</span>
+                                <small>Décompose les nombres</small>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Interface mode Par Cœur -->
+                    <div id="interfaceParCoeur" class="interface-mode-moitie" style="display: none;">
+                        <div class="question-moitie">
+                            <h3 id="questionParCoeur">Moitié de <span id="nombreParCoeur">20</span> = ?</h3>
+                        </div>
+                        
+                        <div class="reponse-moitie">
+                            <input type="number" id="reponseParCoeur" placeholder="Ta réponse..." min="0" autofocus>
+                            <button class="btn btn-primary" onclick="verifierReponseParCoeur()">
+                                <i class="fas fa-check"></i> Vérifier
+                            </button>
+                        </div>
+                        
+                        <div id="feedbackParCoeur" class="feedback-moitie">
+                            <!-- Feedback après réponse -->
+                        </div>
+                    </div>
+                    
+                    <!-- Interface mode Décomposition -->
+                    <div id="interfaceDecomposition" class="interface-mode-moitie" style="display: none;">
+                        <div class="question-moitie">
+                            <h3>Moitié de <span id="nombreDecomposition">48</span> = ?</h3>
+                            <p class="instruction-decomposition">Décompose en deux parties plus faciles :</p>
+                        </div>
+                        
+                        <div class="decomposition-inputs">
+                            <div class="decomp-part">
+                                <label>Moitié de <input type="number" id="partie1" placeholder="40" min="0"> =</label>
+                                <input type="number" id="moitie1" placeholder="20" min="0">
+                            </div>
+                            <div class="decomp-plus">+</div>
+                            <div class="decomp-part">
+                                <label>Moitié de <input type="number" id="partie2" placeholder="8" min="0"> =</label>
+                                <input type="number" id="moitie2" placeholder="4" min="0">
+                            </div>
+                            <div class="decomp-equals">=</div>
+                            <div class="decomp-resultat">
+                                <input type="number" id="resultatDecomposition" placeholder="24" min="0">
+                            </div>
+                        </div>
+                        
+                        <div class="reponse-moitie">
+                            <button class="btn btn-primary" onclick="verifierReponseDecomposition()">
+                                <i class="fas fa-check"></i> Vérifier
+                            </button>
+                        </div>
+                        
+                        <div id="feedbackDecomposition" class="feedback-moitie">
+                            <!-- Feedback après réponse -->
+                        </div>
+                    </div>
+                    
+                    <div class="jeu-moitie-buttons">
+                        <button id="btnNouvelleMoitie" class="btn btn-success" onclick="nouvelleQuestionMoitie()" style="display: none;">
+                            <i class="fas fa-forward"></i> Question Suivante
+                        </button>
+                        <button class="btn btn-warning" onclick="recommencerJeuMoitie()">
+                            <i class="fas fa-redo"></i> Recommencer
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="celebrationMoitie" class="celebration-moitie">
                     <!-- Animation de célébration -->
                 </div>
             </div>
@@ -1318,5 +1700,869 @@ function fermerJeuSoustractionFacile() {
         alert(`Aram dit : "${message}"`);
     }
 }
+
+// ============================================
+// JEU DE LA MONNAIE EN EUROS
+// ============================================
+
+// Définition des pièces et billets en euros
+const piecesEtBillets = [
+    { valeur: 0.01, nom: '1 centime', type: 'piece', emoji: '🪙', couleur: '#C0C0C0' },
+    { valeur: 0.02, nom: '2 centimes', type: 'piece', emoji: '🪙', couleur: '#C0C0C0' },
+    { valeur: 0.05, nom: '5 centimes', type: 'piece', emoji: '🪙', couleur: '#C0C0C0' },
+    { valeur: 0.10, nom: '10 centimes', type: 'piece', emoji: '🪙', couleur: '#FFD700' },
+    { valeur: 0.20, nom: '20 centimes', type: 'piece', emoji: '🪙', couleur: '#FFD700' },
+    { valeur: 0.50, nom: '50 centimes', type: 'piece', emoji: '🪙', couleur: '#FFD700' },
+    { valeur: 1.00, nom: '1 euro', type: 'piece', emoji: '🪙', couleur: '#FFD700' },
+    { valeur: 2.00, nom: '2 euros', type: 'piece', emoji: '🪙', couleur: '#FFD700' },
+    { valeur: 5.00, nom: '5 euros', type: 'billet', emoji: '💶', couleur: '#E6E6FA' },
+    { valeur: 10.00, nom: '10 euros', type: 'billet', emoji: '💶', couleur: '#DDA0DD' },
+    { valeur: 20.00, nom: '20 euros', type: 'billet', emoji: '💶', couleur: '#9370DB' },
+    { valeur: 50.00, nom: '50 euros', type: 'billet', emoji: '💶', couleur: '#8B008B' }
+];
+
+let monnaieScore = 0;
+let monnaieQuestions = 0;
+let monnaieActuelle = null;
+let monnaieSelectionnee = [];
+let monnaieDejaVerifiee = false;
+
+const objetsAcheter = [
+    { nom: 'un stylo', prix: 0.50, emoji: '✏️' },
+    { nom: 'une gomme', prix: 0.20, emoji: '🧹' },
+    { nom: 'un cahier', prix: 1.50, emoji: '📔' },
+    { nom: 'un crayon', prix: 0.30, emoji: '✏️' },
+    { nom: 'une règle', prix: 0.80, emoji: '📏' },
+    { nom: 'des feutres', prix: 2.50, emoji: '🖍️' },
+    { nom: 'un livre', prix: 5.00, emoji: '📚' },
+    { nom: 'une trousse', prix: 3.00, emoji: '🎒' },
+    { nom: 'un compas', prix: 1.20, emoji: '📐' },
+    { nom: 'des ciseaux', prix: 2.00, emoji: '✂️' },
+    { nom: 'un taille-crayon', prix: 0.60, emoji: '✏️' },
+    { nom: 'un sac à dos', prix: 12.00, emoji: '🎒' }
+];
+
+const messagesEncouragementMonnaie = [
+    "Excellent ! Tu sais compter avec les euros ! 💶",
+    "Bravo ! Tu as bien calculé ! 🎉",
+    "Super ! Tu deviens un pro de la monnaie ! ⭐",
+    "Fantastique ! Continue comme ça ! 🌟",
+    "Parfait ! Tu as bien compris ! 🏆",
+    "Génial ! Tu es très doué ! 💪"
+];
+
+const messagesErreurMonnaie = [
+    "Pas tout à fait ! Réessaie en comptant bien ! 💪",
+    "Presque ! Vérifie ton calcul ! 🤔",
+    "Pas grave ! On apprend de ses erreurs ! 😊",
+    "Réfléchis bien à la valeur de chaque pièce et billet ! 💭"
+];
+
+function commencerJeuMonnaie() {
+    document.getElementById('jeuMonnaieInterface').style.display = 'block';
+    
+    monnaieScore = 0;
+    monnaieQuestions = 0;
+    monnaieDejaVerifiee = false;
+    
+    document.getElementById('scoreMonnaie').textContent = monnaieScore;
+    document.getElementById('questionsMonnaie').textContent = monnaieQuestions;
+    document.getElementById('feedbackMonnaie').innerHTML = '';
+    document.getElementById('btnNouvelleMonnaie').style.display = 'none';
+    
+    genererQuestionMonnaie();
+    
+    setTimeout(() => {
+        document.getElementById('jeuMonnaieInterface').scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+}
+
+function genererQuestionMonnaie() {
+    monnaieDejaVerifiee = false;
+    monnaieSelectionnee = [];
+    document.getElementById('feedbackMonnaie').innerHTML = '';
+    document.getElementById('btnNouvelleMonnaie').style.display = 'none';
+    
+    // Choisir un objet aléatoire
+    const objet = objetsAcheter[Math.floor(Math.random() * objetsAcheter.length)];
+    monnaieActuelle = objet;
+    
+    // Afficher la question
+    document.getElementById('questionMonnaie').innerHTML = 
+        `Tu veux acheter ${objet.emoji} <strong>${objet.nom}</strong>. Combien dois-tu payer ?`;
+    document.getElementById('montantAPayer').textContent = `${objet.prix.toFixed(2)} €`;
+    
+    // Générer les pièces et billets disponibles
+    genererMonnaieDisponible(objet.prix);
+    
+    // Réinitialiser la sélection
+    reinitialiserSelection();
+    
+    // Message d'encouragement
+    const encouragements = [
+        "Sélectionne les bonnes pièces et billets ! 💶",
+        "Compte bien la valeur de chaque pièce ! 🪙",
+        "Tu peux utiliser plusieurs pièces et billets ! 💰",
+        "Réfléchis bien avant de vérifier ! 🤔"
+    ];
+    document.getElementById('aramEncouragementMonnaie').textContent = 
+        `Aram dit : "${encouragements[Math.floor(Math.random() * encouragements.length)]}"`;
+}
+
+function genererMonnaieDisponible(prix) {
+    const container = document.getElementById('monnaieDisponible');
+    container.innerHTML = '';
+    
+    // Sélectionner des pièces et billets pertinents selon le prix
+    let monnaieDisponible = [];
+    
+    if (prix < 1) {
+        // Pour les petits montants, surtout des centimes
+        monnaieDisponible = piecesEtBillets.filter(m => m.valeur <= 1);
+    } else if (prix < 5) {
+        // Pour les montants moyens, pièces et petits billets
+        monnaieDisponible = piecesEtBillets.filter(m => m.valeur <= 10);
+    } else {
+        // Pour les gros montants, inclure tous les billets
+        monnaieDisponible = piecesEtBillets;
+    }
+    
+    // Ajouter plusieurs exemplaires de chaque pièce/billet
+    monnaieDisponible.forEach(monnaie => {
+        const quantite = monnaie.type === 'billet' ? 3 : 5; // Plus de pièces que de billets
+        
+        for (let i = 0; i < quantite; i++) {
+            const monnaieElement = document.createElement('div');
+            monnaieElement.className = `monnaie-item ${monnaie.type}`;
+            monnaieElement.dataset.valeur = monnaie.valeur;
+            monnaieElement.dataset.nom = monnaie.nom;
+            
+            monnaieElement.innerHTML = `
+                <div class="monnaie-emoji">${monnaie.emoji}</div>
+                <div class="monnaie-valeur">${monnaie.valeur < 1 ? (monnaie.valeur * 100) + 'c' : monnaie.valeur + '€'}</div>
+                <div class="monnaie-nom">${monnaie.nom}</div>
+            `;
+            
+            monnaieElement.style.backgroundColor = monnaie.couleur;
+            monnaieElement.onclick = () => selectionnerMonnaie(monnaie, monnaieElement);
+            
+            container.appendChild(monnaieElement);
+        }
+    });
+}
+
+function selectionnerMonnaie(monnaie, element) {
+    if (monnaieDejaVerifiee) return;
+    
+    // Ajouter à la sélection
+    monnaieSelectionnee.push(monnaie);
+    element.classList.add('selected');
+    element.style.opacity = '0.6';
+    element.style.transform = 'scale(0.95)';
+    element.onclick = null; // Désactiver le clic
+    
+    // Mettre à jour l'affichage de la sélection
+    mettreAJourSelection();
+}
+
+function mettreAJourSelection() {
+    const container = document.getElementById('monnaieSelectionnee');
+    container.innerHTML = '';
+    
+    if (monnaieSelectionnee.length === 0) {
+        container.innerHTML = '<p class="aucune-selection">Aucune pièce ou billet sélectionné</p>';
+        document.getElementById('totalSelectionne').textContent = '0,00 €';
+        return;
+    }
+    
+    // Grouper par type et valeur
+    const groupes = {};
+    monnaieSelectionnee.forEach(m => {
+        const key = m.valeur;
+        if (!groupes[key]) {
+            groupes[key] = { monnaie: m, quantite: 0 };
+        }
+        groupes[key].quantite++;
+    });
+    
+    Object.values(groupes).forEach(groupe => {
+        const item = document.createElement('div');
+        item.className = 'monnaie-selection-item';
+        item.innerHTML = `
+            <span class="monnaie-sel-emoji">${groupe.monnaie.emoji}</span>
+            <span class="monnaie-sel-info">
+                ${groupe.quantite > 1 ? groupe.quantite + ' × ' : ''}${groupe.monnaie.nom}
+            </span>
+            <span class="monnaie-sel-valeur">${(groupe.monnaie.valeur * groupe.quantite).toFixed(2)} €</span>
+        `;
+        container.appendChild(item);
+    });
+    
+    // Calculer le total
+    const total = monnaieSelectionnee.reduce((sum, m) => sum + m.valeur, 0);
+    document.getElementById('totalSelectionne').textContent = total.toFixed(2) + ' €';
+}
+
+function reinitialiserSelection() {
+    monnaieSelectionnee = [];
+    
+    // Réinitialiser tous les éléments de monnaie
+    document.querySelectorAll('.monnaie-item').forEach(element => {
+        element.classList.remove('selected');
+        element.style.opacity = '1';
+        element.style.transform = 'scale(1)';
+        
+        const valeur = parseFloat(element.dataset.valeur);
+        const monnaie = piecesEtBillets.find(m => m.valeur === valeur);
+        if (monnaie) {
+            element.onclick = () => selectionnerMonnaie(monnaie, element);
+        }
+    });
+    
+    mettreAJourSelection();
+}
+
+function verifierMonnaie() {
+    if (monnaieDejaVerifiee) return;
+    if (monnaieSelectionnee.length === 0) {
+        alert('Aram dit : "Sélectionne d\'abord des pièces ou des billets !" 💶');
+        return;
+    }
+    
+    monnaieDejaVerifiee = true;
+    monnaieQuestions++;
+    document.getElementById('questionsMonnaie').textContent = monnaieQuestions;
+    
+    const total = monnaieSelectionnee.reduce((sum, m) => sum + m.valeur, 0);
+    const prix = monnaieActuelle.prix;
+    const difference = Math.abs(total - prix);
+    
+    const feedbackDiv = document.getElementById('feedbackMonnaie');
+    
+    // Vérifier si le montant est correct (tolérance de 0.01 € pour les arrondis)
+    if (difference < 0.01) {
+        // Bonne réponse
+        monnaieScore += 10;
+        document.getElementById('scoreMonnaie').textContent = monnaieScore;
+        
+        const messageAleatoire = messagesEncouragementMonnaie[Math.floor(Math.random() * messagesEncouragementMonnaie.length)];
+        feedbackDiv.innerHTML = `
+            <div class="feedback-correct-monnaie">
+                <div class="feedback-icon-monnaie">✅</div>
+                <div class="feedback-message-monnaie">${messageAleatoire}</div>
+                <div class="feedback-calcul-monnaie">
+                    ${monnaieActuelle.emoji} ${monnaieActuelle.nom} coûte ${prix.toFixed(2)} €
+                    <br>Tu as sélectionné exactement ${total.toFixed(2)} € ! 🎉
+                </div>
+            </div>
+        `;
+        
+        afficherCelebrationMonnaie();
+        document.getElementById('btnNouvelleMonnaie').style.display = 'inline-block';
+        
+    } else if (total < prix) {
+        // Pas assez
+        const messageAleatoire = messagesErreurMonnaie[Math.floor(Math.random() * messagesErreurMonnaie.length)];
+        feedbackDiv.innerHTML = `
+            <div class="feedback-incorrect-monnaie">
+                <div class="feedback-icon-monnaie">❌</div>
+                <div class="feedback-message-monnaie">${messageAleatoire}</div>
+                <div class="feedback-calcul-monnaie">
+                    ${monnaieActuelle.emoji} ${monnaieActuelle.nom} coûte ${prix.toFixed(2)} €
+                    <br>Tu as sélectionné ${total.toFixed(2)} €, il manque ${(prix - total).toFixed(2)} €
+                </div>
+            </div>
+        `;
+        document.getElementById('btnNouvelleMonnaie').style.display = 'inline-block';
+        
+    } else {
+        // Trop
+        const messageAleatoire = messagesErreurMonnaie[Math.floor(Math.random() * messagesErreurMonnaie.length)];
+        feedbackDiv.innerHTML = `
+            <div class="feedback-incorrect-monnaie">
+                <div class="feedback-icon-monnaie">❌</div>
+                <div class="feedback-message-monnaie">${messageAleatoire}</div>
+                <div class="feedback-calcul-monnaie">
+                    ${monnaieActuelle.emoji} ${monnaieActuelle.nom} coûte ${prix.toFixed(2)} €
+                    <br>Tu as sélectionné ${total.toFixed(2)} €, c'est trop de ${(total - prix).toFixed(2)} €
+                </div>
+            </div>
+        `;
+        document.getElementById('btnNouvelleMonnaie').style.display = 'inline-block';
+    }
+}
+
+function afficherCelebrationMonnaie() {
+    const celebration = document.getElementById('celebrationMonnaie');
+    
+    const emojis = ['💶', '💰', '⭐', '🌟', '✨', '🎉', '🎊', '🏆', '💪', '🪙'];
+    
+    for (let i = 0; i < 15; i++) {
+        const emoji = document.createElement('div');
+        emoji.className = 'celebration-emoji-monnaie';
+        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        emoji.style.left = Math.random() * 100 + '%';
+        emoji.style.animationDelay = Math.random() * 0.5 + 's';
+        celebration.appendChild(emoji);
+        
+        setTimeout(() => {
+            emoji.remove();
+        }, 2500);
+    }
+}
+
+function nouvelleQuestionMonnaie() {
+    genererQuestionMonnaie();
+}
+
+function recommencerJeuMonnaie() {
+    monnaieScore = 0;
+    monnaieQuestions = 0;
+    document.getElementById('scoreMonnaie').textContent = monnaieScore;
+    document.getElementById('questionsMonnaie').textContent = monnaieQuestions;
+    genererQuestionMonnaie();
+}
+
+function fermerJeuMonnaie() {
+    document.getElementById('jeuMonnaieInterface').style.display = 'none';
+    
+    if (monnaieQuestions > 0) {
+        const pourcentage = Math.round((monnaieScore / (monnaieQuestions * 10)) * 100);
+        let message = '';
+        
+        if (pourcentage === 100) {
+            message = `🏆 PARFAIT ! ${monnaieQuestions} questions, 100% de réussite ! Tu es un expert de la monnaie ! 💶`;
+        } else if (pourcentage >= 80) {
+            message = `🌟 EXCELLENT ! ${monnaieScore} points sur ${monnaieQuestions} questions ! Tu maîtrises bien les euros ! 💰`;
+        } else if (pourcentage >= 60) {
+            message = `👍 BIEN JOUÉ ! ${monnaieScore} points ! Continue à pratiquer ! 💶`;
+        } else {
+            message = `💪 CONTINUE ! ${monnaieScore} points ! Plus tu pratiques, meilleur tu deviens avec la monnaie ! 🪙`;
+        }
+        
+        alert(`Aram dit : "${message}"`);
+    }
+}
+
+// ============================================
+// JEU DES MÉTHODES
+// ============================================
+
+let methodeScore = 0;
+let methodeQuestions = 0;
+let methodeActuelle = null;
+let methodeIdActuelle = null;
+let methodeDejaVerifiee = false;
+
+const nomsMethodes = {
+    1: "Complément à 10",
+    2: "Double",
+    3: "Décomposition",
+    4: "Double Supérieur",
+    5: "Addition à la Dizaine",
+    6: "Méthode des Doubles"
+};
+
+const emojisMethodes = {
+    1: "✨",
+    2: "🔄",
+    3: "🧩",
+    4: "⭐",
+    5: "🔢",
+    6: "🔄🔄"
+};
+
+const messagesEncouragementMethode = [
+    "Excellent ! Tu maîtrises bien cette méthode !",
+    "Bravo ! Tu as bien appliqué la méthode !",
+    "Super ! Continue comme ça !",
+    "Fantastique ! Tu es très doué !",
+    "Parfait ! Tu as bien compris !",
+    "Génial ! Tu progresses bien !"
+];
+
+const messagesErreurMethode = [
+    "Pas tout à fait ! Réessaie en pensant à la méthode !",
+    "Presque ! Utilise bien la méthode que je t'ai montrée !",
+    "Pas grave ! On apprend de ses erreurs !",
+    "Réfléchis bien et utilise la méthode !"
+];
+
+function commencerJeuMethode(methodeId) {
+    methodeIdActuelle = methodeId;
+    methodeScore = 0;
+    methodeQuestions = 0;
+    methodeDejaVerifiee = false;
+    
+    document.getElementById('jeuMethodeInterface').style.display = 'block';
+    document.getElementById('scoreMethode').textContent = methodeScore;
+    document.getElementById('questionsMethode').textContent = methodeQuestions;
+    document.getElementById('jeuMethodeTitle').textContent = `${emojisMethodes[methodeId]} Jeu ${nomsMethodes[methodeId]} avec Aram`;
+    document.getElementById('aramEncouragementMethode').textContent = `Aram dit : "Pratique la méthode ${nomsMethodes[methodeId]} !" ${emojisMethodes[methodeId]}`;
+    document.getElementById('feedbackMethode').innerHTML = '';
+    document.getElementById('btnNouvelleMethode').style.display = 'none';
+    document.getElementById('reponseMethode').value = '';
+    document.getElementById('etapesMethode').innerHTML = '';
+    
+    genererQuestionMethode();
+    
+    setTimeout(() => {
+        document.getElementById('jeuMethodeInterface').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('reponseMethode').focus();
+    }, 100);
+}
+
+function genererQuestionMethode() {
+    methodeDejaVerifiee = false;
+    
+    fetch(`/api/methode/${methodeIdActuelle}`)
+        .then(response => response.json())
+        .then(data => {
+            methodeActuelle = data;
+            document.getElementById('questionMethode').textContent = data.calcul;
+            document.getElementById('reponseMethode').value = '';
+            document.getElementById('feedbackMethode').innerHTML = '';
+            document.getElementById('btnNouvelleMethode').style.display = 'none';
+            
+            // Afficher les étapes (optionnel, pour aider l'enfant)
+            const etapesDiv = document.getElementById('etapesMethode');
+            if (data.etapes && data.etapes.length > 0) {
+                etapesDiv.innerHTML = '<div class="etapes-hint"><small><i class="fas fa-lightbulb"></i> Rappel : ' + data.etapes[0] + '</small></div>';
+            } else {
+                etapesDiv.innerHTML = '';
+            }
+            
+            document.getElementById('reponseMethode').focus();
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            alert('Erreur lors du chargement de la question');
+        });
+}
+
+function verifierReponseMethode() {
+    if (methodeDejaVerifiee) return;
+    
+    const reponse = parseInt(document.getElementById('reponseMethode').value);
+    
+    if (isNaN(reponse)) {
+        alert('Aram dit : "Entre un nombre !"');
+        return;
+    }
+    
+    methodeDejaVerifiee = true;
+    methodeQuestions++;
+    document.getElementById('questionsMethode').textContent = methodeQuestions;
+    
+    const resultatCorrect = methodeActuelle.resultat;
+    const feedbackDiv = document.getElementById('feedbackMethode');
+    
+    if (reponse === resultatCorrect) {
+        methodeScore += 10;
+        document.getElementById('scoreMethode').textContent = methodeScore;
+        
+        const message = messagesEncouragementMethode[Math.floor(Math.random() * messagesEncouragementMethode.length)];
+        feedbackDiv.innerHTML = `
+            <div class="feedback-correct">
+                <i class="fas fa-check-circle"></i>
+                <strong>Bravo !</strong> ${message} ${emojisMethodes[methodeIdActuelle]}
+                <div class="resultat-display">Résultat : ${resultatCorrect}</div>
+            </div>
+        `;
+        
+        afficherCelebrationMethode();
+        document.getElementById('btnNouvelleMethode').style.display = 'inline-block';
+    } else {
+        const message = messagesErreurMethode[Math.floor(Math.random() * messagesErreurMethode.length)];
+        feedbackDiv.innerHTML = `
+            <div class="feedback-incorrect">
+                <i class="fas fa-times-circle"></i>
+                <strong>Oops !</strong> ${message}
+                <div class="resultat-display">La bonne réponse était : ${resultatCorrect}</div>
+                ${methodeActuelle.etapes ? '<div class="etapes-aide">' + methodeActuelle.etapes.join('<br>') + '</div>' : ''}
+            </div>
+        `;
+        
+        document.getElementById('btnNouvelleMethode').style.display = 'inline-block';
+    }
+}
+
+function afficherCelebrationMethode() {
+    const celebration = document.getElementById('celebrationMethode');
+    const emojis = ['🎉', '⭐', '🌟', '🏆', '✨', '💫'];
+    
+    for (let i = 0; i < 10; i++) {
+        const emoji = document.createElement('div');
+        emoji.className = 'celebration-emoji';
+        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        emoji.style.left = Math.random() * 100 + '%';
+        emoji.style.animationDelay = Math.random() * 0.5 + 's';
+        celebration.appendChild(emoji);
+        
+        setTimeout(() => {
+            emoji.remove();
+        }, 2500);
+    }
+}
+
+function nouvelleQuestionMethode() {
+    genererQuestionMethode();
+}
+
+function recommencerJeuMethode() {
+    methodeScore = 0;
+    methodeQuestions = 0;
+    document.getElementById('scoreMethode').textContent = methodeScore;
+    document.getElementById('questionsMethode').textContent = methodeQuestions;
+    genererQuestionMethode();
+}
+
+function fermerJeuMethode() {
+    document.getElementById('jeuMethodeInterface').style.display = 'none';
+    
+    if (methodeQuestions > 0) {
+        const pourcentage = Math.round((methodeScore / (methodeQuestions * 10)) * 100);
+        let message = '';
+        
+        if (pourcentage === 100) {
+            message = `🏆 PARFAIT ! ${methodeQuestions} questions, 100% de réussite ! Tu maîtrises la méthode ${nomsMethodes[methodeIdActuelle]} !`;
+        } else if (pourcentage >= 80) {
+            message = `🌟 EXCELLENT ! ${methodeScore} points sur ${methodeQuestions} questions ! Tu es très doué avec la méthode ${nomsMethodes[methodeIdActuelle]} !`;
+        } else if (pourcentage >= 60) {
+            message = `👍 BIEN JOUÉ ! ${methodeScore} points ! Continue à pratiquer la méthode ${nomsMethodes[methodeIdActuelle]} !`;
+        } else {
+            message = `💪 CONTINUE ! ${methodeScore} points ! Plus tu pratiques, meilleur tu deviens avec la méthode ${nomsMethodes[methodeIdActuelle]} !`;
+        }
+        
+        alert(`Aram dit : "${message}"`);
+    }
+}
+
+// Event listener pour la touche Entrée
+document.addEventListener('DOMContentLoaded', function() {
+    const reponseMethodeInput = document.getElementById('reponseMethode');
+    if (reponseMethodeInput) {
+        reponseMethodeInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                verifierReponseMethode();
+            }
+        });
+    }
+});
+
+// ============================================
+// JEU DES MOITIÉS
+// ============================================
+
+let moitieScore = 0;
+let moitieQuestions = 0;
+let moitieMode = null;
+let moitieActuelle = null;
+let moitieDejaVerifiee = false;
+
+// Générer les nombres pairs de 2 à 60
+const nombresPairs = [];
+for (let i = 2; i <= 60; i += 2) {
+    nombresPairs.push(i);
+}
+
+const messagesEncouragementMoitie = [
+    "Excellent ! Tu connais bien les moitiés ! ✂️",
+    "Bravo ! Tu as bien calculé ! 🎉",
+    "Super ! Tu deviens un pro des moitiés ! ⭐",
+    "Fantastique ! Continue comme ça ! 🌟",
+    "Parfait ! Tu as bien compris ! 🏆",
+    "Génial ! Tu es très doué ! 💪"
+];
+
+const messagesErreurMoitie = [
+    "Pas tout à fait ! Réessaie en pensant à la moitié ! 💪",
+    "Presque ! La moitié c'est diviser par 2 ! 🤔",
+    "Pas grave ! On apprend de ses erreurs ! 😊",
+    "Réfléchis : la moitié de 20, c'est 10 ! 💭"
+];
+
+function commencerJeuMoitie() {
+    document.getElementById('jeuMoitieInterface').style.display = 'block';
+    
+    moitieScore = 0;
+    moitieQuestions = 0;
+    moitieMode = null;
+    moitieDejaVerifiee = false;
+    
+    document.getElementById('scoreMoitie').textContent = moitieScore;
+    document.getElementById('questionsMoitie').textContent = moitieQuestions;
+    document.getElementById('selectionModeMoitie').style.display = 'block';
+    document.getElementById('interfaceParCoeur').style.display = 'none';
+    document.getElementById('interfaceDecomposition').style.display = 'none';
+    document.getElementById('feedbackParCoeur').innerHTML = '';
+    document.getElementById('feedbackDecomposition').innerHTML = '';
+    document.getElementById('btnNouvelleMoitie').style.display = 'none';
+    
+    setTimeout(() => {
+        document.getElementById('jeuMoitieInterface').scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+}
+
+function choisirModeMoitie(mode) {
+    moitieMode = mode;
+    document.getElementById('selectionModeMoitie').style.display = 'none';
+    
+    if (mode === 'par-coeur') {
+        document.getElementById('interfaceParCoeur').style.display = 'block';
+        document.getElementById('aramEncouragementMoitie').textContent = 'Aram dit : "Apprends les moitiés par cœur ! ✂️"';
+    } else {
+        document.getElementById('interfaceDecomposition').style.display = 'block';
+        document.getElementById('aramEncouragementMoitie').textContent = 'Aram dit : "Décompose les nombres pour trouver les moitiés ! 🧩"';
+    }
+    
+    genererQuestionMoitie();
+    // Configurer les événements après que les éléments sont visibles
+    setTimeout(setupEventListenersMoitie, 100);
+}
+
+function genererQuestionMoitie() {
+    moitieDejaVerifiee = false;
+    
+    // Choisir un nombre pair aléatoire
+    const nombre = nombresPairs[Math.floor(Math.random() * nombresPairs.length)];
+    moitieActuelle = nombre;
+    
+    if (moitieMode === 'par-coeur') {
+        document.getElementById('nombreParCoeur').textContent = nombre;
+        document.getElementById('reponseParCoeur').value = '';
+        document.getElementById('feedbackParCoeur').innerHTML = '';
+        document.getElementById('btnNouvelleMoitie').style.display = 'none';
+        document.getElementById('reponseParCoeur').focus();
+    } else {
+        // Mode décomposition
+        document.getElementById('nombreDecomposition').textContent = nombre;
+        
+        // Générer une décomposition naturelle (dizaines + unités)
+        const dizaines = Math.floor(nombre / 10) * 10;
+        const unites = nombre % 10;
+        
+        document.getElementById('partie1').value = '';
+        document.getElementById('moitie1').value = '';
+        document.getElementById('partie2').value = '';
+        document.getElementById('moitie2').value = '';
+        document.getElementById('resultatDecomposition').value = '';
+        document.getElementById('feedbackDecomposition').innerHTML = '';
+        document.getElementById('btnNouvelleMoitie').style.display = 'none';
+        
+        // Afficher un exemple de décomposition comme placeholder
+        document.getElementById('partie1').placeholder = dizaines.toString();
+        document.getElementById('moitie1').placeholder = (dizaines / 2).toString();
+        document.getElementById('partie2').placeholder = unites.toString();
+        document.getElementById('moitie2').placeholder = (unites / 2).toString();
+        document.getElementById('resultatDecomposition').placeholder = (nombre / 2).toString();
+    }
+}
+
+function verifierReponseParCoeur() {
+    if (moitieDejaVerifiee) return;
+    
+    const reponseUtilisateur = parseInt(document.getElementById('reponseParCoeur').value);
+    const bonneReponse = moitieActuelle / 2;
+    const feedback = document.getElementById('feedbackParCoeur');
+    
+    if (isNaN(reponseUtilisateur)) {
+        alert('Aram dit : "Entre un nombre !" 🤖');
+        return;
+    }
+    
+    moitieDejaVerifiee = true;
+    moitieQuestions++;
+    
+    if (reponseUtilisateur === bonneReponse) {
+        moitieScore += 10;
+        document.getElementById('scoreMoitie').textContent = moitieScore;
+        document.getElementById('questionsMoitie').textContent = moitieQuestions;
+        
+        const message = messagesEncouragementMoitie[Math.floor(Math.random() * messagesEncouragementMoitie.length)];
+        feedback.innerHTML = `
+            <div class="feedback-correct-moitie">
+                <i class="fas fa-check-circle"></i>
+                <p>Aram dit : "${message}"</p>
+                <p class="feedback-calcul-moitie">Moitié de ${moitieActuelle} = ${bonneReponse} ✓</p>
+            </div>
+        `;
+        
+        afficherCelebrationMoitie();
+        document.getElementById('btnNouvelleMoitie').style.display = 'inline-block';
+    } else {
+        const message = messagesErreurMoitie[Math.floor(Math.random() * messagesErreurMoitie.length)];
+        feedback.innerHTML = `
+            <div class="feedback-incorrect-moitie">
+                <i class="fas fa-times-circle"></i>
+                <p>Aram dit : "${message}"</p>
+                <p class="feedback-calcul-moitie">La moitié de ${moitieActuelle} = ${bonneReponse}</p>
+            </div>
+        `;
+        document.getElementById('btnNouvelleMoitie').style.display = 'inline-block';
+    }
+}
+
+function verifierReponseDecomposition() {
+    if (moitieDejaVerifiee) return;
+    
+    const partie1 = parseInt(document.getElementById('partie1').value);
+    const moitie1 = parseInt(document.getElementById('moitie1').value);
+    const partie2 = parseInt(document.getElementById('partie2').value);
+    const moitie2 = parseInt(document.getElementById('moitie2').value);
+    const resultat = parseInt(document.getElementById('resultatDecomposition').value);
+    
+    if (isNaN(partie1) || isNaN(moitie1) || isNaN(partie2) || isNaN(moitie2) || isNaN(resultat)) {
+        alert('Aram dit : "Remplis tous les champs !" 🤖');
+        return;
+    }
+    
+    // Vérifier que partie1 + partie2 = nombre
+    if (partie1 + partie2 !== moitieActuelle) {
+        document.getElementById('feedbackDecomposition').innerHTML = `
+            <div class="feedback-incorrect-moitie">
+                <i class="fas fa-times-circle"></i>
+                <p>Aram dit : "Attention ! ${partie1} + ${partie2} = ${partie1 + partie2}, mais le nombre est ${moitieActuelle} !"</p>
+            </div>
+        `;
+        return;
+    }
+    
+    const bonneMoitie1 = partie1 / 2;
+    const bonneMoitie2 = partie2 / 2;
+    const bonneReponse = moitieActuelle / 2;
+    
+    moitieDejaVerifiee = true;
+    moitieQuestions++;
+    
+    let correct = true;
+    let erreurs = [];
+    
+    if (moitie1 !== bonneMoitie1) {
+        correct = false;
+        erreurs.push(`Moitié de ${partie1} = ${bonneMoitie1}, pas ${moitie1}`);
+    }
+    if (moitie2 !== bonneMoitie2) {
+        correct = false;
+        erreurs.push(`Moitié de ${partie2} = ${bonneMoitie2}, pas ${moitie2}`);
+    }
+    if (resultat !== bonneReponse) {
+        correct = false;
+        erreurs.push(`La moitié de ${moitieActuelle} = ${bonneReponse}, pas ${resultat}`);
+    }
+    
+    const feedback = document.getElementById('feedbackDecomposition');
+    
+    if (correct) {
+        moitieScore += 10;
+        document.getElementById('scoreMoitie').textContent = moitieScore;
+        document.getElementById('questionsMoitie').textContent = moitieQuestions;
+        
+        const message = messagesEncouragementMoitie[Math.floor(Math.random() * messagesEncouragementMoitie.length)];
+        feedback.innerHTML = `
+            <div class="feedback-correct-moitie">
+                <i class="fas fa-check-circle"></i>
+                <p>Aram dit : "${message}"</p>
+                <p class="feedback-calcul-moitie">Parfait ! Moitié de ${partie1} (${bonneMoitie1}) + Moitié de ${partie2} (${bonneMoitie2}) = ${bonneReponse} ✓</p>
+            </div>
+        `;
+        
+        afficherCelebrationMoitie();
+        document.getElementById('btnNouvelleMoitie').style.display = 'inline-block';
+    } else {
+        let messageErreur = 'Aram dit : "Presque ! Vérifie : ';
+        messageErreur += erreurs.join(' ; ') + '"';
+        feedback.innerHTML = `
+            <div class="feedback-incorrect-moitie">
+                <i class="fas fa-times-circle"></i>
+                <p>${messageErreur}</p>
+                <p class="feedback-calcul-moitie">La bonne réponse : Moitié de ${moitieActuelle} = ${bonneReponse}</p>
+            </div>
+        `;
+        document.getElementById('btnNouvelleMoitie').style.display = 'inline-block';
+    }
+}
+
+function afficherCelebrationMoitie() {
+    const celebration = document.getElementById('celebrationMoitie');
+    
+    const emojis = ['✂️', '⭐', '🌟', '✨', '🎉', '🎊', '🏆', '💪', '🎯', '✅'];
+    
+    for (let i = 0; i < 15; i++) {
+        const emoji = document.createElement('div');
+        emoji.className = 'celebration-emoji-moitie';
+        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        emoji.style.left = Math.random() * 100 + '%';
+        emoji.style.animationDelay = Math.random() * 0.5 + 's';
+        celebration.appendChild(emoji);
+        
+        setTimeout(() => {
+            emoji.remove();
+        }, 2500);
+    }
+}
+
+function nouvelleQuestionMoitie() {
+    genererQuestionMoitie();
+}
+
+function recommencerJeuMoitie() {
+    moitieScore = 0;
+    moitieQuestions = 0;
+    document.getElementById('scoreMoitie').textContent = moitieScore;
+    document.getElementById('questionsMoitie').textContent = moitieQuestions;
+    document.getElementById('selectionModeMoitie').style.display = 'block';
+    document.getElementById('interfaceParCoeur').style.display = 'none';
+    document.getElementById('interfaceDecomposition').style.display = 'none';
+    moitieMode = null;
+    genererQuestionMoitie();
+}
+
+function fermerJeuMoitie() {
+    document.getElementById('jeuMoitieInterface').style.display = 'none';
+    
+    if (moitieQuestions > 0) {
+        const pourcentage = Math.round((moitieScore / (moitieQuestions * 10)) * 100);
+        let message = '';
+        
+        if (pourcentage === 100) {
+            message = `🏆 PARFAIT ! ${moitieQuestions} questions, 100% de réussite ! Tu es un expert des moitiés ! ✂️`;
+        } else if (pourcentage >= 80) {
+            message = `🌟 EXCELLENT ! ${moitieScore} points sur ${moitieQuestions} questions ! Tu maîtrises bien les moitiés ! ⭐`;
+        } else if (pourcentage >= 60) {
+            message = `👍 BIEN JOUÉ ! ${moitieScore} points ! Continue à pratiquer ! ✂️`;
+        } else {
+            message = `💪 CONTINUE ! ${moitieScore} points ! Plus tu pratiques, meilleur tu deviens avec les moitiés ! 🎯`;
+        }
+        
+        alert(`Aram dit : "${message}"`);
+    }
+}
+
+// Permettre de valider avec Entrée (gestion dynamique)
+function setupEventListenersMoitie() {
+    const reponseParCoeur = document.getElementById('reponseParCoeur');
+    if (reponseParCoeur) {
+        reponseParCoeur.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                verifierReponseParCoeur();
+            }
+        });
+    }
+    
+    // Pour les inputs de décomposition
+    const inputsDecomposition = ['partie1', 'moitie1', 'partie2', 'moitie2', 'resultatDecomposition'];
+    inputsDecomposition.forEach(id => {
+        const input = document.getElementById(id);
+        if (input) {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    verifierReponseDecomposition();
+                }
+            });
+        }
+    });
+}
+
 </script>
 {% endblock %}

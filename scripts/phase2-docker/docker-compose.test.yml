@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  test-web:
+    image: nginx:alpine
+    container_name: docker-test
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=false"
+    networks:
+      - test-network
+
+  test-app:
+    image: httpd:alpine
+    container_name: docker-test-apache
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=false"
+    networks:
+      - test-network
+
+networks:
+  test-network:
+    driver: bridge
+
+
+
+
+
+
+

@@ -30,7 +30,7 @@ Using MongoDB: ...
 Mettez à jour votre fichier `.env` :
 
 ```bash
-MONGO_URI=mongodb://localhost:27017/arammath
+MONGO_URI=mongodb://localhost:27017/aram_ma
 ```
 
 ## Structure de la base de données
@@ -85,7 +85,7 @@ Si vous ne voulez pas installer MongoDB localement :
 4. Ajoutez-la dans `.env` :
 
 ```bash
-MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/arammath?retryWrites=true&w=majority
+MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/aram_ma?retryWrites=true&w=majority
 ```
 
 ### Docker
@@ -101,7 +101,7 @@ L'application créera automatiquement les collections à la première utilisatio
 Pour réinitialiser la base :
 ```bash
 mongosh
-use arammath
+use aram_ma
 db.dropDatabase()
 ```
 
