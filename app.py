@@ -38,6 +38,10 @@ app.config["MONGO_URI"] = os.getenv('MONGO_URI', 'mongodb://localhost:27017/aram
 mongo = PyMongo(app)
 db = mongo.db
 
+# Configuration Admin
+ADMIN_USERNAME = 'aramadmin'
+ADMIN_PASSWORD = '2017!2025@site'
+
 # Importer les modèles
 from models import Parent, Enfant, Session, ContenuSession, Lecon
 
@@ -978,6 +982,145 @@ def vider_base_admin():
         'collections': result,
         'message': f'{total} document(s) supprimé(s)'
     })
+
+# ============================================================================
+# AUTHENTIFICATION ET GESTION
+# ============================================================================
+
+def login_required(f):
+    """Décorateur pour protéger les routes nécessitant une authentification"""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'parent_id' not in flask_session:
+            flash('Vous devez être connecté pour accéder à cette page.', 'warning')
+            return redirect(url_for('login'))
+        return f(*args, **kwargs)
+    return decorated_function
+
+def admin_required(f):
+    """Décorateur pour protéger les routes nécessitant un accès admin"""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not flask_session.get('is_admin'):
+            flash('Accès administrateur requis.', 'error')
+            return redirect(url_for('admin_login'))
+        return f(*args, **kwargs)
+    return decorated_function
+
+@app.route('/admin/login', methods=['GET', 'POST'])
+def admin_login():
+    """Page de connexion administrateur"""
+    if request.method == 'POST':
+        username = request.form.get('username', '').strip()
+        password = request.form.get('password', '')
+        
+        if not username or not password:
+            flash('Veuillez remplir tous les champs.', 'danger')
+            return render_template('admin_login.html')
+        
+        # Vérifier les credentials admin
+        if username == ADMIN_USERNAME and password == ADMIN_PASSWORD:
+            flask_session['is_admin'] = True
+            flask_session['admin_username'] = username
+            flash('Connexion administrateur réussie !', 'success')
+            return redirect(url_for('admin_dashboard'))
+        else:
+            flash('Identifiants administrateur incorrects.', 'danger')
+            return render_template('admin_login.html')
+    
+    return render_template('admin_login.html')
+
+@app.route('/admin/logout')
+def admin_logout():
+    """Déconnexion administrateur"""
+    flask_session.pop('is_admin', None)
+    flask_session.pop('admin_username', None)
+    flash('Déconnexion réussie.', 'success')
+    return redirect(url_for('admin_login'))
+
+@app.route('/admin')
+@admin_required
+def admin_dashboard():
+    """Dashboard administrateur - Vue d'ensemble du site"""
+    try:
+        # Statistiques générales
+        nb_parents = db.parents.count_documents({})
+        nb_enfants = db.enfants.count_documents({})
+        nb_sessions = db.sessions.count_documents({})
+        nb_sessions_terminees = db.sessions.count_documents({'statut': 'terminee'})
+        nb_sessions_en_cours = db.sessions.count_documents({'statut': 'en_cours'})
+        nb_lecons = db.lecons.count_documents({})
+        nb_lecons_actives = db.lecons.count_documents({'active': True})
+        
+        # Parents récents (5 derniers)
+        parents_recents = list(db.parents.find().sort('date_creation', -1).limit(5))
+        parents_recents = convert_objectid_to_str(parents_recents)
+        
+        # Enfants récents (5 derniers)
+        enfants_recents = list(db.enfants.find().sort('date_creation', -1).limit(5))
+        enfants_recents = convert_objectid_to_str(enfants_recents)
+        
+        # Sessions récentes (10 dernières)
+        sessions_recentes = list(db.sessions.find().sort('date_creation', -1).limit(10))
+        sessions_recentes = convert_objectid_to_str(sessions_recentes)
+        
+        # Enrichir les sessions avec les noms des enfants
+        for session in sessions_recentes:
+            if session.get('enfant_id'):
+                enfant = db.enfants.find_one({'_id': ObjectId(session['enfant_id'])})
+                if enfant:
+                    session['enfant_nom'] = f"{enfant.get('prenom', '')} {enfant.get('nom', '')}"
+                else:
+                    session['enfant_nom'] = "Enfant supprimé"
+        
+        # Statistiques par matière
+        lecons_math = db.lecons.count_documents({'matiere': 'Math'})
+        lecons_francais = db.lecons.count_documents({'matiere': 'Français'})
+        lecons_anglais = db.lecons.count_documents({'matiere': 'Anglais'})
+        
+        # Statistiques par niveau
+        enfants_par_niveau = {}
+        niveaux = ['CP', 'CE1', 'CE2', 'CM1', 'CM2']
+        for niveau in niveaux:
+            enfants_par_niveau[niveau] = db.enfants.count_documents({'niveau': niveau})
+        
+        # Exercices depuis la bibliothèque
+        exercices_total = len(get_all_exercices())
+        exercices_math = len(get_exercices_by_matiere('Math'))
+        exercices_francais = len(get_exercices_by_matiere('Français'))
+        exercices_anglais = len(get_exercices_by_matiere('Anglais'))
+        
+        # Activité récente (sessions créées aujourd'hui)
+        aujourdhui = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
+        sessions_aujourdhui = db.sessions.count_documents({'date_creation': {'$gte': aujourdhui}})
+        
+        # Parents créés aujourd'hui
+        parents_aujourdhui = db.parents.count_documents({'date_creation': {'$gte': aujourdhui}})
+        
+        return render_template('admin_dashboard.html',
+                             nb_parents=nb_parents,
+                             nb_enfants=nb_enfants,
+                             nb_sessions=nb_sessions,
+                             nb_sessions_terminees=nb_sessions_terminees,
+                             nb_sessions_en_cours=nb_sessions_en_cours,
+                             nb_lecons=nb_lecons,
+                             nb_lecons_actives=nb_lecons_actives,
+                             parents_recents=parents_recents,
+                             enfants_recents=enfants_recents,
+                             sessions_recentes=sessions_recentes,
+                             lecons_math=lecons_math,
+                             lecons_francais=lecons_francais,
+                             lecons_anglais=lecons_anglais,
+                             enfants_par_niveau=enfants_par_niveau,
+                             exercices_total=exercices_total,
+                             exercices_math=exercices_math,
+                             exercices_francais=exercices_francais,
+                             exercices_anglais=exercices_anglais,
+                             sessions_aujourdhui=sessions_aujourdhui,
+                             parents_aujourdhui=parents_aujourdhui)
+    except Exception as e:
+        flash(f"Erreur lors du chargement du dashboard admin : {str(e)}", "error")
+        return redirect(url_for('index'))
 
 # ============================================================================
 # AUTHENTIFICATION ET GESTION
