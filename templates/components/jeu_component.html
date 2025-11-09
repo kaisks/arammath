@@ -1,0 +1,3200 @@
+<div class="jeu-component" data-exercice-id="{{ exercice.id }}">
+    <div class="component-header">
+        <h3>{{ exercice.nom }}</h3>
+        <p class="component-description">{{ exercice.description }}</p>
+    </div>
+    
+    <div class="jeu-interface">
+        {% if exercice.id == 'jeu_principal' %}
+            <!-- Jeu Principal -->
+            <div id="jeuStart" class="jeu-start">
+                <div class="aram-welcome">
+                    <div class="aram-avatar-large">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h2>Aram dit : "Prêt à jouer ?" 🎮</h2>
+                    <p>Choisis une méthode et commence à jouer !</p>
+                    <button class="btn btn-primary btn-large" onclick="commencerJeu()">
+                        <i class="fas fa-play"></i> Commencer le jeu
+                    </button>
+                </div>
+            </div>
+            
+            <div id="jeuContent" class="jeu-content" style="display: none;">
+                <div class="calcul-display">
+                    <h2 id="calculJeu">...</h2>
+                </div>
+                
+                <div id="methodeExpliquee" class="methode-expliquee" style="display: none;">
+                    <div class="aram-message">
+                        <div class="aram-avatar-small">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <p id="aramMessageJeu">Aram dit : "..."</p>
+                    </div>
+                    <div class="etapes-container">
+                        <h4>Étapes :</h4>
+                        <div id="etapesListJeu" class="etapes-list"></div>
+                    </div>
+                </div>
+                
+                <div id="reponseArea" class="reponse-area" style="display: none;">
+                    <h3>Aram dit : "Ta réponse :"</h3>
+                    <div class="reponse-input">
+                        <input type="number" id="reponseInput" placeholder="Entre ta réponse" autocomplete="off">
+                        <button class="btn btn-primary" onclick="verifierReponse()">
+                            <i class="fas fa-check"></i> Vérifier
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="resultatArea" class="resultat-area" style="display: none;">
+                    <div id="resultatMessage"></div>
+                </div>
+                
+                <div class="jeu-actions">
+                    <button class="btn btn-secondary" onclick="nouveauDefi()">
+                        <i class="fas fa-redo"></i> Nouveau défi
+                    </button>
+                    <button class="btn btn-danger" onclick="arreterJeu()">
+                        <i class="fas fa-stop"></i> Arrêter
+                    </button>
+                </div>
+            </div>
+        {% elif exercice.id == 'jeu_moitie' %}
+            <!-- Jeu des Moitiés -->
+            <div class="jeu-moitie-container">
+                <div class="jeu-moitie-header">
+                    <h2 class="jeu-moitie-title">✂️ Jeu des Moitiés avec Aram</h2>
+                    <div class="jeu-moitie-score">
+                        <div class="score-item-moitie">
+                            <i class="fas fa-star"></i>
+                            <span id="scoreMoitie">0</span> points
+                        </div>
+                        <div class="score-item-moitie">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="questionsMoitie">0</span> questions
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="jeu-moitie-content">
+                    <div class="aram-encouragement-moitie">
+                        <div class="aram-avatar-game">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <p id="aramEncouragementMoitie">Aram dit : "Apprends les moitiés par cœur ! ✂️"</p>
+                    </div>
+                    
+                    <!-- Sélection du mode -->
+                    <div id="selectionModeMoitie" class="selection-mode-moitie">
+                        <h3>Choisis ton mode d'entraînement :</h3>
+                        <div class="mode-buttons">
+                            <button class="btn btn-mode-moitie" onclick="choisirModeMoitie('par-coeur')">
+                                <i class="fas fa-brain"></i>
+                                <span>Par Cœur</span>
+                                <small>Apprends les résultats directement</small>
+                            </button>
+                            <button class="btn btn-mode-moitie" onclick="choisirModeMoitie('decomposition')">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <span>Décomposition</span>
+                                <small>Décompose les nombres</small>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Interface mode Par Cœur -->
+                    <div id="interfaceParCoeur" class="interface-mode-moitie" style="display: none;">
+                        <div class="question-moitie">
+                            <h3>Moitié de <span id="nombreParCoeur">20</span> = ?</h3>
+                        </div>
+                        
+                        <div class="reponse-moitie">
+                            <input type="number" id="reponseParCoeur" placeholder="Ta réponse..." min="0" autofocus>
+                            <button class="btn btn-primary" onclick="verifierReponseParCoeur()">
+                                <i class="fas fa-check"></i> Vérifier
+                            </button>
+                        </div>
+                        
+                        <div id="feedbackParCoeur" class="feedback-moitie">
+                            <!-- Feedback après réponse -->
+                        </div>
+                    </div>
+                    
+                    <!-- Interface mode Décomposition -->
+                    <div id="interfaceDecomposition" class="interface-mode-moitie" style="display: none;">
+                        <div class="question-moitie">
+                            <h3>Moitié de <span id="nombreDecomposition">48</span> = ?</h3>
+                            <p class="instruction-decomposition">Décompose en deux parties plus faciles :</p>
+                        </div>
+                        
+                        <div class="decomposition-inputs">
+                            <div class="decomp-part">
+                                <label>Moitié de <input type="number" id="partie1" placeholder="" min="0" autocomplete="off"> =</label>
+                                <input type="number" id="moitie1" placeholder="" min="0" autocomplete="off">
+                            </div>
+                            <div class="decomp-plus">+</div>
+                            <div class="decomp-part">
+                                <label>Moitié de <input type="number" id="partie2" placeholder="" min="0" autocomplete="off"> =</label>
+                                <input type="number" id="moitie2" placeholder="" min="0" autocomplete="off">
+                            </div>
+                            <div class="decomp-equals">=</div>
+                            <div class="decomp-resultat">
+                                <input type="number" id="resultatDecomposition" placeholder="" min="0" autocomplete="off">
+                            </div>
+                        </div>
+                        
+                        <div class="reponse-moitie">
+                            <button class="btn btn-primary" onclick="verifierReponseDecomposition()">
+                                <i class="fas fa-check"></i> Vérifier
+                            </button>
+                        </div>
+                        
+                        <div id="feedbackDecomposition" class="feedback-moitie">
+                            <!-- Feedback après réponse -->
+                        </div>
+                    </div>
+                    
+                    <div class="jeu-moitie-buttons">
+                        <button id="btnNouvelleMoitie" class="btn btn-success" onclick="nouvelleQuestionMoitie()" style="display: none;">
+                            <i class="fas fa-forward"></i> Question Suivante
+                        </button>
+                        <button class="btn btn-warning" onclick="recommencerJeuMoitie()">
+                            <i class="fas fa-redo"></i> Recommencer
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="celebrationMoitie" class="celebration-moitie">
+                    <!-- Animation de célébration -->
+                </div>
+            </div>
+        {% elif exercice.id == 'jeu_monnaie' %}
+            <!-- Jeu de la Monnaie - Intégré directement -->
+            <div class="jeu-monnaie-container">
+                <div class="jeu-monnaie-header">
+                    <h2 class="jeu-monnaie-title">💶 Jeu de la Monnaie avec Aram</h2>
+                    <div class="jeu-monnaie-score">
+                        <div class="score-item-monnaie">
+                            <i class="fas fa-star"></i>
+                            <span id="scoreMonnaie">0</span> points
+                        </div>
+                        <div class="score-item-monnaie">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="questionsMonnaie">0</span> questions
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="jeu-monnaie-content">
+                    <div class="aram-encouragement-monnaie">
+                        <div class="aram-avatar-game">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <p id="aramEncouragementMonnaie">Aram dit : "Apprends à compter avec les euros ! 💶"</p>
+                    </div>
+                    
+                    <div class="question-monnaie">
+                        <h3 id="questionMonnaie">Combien coûte cet objet ?</h3>
+                        <div class="montant-a-payer">
+                            <span id="montantAPayer">0,00 €</span>
+                        </div>
+                    </div>
+                    
+                    <div class="monnaie-disponible">
+                        <h4>Dispose de ces pièces et billets :</h4>
+                        <div id="monnaieDisponible" class="monnaie-grid">
+                            <!-- Les pièces et billets seront générés ici -->
+                        </div>
+                    </div>
+                    
+                    <div class="monnaie-selectionnee">
+                        <h4>Tu as sélectionné :</h4>
+                        <div id="monnaieSelectionnee" class="monnaie-selection-grid">
+                            <p class="aucune-selection">Aucune pièce ou billet sélectionné</p>
+                        </div>
+                        <div class="total-selection">
+                            <strong>Total : <span id="totalSelectionne">0,00 €</span></strong>
+                        </div>
+                    </div>
+                    
+                    <div id="feedbackMonnaie" class="feedback-monnaie"></div>
+                    
+                    <div class="jeu-monnaie-buttons">
+                        <button id="btnNouvelleMonnaie" class="btn btn-success" onclick="nouvelleQuestionMonnaie()" style="display: none;">
+                            <i class="fas fa-forward"></i> Question Suivante
+                        </button>
+                        <button class="btn btn-primary" onclick="verifierMonnaie()">
+                            <i class="fas fa-check"></i> Vérifier
+                        </button>
+                        <button class="btn btn-secondary" onclick="reinitialiserSelectionMonnaie()">
+                            <i class="fas fa-redo"></i> Réinitialiser
+                        </button>
+                        <button class="btn btn-warning" onclick="recommencerJeuMonnaie()">
+                            <i class="fas fa-redo"></i> Recommencer
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="celebrationMonnaie" class="celebration-monnaie"></div>
+            </div>
+        {% elif exercice.id == 'jeu_soustraction' %}
+            <!-- Jeu de Soustractions - Intégré directement -->
+            <div class="jeu-soustraction-container">
+                <div class="jeu-soustraction-header">
+                    <h2 class="jeu-soustraction-title">🎯 Soustractions avec Aram</h2>
+                    <div class="jeu-soustraction-score">
+                        <div class="score-item-soustraction">
+                            <i class="fas fa-star"></i>
+                            <span id="scoreSoustraction">0</span> points
+                        </div>
+                        <div class="score-item-soustraction">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="questionsSoustraction">0</span> questions
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="jeu-soustraction-content">
+                    <div class="aram-encouragement-soustraction">
+                        <div class="aram-avatar-game">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <p id="aramEncouragementSoustraction">Aram dit : "Pratique les soustractions ! 💪"</p>
+                    </div>
+                    
+                    <div class="question-soustraction">
+                        <h3 id="questionSoustraction">0 - 0 = ?</h3>
+                    </div>
+                    
+                    <div id="choixReponses" class="choix-reponses-soustraction">
+                        <!-- Les choix seront générés ici -->
+                    </div>
+                    
+                    <div id="feedbackSoustraction" class="feedback-soustraction"></div>
+                    
+                    <div class="jeu-soustraction-buttons">
+                        <button id="btnNouvelleSoustraction" class="btn btn-success" onclick="nouvelleQuestionSoustraction()" style="display: none;">
+                            <i class="fas fa-forward"></i> Question Suivante
+                        </button>
+                        <button class="btn btn-warning" onclick="recommencerJeuSoustraction()">
+                            <i class="fas fa-redo"></i> Recommencer
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="celebrationSoustraction" class="celebration-soustraction"></div>
+            </div>
+        {% elif exercice.id == 'jeu_dictee' %}
+            <!-- Jeu de Dictée - Intégré directement -->
+            <div class="jeu-dictee-container">
+                <div class="jeu-dictee-header">
+                    <h2 class="jeu-dictee-title">✨ Dictée à Thème - Magique</h2>
+                    <div class="jeu-dictee-score">
+                        <div class="score-item-dictee">
+                            <i class="fas fa-star"></i>
+                            <span id="scoreDictee">0</span> points
+                        </div>
+                        <div class="score-item-dictee">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="motsReussis">0</span> / <span id="totalMots">0</span> mots
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="jeu-dictee-content">
+                    <div class="aram-encouragement-dictee">
+                        <div class="aram-avatar-game">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <p id="aramMessageDictee">Aram dit : "Apprends à écrire les mots magiques ! ✨"</p>
+                    </div>
+                    
+                    <div class="categorie-selector">
+                        <label for="categorieDictee">Catégorie :</label>
+                        <select id="categorieDictee" onchange="changerCategorieDictee()">
+                            <option value="mots">Mots magiques</option>
+                            <option value="famille">Famille de mots</option>
+                            <option value="verbes">Verbes</option>
+                            <option value="autres">Autres</option>
+                            <option value="synonymes">Synonymes</option>
+                            <option value="contraires">Contraires</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-dictee">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h3 id="questionDictee" style="margin: 0;">Écris le mot :</h3>
+                            <button class="btn btn-sm btn-info" onclick="demanderSensMotDictee()" style="font-size: 0.9em; padding: 5px 10px;">
+                                <i class="fas fa-question-circle"></i> Demander le sens
+                            </button>
+                        </div>
+                        <p id="indiceDictee" class="indice-dictee"></p>
+                    </div>
+                    
+                    <div class="reponse-dictee">
+                        <input type="text" id="reponseDictee" placeholder="Écris le mot ici..." autocomplete="off">
+                        <button class="btn btn-primary" onclick="verifierDictee()">
+                            <i class="fas fa-check"></i> Vérifier
+                        </button>
+                    </div>
+                    
+                    <div id="feedbackDictee" class="feedback-dictee" style="display: none;"></div>
+                    
+                    <div class="jeu-dictee-buttons">
+                        <button class="btn btn-success" onclick="nouvelleQuestionDictee()">
+                            <i class="fas fa-forward"></i> Nouveau mot
+                        </button>
+                        <button class="btn btn-warning" onclick="recommencerJeuDictee()">
+                            <i class="fas fa-redo"></i> Recommencer
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="celebrationDictee" class="celebration-dictee" style="display: none;">
+                    <div class="celebration-content">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Bravo ! ✨</h3>
+                    </div>
+                </div>
+            </div>
+        {% elif exercice.id == 'jeu_tables' %}
+            <!-- Tables d'addition - Intégré directement -->
+            <div class="jeu-tables-container">
+                <div class="jeu-tables-header">
+                    <h2 class="jeu-tables-title">📊 Tables d'Addition</h2>
+                    <div class="jeu-tables-score">
+                        <div class="score-item-tables">
+                            <i class="fas fa-stopwatch"></i>
+                            <span id="tempsTables">00:00</span>
+                        </div>
+                        <div class="score-item-tables">
+                            <i class="fas fa-trophy"></i>
+                            <span id="scoreTables">0</span> / <span id="totalTables">10</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="jeu-tables-content">
+                    <div class="aram-encouragement-tables">
+                        <div class="aram-avatar-game">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <p id="aramMessageTables">Aram dit : "Apprends les tables d'addition ! ➕"</p>
+                    </div>
+                    
+                    <div id="selectionTableAddition" class="selection-table">
+                        <h3>Choisis une table :</h3>
+                        <select id="tableAdditionSelect" class="select-table">
+                            <option value="">Sélectionne une table...</option>
+                            <option value="1">Table de 1</option>
+                            <option value="2">Table de 2</option>
+                            <option value="3">Table de 3</option>
+                            <option value="4">Table de 4</option>
+                            <option value="5">Table de 5</option>
+                            <option value="6">Table de 6</option>
+                            <option value="7">Table de 7</option>
+                            <option value="8">Table de 8</option>
+                            <option value="9">Table de 9</option>
+                            <option value="10">Table de 10</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="commencerJeuTablesAddition()">
+                            <i class="fas fa-play"></i> Commencer
+                        </button>
+                    </div>
+                    
+                    <div id="interfaceJeuTables" class="interface-jeu-tables" style="display: none;">
+                        <div class="question-tables">
+                            <h3 id="questionTablesText">Question</h3>
+                        </div>
+                        
+                        <div class="reponse-tables">
+                            <input type="number" id="reponseTablesInput" placeholder="Ta réponse..." autofocus>
+                            <button class="btn btn-primary" onclick="verifierReponseTables()">
+                                <i class="fas fa-check"></i> Vérifier
+                            </button>
+                        </div>
+                        
+                        <div id="feedbackTables" class="feedback-tables"></div>
+                        
+                        <div class="jeu-tables-buttons">
+                            <button class="btn btn-warning" onclick="recommencerJeuTables()">
+                                <i class="fas fa-redo"></i> Recommencer
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="resultatTables" class="resultat-tables" style="display: none;">
+                        <div class="resultat-content-tables">
+                            <h3 id="titreResultatTables">Résultats</h3>
+                            <p id="messageResultatTables"></p>
+                            <button class="btn btn-success" onclick="recommencerJeuTables()">
+                                <i class="fas fa-redo"></i> Rejouer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% elif exercice.id == 'jeu_multiplication' %}
+            <!-- Tables de multiplication - Intégré directement -->
+            <div class="jeu-tables-container">
+                <div class="jeu-tables-header">
+                    <h2 class="jeu-tables-title">✖️ Tables de Multiplication</h2>
+                    <div class="jeu-tables-score">
+                        <div class="score-item-tables">
+                            <i class="fas fa-stopwatch"></i>
+                            <span id="tempsMultiplication">00:00</span>
+                        </div>
+                        <div class="score-item-tables">
+                            <i class="fas fa-trophy"></i>
+                            <span id="scoreMultiplication">0</span> / <span id="totalMultiplication">10</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="jeu-tables-content">
+                    <div class="aram-encouragement-tables">
+                        <div class="aram-avatar-game">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <p id="aramMessageMultiplication">Aram dit : "Apprends les tables de multiplication ! ✖️"</p>
+                    </div>
+                    
+                    <div id="selectionTableMultiplication" class="selection-table">
+                        <h3>Choisis une table :</h3>
+                        <select id="tableMultiplicationSelect" class="select-table">
+                            <option value="">Sélectionne une table...</option>
+                            <option value="1">Table de 1</option>
+                            <option value="2">Table de 2</option>
+                            <option value="3">Table de 3</option>
+                            <option value="4">Table de 4</option>
+                            <option value="5">Table de 5</option>
+                            <option value="6">Table de 6</option>
+                            <option value="7">Table de 7</option>
+                            <option value="8">Table de 8</option>
+                            <option value="9">Table de 9</option>
+                            <option value="10">Table de 10</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="commencerJeuTablesMultiplication()">
+                            <i class="fas fa-play"></i> Commencer
+                        </button>
+                    </div>
+                    
+                    <div id="interfaceJeuMultiplication" class="interface-jeu-tables" style="display: none;">
+                        <div class="question-tables">
+                            <h3 id="questionMultiplicationText">Question</h3>
+                        </div>
+                        
+                        <div class="reponse-tables">
+                            <input type="number" id="reponseMultiplicationInput" placeholder="Ta réponse..." autofocus>
+                            <button class="btn btn-primary" onclick="verifierReponseMultiplication()">
+                                <i class="fas fa-check"></i> Vérifier
+                            </button>
+                        </div>
+                        
+                        <div id="feedbackMultiplication" class="feedback-tables"></div>
+                        
+                        <div class="jeu-tables-buttons">
+                            <button class="btn btn-warning" onclick="recommencerJeuMultiplication()">
+                                <i class="fas fa-redo"></i> Recommencer
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="resultatMultiplication" class="resultat-tables" style="display: none;">
+                        <div class="resultat-content-tables">
+                            <h3 id="titreResultatMultiplication">Résultats</h3>
+                            <p id="messageResultatMultiplication"></p>
+                            <button class="btn btn-success" onclick="recommencerJeuMultiplication()">
+                                <i class="fas fa-redo"></i> Rejouer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% elif exercice.id == 'jeu_pas_touche' %}
+            <!-- Jeu Pas Touché - Intégré directement -->
+            <div class="jeu-pas-touche-container">
+                <div class="jeu-pas-touche-header">
+                    <h2 class="jeu-pas-touche-title">🎯 Pas Touché - Vocabulaire</h2>
+                    <p class="jeu-pas-touche-subtitle">Aram dit : "Apprends les mots de vocabulaire en t'amusant !" 📚</p>
+                </div>
+                
+                <div class="game-instructions-pas-touche">
+                    <div class="instructions-card-pas-touche">
+                        <h3>📖 Comment jouer ?</h3>
+                        <div class="instructions-content-pas-touche">
+                            <div class="instruction-item-pas-touche">
+                                <i class="fas fa-mouse-pointer"></i>
+                                <span>Clique sur les cercles pour les remplir</span>
+                            </div>
+                            <div class="instruction-item-pas-touche">
+                                <i class="fas fa-star"></i>
+                                <span>3 étoiles = Mot maîtrisé</span>
+                            </div>
+                            <div class="instruction-item-pas-touche">
+                                <i class="fas fa-palette"></i>
+                                <span>Chaque carte a sa couleur</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-grid-pas-touche" id="gameGridPasTouche">
+                    <!-- Les cartes seront générées par JavaScript -->
+                </div>
+            </div>
+        {% elif exercice.id == 'jeu_chrono_poeme' %}
+            <!-- Chrono Poème - Intégré directement -->
+            <div class="jeu-chrono-poeme-container">
+                <div class="jeu-chrono-poeme-header">
+                    <h2 class="jeu-chrono-poeme-title">⏱️ Défi Chrono Poème</h2>
+                    <p class="jeu-chrono-poeme-subtitle">Aram dit : "Récite le poème le plus vite possible !" 🏃‍♂️</p>
+                </div>
+                
+                <div class="chrono-controls-poeme">
+                    <div class="chrono-timer-poeme">
+                        <div class="timer-display-poeme">
+                            <i class="fas fa-stopwatch"></i>
+                            <span id="chronoTimerPoeme">00:00.0</span>
+                        </div>
+                        <div class="timer-status-poeme">
+                            <span id="timerStatusPoeme">Prêt à commencer !</span>
+                        </div>
+                    </div>
+                    
+                    <div class="chrono-buttons-poeme">
+                        <button class="btn btn-success" onclick="demarrerChronoPoeme()" id="btnDemarrerPoeme">
+                            <i class="fas fa-play"></i> Démarrer
+                        </button>
+                        <button class="btn btn-warning" onclick="arreterChronoPoeme()" id="btnArreterPoeme" disabled>
+                            <i class="fas fa-pause"></i> Arrêter
+                        </button>
+                        <button class="btn btn-danger" onclick="resetChronoPoeme()">
+                            <i class="fas fa-redo"></i> Recommencer
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="poeme-chrono-display-poeme">
+                    <div class="poeme-title-chrono-poeme">
+                        <h3>🌟 Quelle belle rentrée ! 🌟</h3>
+                    </div>
+                    <div class="poeme-vers-chrono-poeme">
+                        <div class="vers-ligne-poeme" data-vers="1">Youpi, c'est enfin la rentrée,</div>
+                        <div class="vers-ligne-poeme" data-vers="2">Les élèves sont arrivés.</div>
+                        <div class="vers-ligne-poeme" data-vers="3"></div>
+                        <div class="vers-ligne-poeme" data-vers="4">Un beau cartable sur le dos,</div>
+                        <div class="vers-ligne-poeme" data-vers="5">Tous se pressent sous le préau.</div>
+                        <div class="vers-ligne-poeme" data-vers="6"></div>
+                        <div class="vers-ligne-poeme" data-vers="7">Déjà, la directrice attend</div>
+                        <div class="vers-ligne-poeme" data-vers="8">Que les enfants fassent un rang.</div>
+                        <div class="vers-ligne-poeme" data-vers="9"></div>
+                        <div class="vers-ligne-poeme" data-vers="10">Les parents restent dans la cour,</div>
+                        <div class="vers-ligne-poeme" data-vers="11">Sagement, chacun attend son tour.</div>
+                        <div class="vers-ligne-poeme" data-vers="12"></div>
+                        <div class="vers-ligne-poeme" data-vers="13">Youpi, cela va démarrer !</div>
+                        <div class="vers-ligne-poeme" data-vers="14"></div>
+                        <div class="vers-ligne-poeme" data-vers="15">📚 Un poème MSF 📚</div>
+                    </div>
+                </div>
+                
+                <div class="chrono-results-poeme" id="chronoResultsPoeme" style="display: none;">
+                    <div class="results-content-poeme">
+                        <h3>🏆 Résultats du Défi !</h3>
+                        <div class="result-item-poeme">
+                            <i class="fas fa-stopwatch"></i>
+                            <span>Temps : <span id="tempsFinalPoeme">00:00.0</span></span>
+                        </div>
+                        <div class="result-item-poeme">
+                            <i class="fas fa-trophy"></i>
+                            <span>Niveau : <span id="niveauFinalPoeme">Débutant</span></span>
+                        </div>
+                        <div class="aram-message-chrono-poeme">
+                            <div class="aram-avatar-small">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <p id="messageChronoPoeme">Aram dit : "Bravo !"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <!-- Autres jeux - Contenu en préparation -->
+            <div class="jeu-redirect">
+                <div class="jeu-placeholder">
+                    <i class="fas fa-gamepad" style="font-size: 3rem; color: #cbd5e1; margin-bottom: 20px;"></i>
+                    <p style="color: #6b7280; margin-bottom: 20px;">Ce jeu sera bientôt disponible.</p>
+                    <p style="color: #9ca3af; font-size: 0.9rem;">Le contenu est en cours de préparation.</p>
+                    {% if exercice.url %}
+                    <a href="{{ exercice.url }}" target="_blank" class="btn btn-secondary" style="margin-top: 20px;">
+                        <i class="fas fa-external-link-alt"></i> Voir la version complète
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% if exercice.id == 'jeu_principal' %}
+<script>
+let exerciceActuel = null;
+let methodeChoisie = null;
+
+function commencerJeu() {
+    document.getElementById('jeuStart').style.display = 'none';
+    document.getElementById('jeuContent').style.display = 'block';
+    nouveauDefi();
+}
+
+function nouveauDefi() {
+    fetch('/api/exercice')
+        .then(response => response.json())
+        .then(data => {
+            exerciceActuel = data;
+            document.getElementById('calculJeu').textContent = `${data.calcul} = ?`;
+            document.getElementById('methodeExpliquee').style.display = 'none';
+            document.getElementById('reponseArea').style.display = 'none';
+            document.getElementById('resultatArea').style.display = 'none';
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            alert('Erreur lors du chargement de l\'exercice.');
+        });
+}
+
+function verifierReponse() {
+    const reponseInput = document.getElementById('reponseInput');
+    const reponse = parseInt(reponseInput.value);
+    
+    if (isNaN(reponse)) {
+        alert('Aram dit : "Entre un nombre valide !" 🤖');
+        return;
+    }
+    
+    if (!exerciceActuel) {
+        alert('Aram dit : "Choisis d\'abord un exercice !" 🤖');
+        return;
+    }
+    
+    fetch('/api/verifier', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            reponse: reponse,
+            resultat_attendu: exerciceActuel.resultat
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        const resultatArea = document.getElementById('resultatArea');
+        const resultatMessage = document.getElementById('resultatMessage');
+        
+        if (data.correct) {
+            resultatMessage.innerHTML = `
+                <div class="resultat-correct">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>${data.message}</h3>
+                    <p>${data.message_aram}</p>
+                </div>
+            `;
+        } else {
+            resultatMessage.innerHTML = `
+                <div class="resultat-incorrect">
+                    <i class="fas fa-times-circle"></i>
+                    <h3>${data.message}</h3>
+                    <p>${data.message_aram}</p>
+                    <p><strong>La bonne réponse était : ${exerciceActuel.resultat}</strong></p>
+                </div>
+            `;
+        }
+        
+        resultatArea.style.display = 'block';
+        reponseInput.value = '';
+    })
+    .catch(error => {
+        console.error('Erreur:', error);
+        alert('Erreur lors de la vérification.');
+    });
+}
+
+function arreterJeu() {
+    document.getElementById('jeuContent').style.display = 'none';
+    document.getElementById('jeuStart').style.display = 'block';
+    exerciceActuel = null;
+    methodeChoisie = null;
+}
+
+// Permettre de valider avec Entrée
+document.addEventListener('DOMContentLoaded', function() {
+    const reponseInput = document.getElementById('reponseInput');
+    if (reponseInput) {
+        reponseInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                verifierReponse();
+            }
+        });
+    }
+});
+</script>
+{% elif exercice.id == 'jeu_moitie' %}
+<script>
+// Variables globales pour le jeu des moitiés
+let moitieScore = 0;
+let moitieQuestions = 0;
+let moitieMode = null;
+let moitieActuelle = null;
+let moitieDejaVerifiee = false;
+
+// Générer les nombres pairs de 2 à 60
+const nombresPairs = [];
+for (let i = 2; i <= 60; i += 2) {
+    nombresPairs.push(i);
+}
+
+const messagesEncouragementMoitie = [
+    "Excellent ! Tu connais bien les moitiés ! ✂️",
+    "Bravo ! Tu as bien calculé ! 🎉",
+    "Super ! Tu deviens un pro des moitiés ! ⭐",
+    "Fantastique ! Continue comme ça ! 🌟",
+    "Parfait ! Tu as bien compris ! 🏆",
+    "Génial ! Tu es très doué ! 💪"
+];
+
+const messagesErreurMoitie = [
+    "Pas tout à fait ! Réessaie en pensant à la moitié ! 💪",
+    "Presque ! La moitié c'est diviser par 2 ! 🤔",
+    "Pas grave ! On apprend de ses erreurs ! 😊",
+    "Réfléchis : la moitié de 20, c'est 10 ! 💭"
+];
+
+function choisirModeMoitie(mode) {
+    moitieMode = mode;
+    document.getElementById('selectionModeMoitie').style.display = 'none';
+    
+    if (mode === 'par-coeur') {
+        document.getElementById('interfaceParCoeur').style.display = 'block';
+        document.getElementById('aramEncouragementMoitie').textContent = 'Aram dit : "Apprends les moitiés par cœur ! ✂️"';
+    } else {
+        document.getElementById('interfaceDecomposition').style.display = 'block';
+        document.getElementById('aramEncouragementMoitie').textContent = 'Aram dit : "Décompose les nombres pour trouver les moitiés ! 🧩"';
+    }
+    
+    genererQuestionMoitie();
+    setTimeout(setupEventListenersMoitie, 100);
+}
+
+function genererQuestionMoitie() {
+    moitieDejaVerifiee = false;
+    
+    const nombre = nombresPairs[Math.floor(Math.random() * nombresPairs.length)];
+    moitieActuelle = nombre;
+    
+    if (moitieMode === 'par-coeur') {
+        document.getElementById('nombreParCoeur').textContent = nombre;
+        document.getElementById('reponseParCoeur').value = '';
+        document.getElementById('feedbackParCoeur').innerHTML = '';
+        document.getElementById('btnNouvelleMoitie').style.display = 'none';
+        document.getElementById('reponseParCoeur').focus();
+    } else {
+        document.getElementById('nombreDecomposition').textContent = nombre;
+        
+        const partie1Input = document.getElementById('partie1');
+        const moitie1Input = document.getElementById('moitie1');
+        const partie2Input = document.getElementById('partie2');
+        const moitie2Input = document.getElementById('moitie2');
+        const resultatInput = document.getElementById('resultatDecomposition');
+        
+        partie1Input.value = '';
+        moitie1Input.value = '';
+        partie2Input.value = '';
+        moitie2Input.value = '';
+        resultatInput.value = '';
+        
+        partie1Input.placeholder = '';
+        moitie1Input.placeholder = '';
+        partie2Input.placeholder = '';
+        moitie2Input.placeholder = '';
+        resultatInput.placeholder = '';
+        
+        document.getElementById('feedbackDecomposition').innerHTML = '';
+        document.getElementById('btnNouvelleMoitie').style.display = 'none';
+        
+        setTimeout(() => partie1Input.focus(), 100);
+    }
+}
+
+function verifierReponseParCoeur() {
+    if (moitieDejaVerifiee) return;
+    
+    const reponseUtilisateur = parseInt(document.getElementById('reponseParCoeur').value);
+    const bonneReponse = moitieActuelle / 2;
+    const feedback = document.getElementById('feedbackParCoeur');
+    
+    if (isNaN(reponseUtilisateur)) {
+        alert('Aram dit : "Entre un nombre !" 🤖');
+        return;
+    }
+    
+    moitieDejaVerifiee = true;
+    moitieQuestions++;
+    
+    if (reponseUtilisateur === bonneReponse) {
+        moitieScore += 10;
+        document.getElementById('scoreMoitie').textContent = moitieScore;
+        document.getElementById('questionsMoitie').textContent = moitieQuestions;
+        
+        const message = messagesEncouragementMoitie[Math.floor(Math.random() * messagesEncouragementMoitie.length)];
+        feedback.innerHTML = `
+            <div class="feedback-correct-moitie">
+                <i class="fas fa-check-circle"></i>
+                <p>Aram dit : "${message}"</p>
+                <p class="feedback-calcul-moitie">Moitié de ${moitieActuelle} = ${bonneReponse} ✓</p>
+            </div>
+        `;
+        
+        afficherCelebrationMoitie();
+        document.getElementById('btnNouvelleMoitie').style.display = 'inline-block';
+    } else {
+        const message = messagesErreurMoitie[Math.floor(Math.random() * messagesErreurMoitie.length)];
+        feedback.innerHTML = `
+            <div class="feedback-incorrect-moitie">
+                <i class="fas fa-times-circle"></i>
+                <p>Aram dit : "${message}"</p>
+                <p class="feedback-calcul-moitie">La moitié de ${moitieActuelle} = ${bonneReponse}</p>
+            </div>
+        `;
+        document.getElementById('btnNouvelleMoitie').style.display = 'inline-block';
+    }
+}
+
+function verifierReponseDecomposition() {
+    if (moitieDejaVerifiee) return;
+    
+    const partie1 = parseInt(document.getElementById('partie1').value);
+    const moitie1 = parseInt(document.getElementById('moitie1').value);
+    const partie2 = parseInt(document.getElementById('partie2').value);
+    const moitie2 = parseInt(document.getElementById('moitie2').value);
+    const resultat = parseInt(document.getElementById('resultatDecomposition').value);
+    
+    if (isNaN(partie1) || isNaN(moitie1) || isNaN(partie2) || isNaN(moitie2) || isNaN(resultat)) {
+        alert('Aram dit : "Remplis tous les champs !" 🤖');
+        return;
+    }
+    
+    if (partie1 + partie2 !== moitieActuelle) {
+        document.getElementById('feedbackDecomposition').innerHTML = `
+            <div class="feedback-incorrect-moitie">
+                <i class="fas fa-times-circle"></i>
+                <p>Aram dit : "Attention ! ${partie1} + ${partie2} = ${partie1 + partie2}, mais le nombre est ${moitieActuelle} !"</p>
+            </div>
+        `;
+        return;
+    }
+    
+    const bonneMoitie1 = Math.floor(partie1 / 2);
+    const bonneMoitie2 = Math.floor(partie2 / 2);
+    const bonneReponse = Math.floor(moitieActuelle / 2);
+    
+    moitieDejaVerifiee = true;
+    moitieQuestions++;
+    
+    let correct = true;
+    let erreurs = [];
+    
+    if (moitie1 !== bonneMoitie1) {
+        correct = false;
+        erreurs.push(`Moitié de ${partie1} = ${bonneMoitie1}, pas ${moitie1}`);
+    }
+    
+    if (moitie2 !== bonneMoitie2) {
+        correct = false;
+        erreurs.push(`Moitié de ${partie2} = ${bonneMoitie2}, pas ${moitie2}`);
+    }
+    
+    const sommeUtilisateur = moitie1 + moitie2;
+    if (sommeUtilisateur !== bonneReponse) {
+        correct = false;
+        erreurs.push(`La somme des moitiés ${moitie1} + ${moitie2} = ${sommeUtilisateur}, mais la moitié de ${moitieActuelle} = ${bonneReponse}`);
+    }
+    
+    if (resultat !== bonneReponse) {
+        correct = false;
+        erreurs.push(`La moitié de ${moitieActuelle} = ${bonneReponse}, pas ${resultat}`);
+    }
+    
+    const feedback = document.getElementById('feedbackDecomposition');
+    
+    if (correct) {
+        moitieScore += 10;
+        document.getElementById('scoreMoitie').textContent = moitieScore;
+        document.getElementById('questionsMoitie').textContent = moitieQuestions;
+        
+        const message = messagesEncouragementMoitie[Math.floor(Math.random() * messagesEncouragementMoitie.length)];
+        feedback.innerHTML = `
+            <div class="feedback-correct-moitie">
+                <i class="fas fa-check-circle"></i>
+                <p>Aram dit : "${message}"</p>
+                <p class="feedback-calcul-moitie">
+                    <strong>Moitié de ${moitieActuelle} = ${bonneReponse} ✓</strong><br><br>
+                    <strong>Décomposition :</strong><br>
+                    ${moitieActuelle} = ${partie1} + ${partie2}<br>
+                    Moitié de ${partie1} = ${bonneMoitie1}<br>
+                    Moitié de ${partie2} = ${bonneMoitie2}<br>
+                    ${bonneMoitie1} + ${bonneMoitie2} = ${bonneReponse}<br><br>
+                    <strong>Donc la moitié de ${moitieActuelle} = ${bonneReponse}</strong>
+                </p>
+            </div>
+        `;
+        
+        afficherCelebrationMoitie();
+        document.getElementById('btnNouvelleMoitie').style.display = 'inline-block';
+    } else {
+        const message = messagesErreurMoitie[Math.floor(Math.random() * messagesErreurMoitie.length)];
+        let messageErreur = `Aram dit : "${message}"`;
+        
+        if (erreurs.length > 0) {
+            messageErreur += '<br><br><strong>Corrections :</strong><br>';
+            erreurs.forEach(erreur => {
+                messageErreur += `• ${erreur}<br>`;
+            });
+        }
+        
+        messageErreur += `<br><strong>Solution correcte :</strong><br>`;
+        messageErreur += `<strong>Moitié de ${moitieActuelle} = ${bonneReponse}</strong><br><br>`;
+        messageErreur += `<strong>Décomposition :</strong><br>`;
+        messageErreur += `${moitieActuelle} = ${partie1} + ${partie2}<br>`;
+        messageErreur += `Moitié de ${partie1} = ${bonneMoitie1}<br>`;
+        messageErreur += `Moitié de ${partie2} = ${bonneMoitie2}<br>`;
+        messageErreur += `${bonneMoitie1} + ${bonneMoitie2} = ${bonneReponse}<br><br>`;
+        messageErreur += `<strong>Donc la moitié de ${moitieActuelle} = ${bonneReponse}</strong>`;
+        
+        feedback.innerHTML = `
+            <div class="feedback-incorrect-moitie">
+                <i class="fas fa-times-circle"></i>
+                <p>${messageErreur}</p>
+            </div>
+        `;
+        document.getElementById('btnNouvelleMoitie').style.display = 'inline-block';
+    }
+}
+
+function afficherCelebrationMoitie() {
+    const celebration = document.getElementById('celebrationMoitie');
+    
+    const emojis = ['✂️', '⭐', '🌟', '✨', '🎉', '🎊', '🏆', '💪', '🎯', '✅'];
+    
+    for (let i = 0; i < 15; i++) {
+        const emoji = document.createElement('div');
+        emoji.className = 'celebration-emoji-moitie';
+        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        emoji.style.left = Math.random() * 100 + '%';
+        emoji.style.animationDelay = Math.random() * 0.5 + 's';
+        celebration.appendChild(emoji);
+        
+        setTimeout(() => {
+            emoji.remove();
+        }, 2500);
+    }
+}
+
+function nouvelleQuestionMoitie() {
+    genererQuestionMoitie();
+}
+
+function recommencerJeuMoitie() {
+    moitieScore = 0;
+    moitieQuestions = 0;
+    document.getElementById('scoreMoitie').textContent = moitieScore;
+    document.getElementById('questionsMoitie').textContent = moitieQuestions;
+    document.getElementById('selectionModeMoitie').style.display = 'block';
+    document.getElementById('interfaceParCoeur').style.display = 'none';
+    document.getElementById('interfaceDecomposition').style.display = 'none';
+    moitieMode = null;
+    genererQuestionMoitie();
+}
+
+function setupEventListenersMoitie() {
+    const reponseParCoeur = document.getElementById('reponseParCoeur');
+    if (reponseParCoeur) {
+        reponseParCoeur.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                verifierReponseParCoeur();
+            }
+        });
+    }
+    
+    const inputsDecomposition = ['partie1', 'moitie1', 'partie2', 'moitie2', 'resultatDecomposition'];
+    inputsDecomposition.forEach(id => {
+        const input = document.getElementById(id);
+        if (input) {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    verifierReponseDecomposition();
+                }
+            });
+        }
+    });
+}
+</script>
+{% elif exercice.id == 'jeu_monnaie' %}
+<script>
+// Variables globales pour le jeu de la monnaie
+const piecesEtBilletsMonnaie = [
+    { valeur: 0.01, nom: '1 centime', type: 'piece', emoji: '🪙', couleur: '#C0C0C0' },
+    { valeur: 0.02, nom: '2 centimes', type: 'piece', emoji: '🪙', couleur: '#C0C0C0' },
+    { valeur: 0.05, nom: '5 centimes', type: 'piece', emoji: '🪙', couleur: '#C0C0C0' },
+    { valeur: 0.10, nom: '10 centimes', type: 'piece', emoji: '🪙', couleur: '#FFD700' },
+    { valeur: 0.20, nom: '20 centimes', type: 'piece', emoji: '🪙', couleur: '#FFD700' },
+    { valeur: 0.50, nom: '50 centimes', type: 'piece', emoji: '🪙', couleur: '#FFD700' },
+    { valeur: 1.00, nom: '1 euro', type: 'piece', emoji: '🪙', couleur: '#FFD700' },
+    { valeur: 2.00, nom: '2 euros', type: 'piece', emoji: '🪙', couleur: '#FFD700' },
+    { valeur: 5.00, nom: '5 euros', type: 'billet', emoji: '💶', couleur: '#E6E6FA' },
+    { valeur: 10.00, nom: '10 euros', type: 'billet', emoji: '💶', couleur: '#DDA0DD' },
+    { valeur: 20.00, nom: '20 euros', type: 'billet', emoji: '💶', couleur: '#9370DB' },
+    { valeur: 50.00, nom: '50 euros', type: 'billet', emoji: '💶', couleur: '#8B008B' }
+];
+
+const objetsAcheterMonnaie = [
+    { nom: 'un stylo', prix: 0.50, emoji: '✏️' },
+    { nom: 'une gomme', prix: 0.20, emoji: '🧹' },
+    { nom: 'un cahier', prix: 1.50, emoji: '📔' },
+    { nom: 'un crayon', prix: 0.30, emoji: '✏️' },
+    { nom: 'une règle', prix: 0.80, emoji: '📏' },
+    { nom: 'des feutres', prix: 2.50, emoji: '🖍️' },
+    { nom: 'un livre', prix: 5.00, emoji: '📚' },
+    { nom: 'une trousse', prix: 3.00, emoji: '🎒' },
+    { nom: 'un compas', prix: 1.20, emoji: '📐' },
+    { nom: 'des ciseaux', prix: 2.00, emoji: '✂️' },
+    { nom: 'un taille-crayon', prix: 0.60, emoji: '✏️' },
+    { nom: 'un sac à dos', prix: 12.00, emoji: '🎒' }
+];
+
+let monnaieScore = 0;
+let monnaieQuestions = 0;
+let monnaieActuelle = null;
+let monnaieSelectionnee = [];
+let monnaieDejaVerifiee = false;
+
+// Initialiser le jeu au chargement
+document.addEventListener('DOMContentLoaded', function() {
+    genererQuestionMonnaie();
+});
+
+function genererQuestionMonnaie() {
+    monnaieDejaVerifiee = false;
+    monnaieSelectionnee = [];
+    document.getElementById('feedbackMonnaie').innerHTML = '';
+    document.getElementById('btnNouvelleMonnaie').style.display = 'none';
+    
+    const objet = objetsAcheterMonnaie[Math.floor(Math.random() * objetsAcheterMonnaie.length)];
+    monnaieActuelle = objet;
+    
+    document.getElementById('questionMonnaie').innerHTML = 
+        `Tu veux acheter ${objet.emoji} <strong>${objet.nom}</strong>. Combien dois-tu payer ?`;
+    document.getElementById('montantAPayer').textContent = `${objet.prix.toFixed(2)} €`;
+    
+    genererMonnaieDisponible(objet.prix);
+    reinitialiserSelectionMonnaie();
+}
+
+function genererMonnaieDisponible(prix) {
+    const container = document.getElementById('monnaieDisponible');
+    container.innerHTML = '';
+    
+    let monnaieDisponible = [];
+    if (prix < 1) {
+        monnaieDisponible = piecesEtBilletsMonnaie.filter(m => m.valeur <= 1);
+    } else if (prix < 5) {
+        monnaieDisponible = piecesEtBilletsMonnaie.filter(m => m.valeur <= 10);
+    } else {
+        monnaieDisponible = piecesEtBilletsMonnaie;
+    }
+    
+    monnaieDisponible.forEach(monnaie => {
+        const quantite = monnaie.type === 'billet' ? 3 : 5;
+        for (let i = 0; i < quantite; i++) {
+            const element = document.createElement('div');
+            element.className = `monnaie-item ${monnaie.type}`;
+            element.dataset.valeur = monnaie.valeur;
+            element.innerHTML = `
+                <div class="monnaie-emoji">${monnaie.emoji}</div>
+                <div class="monnaie-valeur">${monnaie.valeur < 1 ? (monnaie.valeur * 100) + 'c' : monnaie.valeur + '€'}</div>
+                <div class="monnaie-nom">${monnaie.nom}</div>
+            `;
+            element.style.backgroundColor = monnaie.couleur;
+            element.onclick = () => selectionnerMonnaie(monnaie, element);
+            container.appendChild(element);
+        }
+    });
+}
+
+function selectionnerMonnaie(monnaie, element) {
+    if (monnaieDejaVerifiee) return;
+    monnaieSelectionnee.push(monnaie);
+    element.classList.add('selected');
+    element.style.opacity = '0.6';
+    mettreAJourSelectionMonnaie();
+}
+
+function mettreAJourSelectionMonnaie() {
+    const container = document.getElementById('monnaieSelectionnee');
+    container.innerHTML = '';
+    
+    if (monnaieSelectionnee.length === 0) {
+        container.innerHTML = '<p class="aucune-selection">Aucune pièce ou billet sélectionné</p>';
+        document.getElementById('totalSelectionne').textContent = '0,00 €';
+        return;
+    }
+    
+    const groupes = {};
+    monnaieSelectionnee.forEach(m => {
+        const key = m.valeur;
+        if (!groupes[key]) {
+            groupes[key] = { monnaie: m, quantite: 0 };
+        }
+        groupes[key].quantite++;
+    });
+    
+    Object.values(groupes).forEach(groupe => {
+        const item = document.createElement('div');
+        item.className = 'monnaie-selection-item';
+        item.innerHTML = `
+            <span class="monnaie-sel-emoji">${groupe.monnaie.emoji}</span>
+            <span class="monnaie-sel-info">
+                ${groupe.quantite > 1 ? groupe.quantite + ' × ' : ''}${groupe.monnaie.nom}
+            </span>
+            <span class="monnaie-sel-valeur">${(groupe.monnaie.valeur * groupe.quantite).toFixed(2)} €</span>
+        `;
+        container.appendChild(item);
+    });
+    
+    const total = monnaieSelectionnee.reduce((sum, m) => sum + m.valeur, 0);
+    document.getElementById('totalSelectionne').textContent = total.toFixed(2) + ' €';
+}
+
+function reinitialiserSelectionMonnaie() {
+    monnaieSelectionnee = [];
+    document.querySelectorAll('.monnaie-item').forEach(element => {
+        element.classList.remove('selected');
+        element.style.opacity = '1';
+        const valeur = parseFloat(element.dataset.valeur);
+        const monnaie = piecesEtBilletsMonnaie.find(m => m.valeur === valeur);
+        if (monnaie) {
+            element.onclick = () => selectionnerMonnaie(monnaie, element);
+        }
+    });
+    mettreAJourSelectionMonnaie();
+}
+
+function verifierMonnaie() {
+    if (monnaieDejaVerifiee) return;
+    if (monnaieSelectionnee.length === 0) {
+        alert('Aram dit : "Sélectionne d\'abord des pièces ou des billets !" 💶');
+        return;
+    }
+    
+    monnaieDejaVerifiee = true;
+    monnaieQuestions++;
+    document.getElementById('questionsMonnaie').textContent = monnaieQuestions;
+    
+    const total = monnaieSelectionnee.reduce((sum, m) => sum + m.valeur, 0);
+    const prix = monnaieActuelle.prix;
+    const difference = Math.abs(total - prix);
+    
+    const feedbackDiv = document.getElementById('feedbackMonnaie');
+    
+    if (difference < 0.01) {
+        monnaieScore += 10;
+        document.getElementById('scoreMonnaie').textContent = monnaieScore;
+        feedbackDiv.innerHTML = `
+            <div class="feedback-correct-monnaie">
+                <i class="fas fa-check-circle"></i>
+                <p>Aram dit : "Excellent ! Tu as sélectionné exactement ${total.toFixed(2)} € ! 💶"</p>
+            </div>
+        `;
+        document.getElementById('btnNouvelleMonnaie').style.display = 'inline-block';
+    } else if (total < prix) {
+        feedbackDiv.innerHTML = `
+            <div class="feedback-incorrect-monnaie">
+                <i class="fas fa-times-circle"></i>
+                <p>Aram dit : "Il manque ${(prix - total).toFixed(2)} €. Continue ! 💪"</p>
+            </div>
+        `;
+        document.getElementById('btnNouvelleMonnaie').style.display = 'inline-block';
+    } else {
+        feedbackDiv.innerHTML = `
+            <div class="feedback-incorrect-monnaie">
+                <i class="fas fa-times-circle"></i>
+                <p>Aram dit : "C'est trop de ${(total - prix).toFixed(2)} €. Réessaie ! 🤔"</p>
+            </div>
+        `;
+        document.getElementById('btnNouvelleMonnaie').style.display = 'inline-block';
+    }
+}
+
+function nouvelleQuestionMonnaie() {
+    genererQuestionMonnaie();
+}
+
+function recommencerJeuMonnaie() {
+    monnaieScore = 0;
+    monnaieQuestions = 0;
+    document.getElementById('scoreMonnaie').textContent = monnaieScore;
+    document.getElementById('questionsMonnaie').textContent = monnaieQuestions;
+    genererQuestionMonnaie();
+}
+</script>
+{% elif exercice.id == 'jeu_soustraction' %}
+<script>
+let soustractionScore = 0;
+let soustractionQuestions = 0;
+let soustractionActuelle = null;
+let soustractionReponseCorrecte = null;
+let soustractionDejaRepondu = false;
+
+document.addEventListener('DOMContentLoaded', function() {
+    genererQuestionSoustraction();
+});
+
+function genererQuestionSoustraction() {
+    soustractionDejaRepondu = false;
+    document.getElementById('feedbackSoustraction').innerHTML = '';
+    document.getElementById('btnNouvelleSoustraction').style.display = 'none';
+    
+    const a = Math.floor(Math.random() * 20) + 1;
+    const b = Math.floor(Math.random() * Math.min(a, 15)) + 1;
+    
+    soustractionReponseCorrecte = a - b;
+    soustractionActuelle = { a, b };
+    
+    document.getElementById('questionSoustraction').textContent = `${a} - ${b} = ?`;
+    
+    const choix = genererChoixReponses(soustractionReponseCorrecte);
+    afficherChoixReponses(choix);
+}
+
+function genererChoixReponses(reponseCorrecte) {
+    const choix = [reponseCorrecte];
+    while (choix.length < 4) {
+        const variation = Math.floor(Math.random() * 7) - 3;
+        const mauvaiseReponse = reponseCorrecte + variation;
+        if (mauvaiseReponse >= 0 && mauvaiseReponse <= 20 && !choix.includes(mauvaiseReponse)) {
+            choix.push(mauvaiseReponse);
+        }
+    }
+    return choix.sort(() => Math.random() - 0.5);
+}
+
+function afficherChoixReponses(choix) {
+    const container = document.getElementById('choixReponses');
+    container.innerHTML = '';
+    choix.forEach(reponse => {
+        const button = document.createElement('button');
+        button.className = 'btn-choix-soustraction';
+        button.textContent = reponse;
+        button.onclick = () => verifierReponseSoustraction(reponse, button);
+        container.appendChild(button);
+    });
+}
+
+function verifierReponseSoustraction(reponse, buttonElement) {
+    if (soustractionDejaRepondu) return;
+    
+    soustractionDejaRepondu = true;
+    soustractionQuestions++;
+    document.getElementById('questionsSoustraction').textContent = soustractionQuestions;
+    
+    const feedbackDiv = document.getElementById('feedbackSoustraction');
+    const allButtons = document.querySelectorAll('.btn-choix-soustraction');
+    
+    if (reponse === soustractionReponseCorrecte) {
+        soustractionScore += 10;
+        document.getElementById('scoreSoustraction').textContent = soustractionScore;
+        buttonElement.classList.add('correct');
+        feedbackDiv.innerHTML = `
+            <div class="feedback-correct-soustraction">
+                <i class="fas fa-check-circle"></i>
+                <p>Aram dit : "Bravo ! ${soustractionActuelle.a} - ${soustractionActuelle.b} = ${soustractionReponseCorrecte} 🎉"</p>
+            </div>
+        `;
+        allButtons.forEach(btn => btn.disabled = true);
+        document.getElementById('btnNouvelleSoustraction').style.display = 'inline-block';
+    } else {
+        buttonElement.classList.add('incorrect');
+        allButtons.forEach(btn => {
+            if (parseInt(btn.textContent) === soustractionReponseCorrecte) {
+                btn.classList.add('correct');
+            }
+            btn.disabled = true;
+        });
+        feedbackDiv.innerHTML = `
+            <div class="feedback-incorrect-soustraction">
+                <i class="fas fa-times-circle"></i>
+                <p>Aram dit : "La bonne réponse était ${soustractionReponseCorrecte}. Continue ! 💪"</p>
+            </div>
+        `;
+        document.getElementById('btnNouvelleSoustraction').style.display = 'inline-block';
+    }
+}
+
+function nouvelleQuestionSoustraction() {
+    genererQuestionSoustraction();
+}
+
+function recommencerJeuSoustraction() {
+    soustractionScore = 0;
+    soustractionQuestions = 0;
+    document.getElementById('scoreSoustraction').textContent = soustractionScore;
+    document.getElementById('questionsSoustraction').textContent = soustractionQuestions;
+    genererQuestionSoustraction();
+}
+</script>
+{% elif exercice.id == 'jeu_dictee' %}
+<script>
+const dicteeMagiqueData = {
+    mots: [
+        { mot: "un conte de fée", indice: "Une histoire avec des princesses et des fées" },
+        { mot: "une baguette", indice: "L'objet que le magicien utilise pour faire de la magie" },
+        { mot: "le chapeau", indice: "Ce que le magicien porte sur la tête" },
+        { mot: "des cartes", indice: "Des cartes à jouer pour les tours de magie" },
+        { mot: "le grimoire", indice: "Un livre de sorts et de magie" },
+        { mot: "la potion", indice: "Un liquide magique qui peut transformer" },
+        { mot: "un lapin", indice: "L'animal qui sort du chapeau" },
+        { mot: "la colombe", indice: "L'oiseau blanc qui apparaît dans les tours" },
+        { mot: "des tours de magie", indice: "Les spectacles que fait le magicien" },
+        { mot: "une école de magie", indice: "L'endroit où on apprend la magie" }
+    ],
+    famille: [
+        { mot: "un magicien", indice: "Un homme qui fait de la magie" },
+        { mot: "une magicienne", indice: "Une femme qui fait de la magie" },
+        { mot: "un mage", indice: "Un autre mot pour dire magicien" },
+        { mot: "la magie", indice: "L'art de faire des choses extraordinaires" },
+        { mot: "magiquement", indice: "D'une manière magique (adverbe)" }
+    ],
+    verbes: [
+        { mot: "disparaître", indice: "Le contraire d'apparaître" },
+        { mot: "apparaître", indice: "Se montrer soudainement" },
+        { mot: "imaginer", indice: "Créer dans sa tête" },
+        { mot: "émerveiller", indice: "Remplir d'émerveillement et d'admiration" },
+        { mot: "rêver", indice: "Faire des rêves, imaginer" }
+    ],
+    autres: [
+        { mot: "le rêve", indice: "Ce qu'on voit quand on dort" },
+        { mot: "les paillettes", indice: "De petites particules brillantes" },
+        { mot: "les étoiles", indice: "Les points lumineux dans le ciel la nuit" }
+    ],
+    synonymes: [
+        { mot: "imaginaire", indice: "Qui n'existe que dans l'imagination" },
+        { mot: "inventé", indice: "Qui a été créé par l'imagination" },
+        { mot: "merveilleux", indice: "Qui est plein de merveilles" },
+        { mot: "imaginé", indice: "Créé par l'imagination" },
+        { mot: "extraordinaire", indice: "Qui sort de l'ordinaire" },
+        { mot: "fantastique", indice: "Qui ressemble à un conte fantastique" }
+    ],
+    contraires: [
+        { mot: "normal", indice: "Qui est habituel, ordinaire" },
+        { mot: "vrai", indice: "Qui existe vraiment" },
+        { mot: "réel", indice: "Qui existe en réalité" },
+        { mot: "naturel", indice: "Qui vient de la nature" }
+    ]
+};
+
+let dicteeScore = 0;
+let dicteeMotsReussis = 0;
+let dicteeTotalMots = 0;
+let dicteeMotCourant = null;
+let dicteeCategorieCourante = 'mots';
+
+document.addEventListener('DOMContentLoaded', function() {
+    nouvelleQuestionDictee();
+    
+    const reponseInput = document.getElementById('reponseDictee');
+    if (reponseInput) {
+        reponseInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                verifierDictee();
+            }
+        });
+    }
+});
+
+function changerCategorieDictee() {
+    dicteeCategorieCourante = document.getElementById('categorieDictee').value;
+    nouvelleQuestionDictee();
+}
+
+function nouvelleQuestionDictee() {
+    const categorie = dicteeMagiqueData[dicteeCategorieCourante];
+    if (!categorie || categorie.length === 0) {
+        document.getElementById('questionDictee').textContent = 'Aucun mot disponible';
+        document.getElementById('indiceDictee').textContent = '';
+        return;
+    }
+    
+    const index = Math.floor(Math.random() * categorie.length);
+    dicteeMotCourant = categorie[index];
+    
+    document.getElementById('questionDictee').textContent = `Écris le mot :`;
+    document.getElementById('indiceDictee').textContent = `Indice : ${dicteeMotCourant.indice}`;
+    document.getElementById('reponseDictee').value = '';
+    document.getElementById('feedbackDictee').style.display = 'none';
+    document.getElementById('celebrationDictee').style.display = 'none';
+    
+    const messages = [
+        "Tu peux y arriver ! ✨",
+        "Concentre-toi bien ! 🪄",
+        "Je crois en toi ! 🌟",
+        "Prends ton temps ! 🎩",
+        "Tu es sur la bonne voie ! ✨"
+    ];
+    const message = messages[Math.floor(Math.random() * messages.length)];
+    document.getElementById('aramMessageDictee').textContent = `Aram dit : "${message}"`;
+    
+    setTimeout(() => {
+        document.getElementById('reponseDictee').focus();
+    }, 100);
+}
+
+function verifierDictee() {
+    const reponse = document.getElementById('reponseDictee').value.trim().toLowerCase();
+    const motCorrect = dicteeMotCourant.mot.toLowerCase();
+    
+    if (!reponse) {
+        alert('Écris un mot avant de vérifier !');
+        return;
+    }
+    
+    dicteeTotalMots++;
+    document.getElementById('totalMots').textContent = dicteeTotalMots;
+    
+    const reponseNormalisee = reponse.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const motCorrectNormalise = motCorrect.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    
+    if (reponseNormalisee === motCorrectNormalise) {
+        dicteeScore += 10;
+        dicteeMotsReussis++;
+        document.getElementById('scoreDictee').textContent = dicteeScore;
+        document.getElementById('motsReussis').textContent = dicteeMotsReussis;
+        
+        document.getElementById('celebrationDictee').style.display = 'block';
+        document.getElementById('feedbackDictee').style.display = 'none';
+        
+        const messages = [
+            "Bravo ! Tu as bien écrit ! ✨",
+            "Excellent ! Continue comme ça ! 🌟",
+            "Parfait ! Tu es un vrai magicien ! 🪄",
+            "Super ! Tu maîtrises bien ! 🎩",
+            "Génial ! Tu progresses ! ✨"
+        ];
+        const message = messages[Math.floor(Math.random() * messages.length)];
+        document.getElementById('aramMessageDictee').textContent = `Aram dit : "${message}"`;
+        
+        setTimeout(() => {
+            document.getElementById('celebrationDictee').style.display = 'none';
+            nouvelleQuestionDictee();
+        }, 2000);
+    } else {
+        document.getElementById('feedbackDictee').style.display = 'block';
+        document.getElementById('feedbackDictee').innerHTML = `
+            <div class="feedback-incorrect-dictee">
+                <i class="fas fa-times-circle"></i>
+                <p>Aram dit : "Pas tout à fait ! Le mot était : <strong>${dicteeMotCourant.mot}</strong>. Réessaie ! 💪"</p>
+            </div>
+        `;
+    }
+}
+
+function recommencerJeuDictee() {
+    dicteeScore = 0;
+    dicteeMotsReussis = 0;
+    dicteeTotalMots = 0;
+    document.getElementById('scoreDictee').textContent = '0';
+    document.getElementById('motsReussis').textContent = '0';
+    document.getElementById('totalMots').textContent = '0';
+    nouvelleQuestionDictee();
+}
+
+function demanderSensMotDictee() {
+    if (!dicteeMotCourant) return;
+    
+    const indice = document.getElementById('indiceDictee').textContent.replace('Indice : ', '');
+    const questionContextuelle = `Peux-tu m'expliquer le sens du mot "${dicteeMotCourant.mot}" ? ${indice ? 'Indice : ' + indice : ''}`;
+    
+    const chatUrl = `/chat?question=${encodeURIComponent(questionContextuelle)}`;
+    window.open(chatUrl, '_blank');
+}
+</script>
+{% endif %}
+
+<style>
+.jeu-component {
+    padding: 20px;
+}
+
+.component-header {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.component-header h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.component-description {
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.jeu-interface {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.jeu-redirect {
+    text-align: center;
+    padding: 40px;
+}
+
+.jeu-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+}
+
+/* Styles pour le Jeu des Moitiés */
+.jeu-moitie-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.jeu-moitie-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.jeu-moitie-title {
+    color: var(--primary-color);
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.jeu-moitie-score {
+    display: flex;
+    gap: 15px;
+}
+
+.score-item-moitie {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #f3f4f6;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.aram-encouragement-moitie {
+    text-align: center;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f0f4ff;
+    border-radius: 8px;
+}
+
+.aram-avatar-game {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.selection-mode-moitie {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.mode-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn-mode-moitie {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    min-width: 150px;
+}
+
+.btn-mode-moitie:hover {
+    border-color: var(--primary-color);
+    background: #f0f4ff;
+    transform: translateY(-2px);
+}
+
+.btn-mode-moitie i {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.btn-mode-moitie span {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.btn-mode-moitie small {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.interface-mode-moitie {
+    margin-bottom: 25px;
+}
+
+.question-moitie {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.question-moitie h3 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.instruction-decomposition {
+    color: #6b7280;
+    font-size: 0.95rem;
+    margin-top: 10px;
+}
+
+.decomposition-inputs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+.decomp-part {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.decomp-part label {
+    font-size: 0.9rem;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.decomp-part input {
+    width: 80px;
+    padding: 10px;
+    border: 2px solid #e5e7eb;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.decomp-plus, .decomp-equals {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.decomp-resultat input {
+    width: 100px;
+    padding: 12px;
+    border: 2px solid var(--primary-color);
+    border-radius: 6px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.reponse-moitie {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.reponse-moitie input {
+    padding: 12px 20px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    min-width: 200px;
+}
+
+.feedback-moitie {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.feedback-correct-moitie {
+    background: #d1fae5;
+    border: 2px solid #10b981;
+    color: #065f46;
+    text-align: center;
+}
+
+.feedback-correct-moitie i {
+    font-size: 2rem;
+    color: #10b981;
+    margin-bottom: 10px;
+}
+
+.feedback-incorrect-moitie {
+    background: #fee2e2;
+    border: 2px solid #dc2626;
+    color: #991b1b;
+    text-align: center;
+}
+
+.feedback-incorrect-moitie i {
+    font-size: 2rem;
+    color: #dc2626;
+    margin-bottom: 10px;
+}
+
+.feedback-calcul-moitie {
+    margin-top: 15px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.jeu-moitie-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.celebration-moitie {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.celebration-emoji-moitie {
+    position: absolute;
+    font-size: 2rem;
+    animation: celebration-moitie 2s ease-out forwards;
+}
+
+@keyframes celebration-moitie {
+    0% {
+        transform: translateY(0) scale(0);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-200px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .decomposition-inputs {
+        flex-direction: column;
+    }
+    
+    .decomp-plus, .decomp-equals {
+        transform: rotate(90deg);
+    }
+    
+    .mode-buttons {
+        flex-direction: column;
+    }
+}
+
+/* Styles pour le Jeu de la Monnaie */
+.jeu-monnaie-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.jeu-monnaie-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.jeu-monnaie-title {
+    color: var(--primary-color);
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.jeu-monnaie-score {
+    display: flex;
+    gap: 15px;
+}
+
+.score-item-monnaie {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #f3f4f6;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.aram-encouragement-monnaie {
+    text-align: center;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f0f4ff;
+    border-radius: 8px;
+}
+
+.question-monnaie {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.montant-a-payer {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-top: 15px;
+}
+
+.monnaie-disponible, .monnaie-selectionnee {
+    margin-bottom: 25px;
+}
+
+.monnaie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.monnaie-item {
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.monnaie-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.monnaie-item.selected {
+    border-color: var(--primary-color);
+    opacity: 0.6;
+}
+
+.monnaie-emoji {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.monnaie-valeur {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.monnaie-nom {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.monnaie-selection-grid {
+    min-height: 100px;
+    padding: 15px;
+    background: #f9fafb;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.monnaie-selection-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: white;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.monnaie-sel-emoji {
+    font-size: 1.5rem;
+}
+
+.monnaie-sel-info {
+    flex: 1;
+}
+
+.monnaie-sel-valeur {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.total-selection {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+.feedback-monnaie {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.feedback-correct-monnaie {
+    background: #d1fae5;
+    border: 2px solid #10b981;
+    color: #065f46;
+    text-align: center;
+}
+
+.feedback-incorrect-monnaie {
+    background: #fee2e2;
+    border: 2px solid #dc2626;
+    color: #991b1b;
+    text-align: center;
+}
+
+.jeu-monnaie-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.celebration-monnaie {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Styles pour le Jeu de Soustractions */
+.jeu-soustraction-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.jeu-soustraction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.jeu-soustraction-title {
+    color: var(--primary-color);
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.jeu-soustraction-score {
+    display: flex;
+    gap: 15px;
+}
+
+.score-item-soustraction {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #f3f4f6;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.aram-encouragement-soustraction {
+    text-align: center;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f0f4ff;
+    border-radius: 8px;
+}
+
+.question-soustraction {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.question-soustraction h3 {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.choix-reponses-soustraction {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.btn-choix-soustraction {
+    padding: 20px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-choix-soustraction:hover {
+    border-color: var(--primary-color);
+    background: #f0f4ff;
+    transform: translateY(-2px);
+}
+
+.btn-choix-soustraction.correct {
+    background: #d1fae5;
+    border-color: #10b981;
+    color: #065f46;
+}
+
+.btn-choix-soustraction.incorrect {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #991b1b;
+}
+
+.feedback-soustraction {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.feedback-correct-soustraction {
+    background: #d1fae5;
+    border: 2px solid #10b981;
+    color: #065f46;
+    text-align: center;
+}
+
+.feedback-incorrect-soustraction {
+    background: #fee2e2;
+    border: 2px solid #dc2626;
+    color: #991b1b;
+    text-align: center;
+}
+
+.jeu-soustraction-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.celebration-soustraction {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Styles pour le Jeu de Dictée */
+.jeu-dictee-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.jeu-dictee-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.jeu-dictee-title {
+    color: var(--primary-color);
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.jeu-dictee-score {
+    display: flex;
+    gap: 15px;
+}
+
+.score-item-dictee {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #f3f4f6;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.aram-encouragement-dictee {
+    text-align: center;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f0f4ff;
+    border-radius: 8px;
+}
+
+.categorie-selector {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.categorie-selector label {
+    margin-right: 10px;
+    font-weight: 600;
+}
+
+.categorie-selector select {
+    padding: 10px 15px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.question-dictee {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.question-dictee h3 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.indice-dictee {
+    color: #6b7280;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+.reponse-dictee {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.reponse-dictee input {
+    padding: 12px 20px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    min-width: 300px;
+}
+
+.feedback-dictee {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.feedback-incorrect-dictee {
+    background: #fee2e2;
+    border: 2px solid #dc2626;
+    color: #991b1b;
+    text-align: center;
+}
+
+.jeu-dictee-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.celebration-dictee {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    background: rgba(16, 185, 129, 0.95);
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.celebration-content i {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.celebration-content h3 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .monnaie-grid {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    }
+    
+    .choix-reponses-soustraction {
+        grid-template-columns: 1fr;
+    }
+    
+    .reponse-dictee input {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .jeu-monnaie-buttons,
+    .jeu-soustraction-buttons,
+    .jeu-dictee-buttons {
+        flex-direction: column;
+    }
+}
+
+/* Styles pour Tables d'Addition et Multiplication */
+.jeu-tables-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.jeu-tables-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e5e7eb;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.jeu-tables-title {
+    color: var(--primary-color);
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.jeu-tables-score {
+    display: flex;
+    gap: 15px;
+}
+
+.score-item-tables {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #f3f4f6;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.aram-encouragement-tables {
+    text-align: center;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f0f4ff;
+    border-radius: 8px;
+}
+
+.selection-table {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.selection-table h3 {
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.select-table {
+    padding: 12px 20px;
+    font-size: 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.interface-jeu-tables {
+    margin-top: 25px;
+}
+
+.question-tables {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.question-tables h3 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+}
+
+.reponse-tables {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.reponse-tables input {
+    padding: 12px 20px;
+    font-size: 1.2rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    min-width: 200px;
+}
+
+.feedback-tables {
+    margin-bottom: 25px;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.feedback-tables .feedback-correct {
+    background: #d1fae5;
+    border: 2px solid #10b981;
+    color: #065f46;
+}
+
+.feedback-tables .feedback-incorrect {
+    background: #fee2e2;
+    border: 2px solid #dc2626;
+    color: #991b1b;
+}
+
+.jeu-tables-buttons {
+    text-align: center;
+}
+
+.resultat-tables {
+    margin-top: 25px;
+    padding: 30px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.resultat-content-tables h3 {
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+/* Styles pour Jeu Pas Touché */
+.jeu-pas-touche-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.jeu-pas-touche-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.jeu-pas-touche-title {
+    color: #10b981;
+    margin-bottom: 10px;
+}
+
+.jeu-pas-touche-subtitle {
+    color: #6b7280;
+}
+
+.game-instructions-pas-touche {
+    margin-bottom: 30px;
+}
+
+.instructions-card-pas-touche {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.instructions-card-pas-touche h3 {
+    color: #10b981;
+    margin-bottom: 20px;
+}
+
+.instructions-content-pas-touche {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.instruction-item-pas-touche {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+.instruction-item-pas-touche i {
+    color: #10b981;
+}
+
+.game-grid-pas-touche {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.game-card-pas-touche {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    position: relative;
+    transition: transform 0.3s;
+}
+
+.game-card-pas-touche:hover {
+    transform: translateY(-5px);
+}
+
+.card-header-pas-touche {
+    font-weight: 700;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stars-pas-touche {
+    font-size: 1.2rem;
+}
+
+.word-grid-pas-touche {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.word-pas-touche {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    background: #f9fafb;
+    border-radius: 6px;
+}
+
+.circles-pas-touche {
+    display: flex;
+    gap: 5px;
+}
+
+.circle-pas-touche {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.circle-pas-touche:hover {
+    border-color: #10b981;
+}
+
+.circle-pas-touche.filled {
+    background: #10b981;
+    border-color: #10b981;
+}
+
+.color-dot-pas-touche {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+}
+
+/* Styles pour Chrono Poème */
+.jeu-chrono-poeme-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.jeu-chrono-poeme-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.jeu-chrono-poeme-title {
+    color: #10b981;
+    margin-bottom: 10px;
+}
+
+.jeu-chrono-poeme-subtitle {
+    color: #6b7280;
+}
+
+.chrono-controls-poeme {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.chrono-timer-poeme {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.timer-display-poeme {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.timer-status-poeme {
+    color: #6b7280;
+    font-size: 1.1rem;
+}
+
+.chrono-buttons-poeme {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.poeme-chrono-display-poeme {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.poeme-title-chrono-poeme {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #10b981;
+}
+
+.poeme-vers-chrono-poeme {
+    line-height: 2;
+    font-size: 1.1rem;
+}
+
+.vers-ligne-poeme {
+    padding: 5px 0;
+    transition: background 0.3s;
+}
+
+.vers-ligne-poeme:hover {
+    background: #f0fdf4;
+    border-radius: 4px;
+}
+
+.chrono-results-poeme {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.results-content-poeme h3 {
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.result-item-poeme {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.aram-message-chrono-poeme {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+</style>
+
+{% if exercice.id == 'jeu_tables' %}
+<script>
+let tablesType = 'addition';
+let tablesQuestions = [];
+let tablesCurrentQuestion = 0;
+let tablesScore = 0;
+let tablesStartTime = null;
+let tablesInterval = null;
+
+function commencerJeuTablesAddition() {
+    const tableNumber = parseInt(document.getElementById('tableAdditionSelect').value);
+    
+    if (!tableNumber) {
+        alert('Aram dit : "Choisis d\'abord une table !" 🤖');
+        return;
+    }
+    
+    tablesType = 'addition';
+    tablesCurrentQuestion = 0;
+    tablesScore = 0;
+    tablesStartTime = Date.now();
+    
+    tablesQuestions = [];
+    for (let i = 1; i <= 10; i++) {
+        const num1 = tableNumber;
+        const num2 = i;
+        const reponse = num1 + num2;
+        tablesQuestions.push({ num1, num2, reponse, tableNumber });
+    }
+    
+    document.getElementById('selectionTableAddition').style.display = 'none';
+    document.getElementById('interfaceJeuTables').style.display = 'block';
+    document.getElementById('resultatTables').style.display = 'none';
+    document.getElementById('totalTables').textContent = '10';
+    
+    tablesInterval = setInterval(updateChronometreTables, 1000);
+    afficherQuestionTables();
+}
+
+function updateChronometreTables() {
+    const elapsed = Math.floor((Date.now() - tablesStartTime) / 1000);
+    const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+    const seconds = (elapsed % 60).toString().padStart(2, '0');
+    document.getElementById('tempsTables').textContent = `${minutes}:${seconds}`;
+}
+
+function afficherQuestionTables() {
+    const question = tablesQuestions[tablesCurrentQuestion];
+    const operateur = tablesType === 'addition' ? '+' : '×';
+    
+    document.getElementById('questionTablesText').textContent = 
+        `Question ${tablesCurrentQuestion + 1}/10 : ${question.num1} ${operateur} ${question.num2} = ?`;
+    document.getElementById('reponseTablesInput').value = '';
+    document.getElementById('reponseTablesInput').focus();
+    document.getElementById('feedbackTables').innerHTML = '';
+}
+
+function verifierReponseTables() {
+    const reponseUtilisateur = parseInt(document.getElementById('reponseTablesInput').value);
+    const question = tablesQuestions[tablesCurrentQuestion];
+    const feedback = document.getElementById('feedbackTables');
+    
+    if (isNaN(reponseUtilisateur)) {
+        alert('Entre un nombre !');
+        return;
+    }
+    
+    if (reponseUtilisateur === question.reponse) {
+        tablesScore++;
+        feedback.innerHTML = `
+            <div class="feedback-correct">
+                <i class="fas fa-check-circle"></i>
+                <p>Aram dit : "BRAVO ! ${question.num1} + ${question.num2} = ${question.reponse} !" 🎉</p>
+            </div>
+        `;
+    } else {
+        feedback.innerHTML = `
+            <div class="feedback-incorrect">
+                <i class="fas fa-times-circle"></i>
+                <p>Aram dit : "Non ! ${question.num1} + ${question.num2} = ${question.reponse}. Continue !" 💪</p>
+            </div>
+        `;
+    }
+    
+    document.getElementById('scoreTables').textContent = tablesScore;
+    
+    tablesCurrentQuestion++;
+    
+    if (tablesCurrentQuestion < tablesQuestions.length) {
+        setTimeout(() => {
+            afficherQuestionTables();
+        }, 1500);
+    } else {
+        setTimeout(() => {
+            terminerJeuTables();
+        }, 1500);
+    }
+}
+
+function terminerJeuTables() {
+    clearInterval(tablesInterval);
+    
+    const elapsed = Math.floor((Date.now() - tablesStartTime) / 1000);
+    const minutes = Math.floor(elapsed / 60);
+    const seconds = elapsed % 60;
+    
+    let niveau = '';
+    let emoji = '';
+    
+    if (tablesScore === 10) {
+        niveau = 'PARFAIT ! 🏆';
+        emoji = '🌟🌟🌟';
+    } else if (tablesScore >= 8) {
+        niveau = 'EXCELLENT ! 🥇';
+        emoji = '🌟🌟';
+    } else if (tablesScore >= 6) {
+        niveau = 'TRÈS BIEN ! 🥈';
+        emoji = '🌟';
+    } else {
+        niveau = 'CONTINUE ! 💪';
+        emoji = '📚';
+    }
+    
+    document.getElementById('interfaceJeuTables').style.display = 'none';
+    document.getElementById('resultatTables').style.display = 'block';
+    document.getElementById('titreResultatTables').textContent = niveau;
+    document.getElementById('messageResultatTables').innerHTML = `
+        ${emoji}<br>
+        Score : ${tablesScore}/10<br>
+        Temps : ${minutes}:${seconds.toString().padStart(2, '0')}<br>
+        Aram dit : "Bravo pour ton effort ! Continue à t'entraîner !" 🎉
+    `;
+}
+
+function recommencerJeuTables() {
+    document.getElementById('selectionTableAddition').style.display = 'block';
+    document.getElementById('interfaceJeuTables').style.display = 'none';
+    document.getElementById('resultatTables').style.display = 'none';
+    document.getElementById('tableAdditionSelect').value = '';
+    if (tablesInterval) clearInterval(tablesInterval);
+}
+
+document.getElementById('reponseTablesInput')?.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        verifierReponseTables();
+    }
+});
+</script>
+{% elif exercice.id == 'jeu_multiplication' %}
+<script>
+let multiplicationQuestions = [];
+let multiplicationCurrentQuestion = 0;
+let multiplicationScore = 0;
+let multiplicationStartTime = null;
+let multiplicationInterval = null;
+
+function commencerJeuTablesMultiplication() {
+    const tableNumber = parseInt(document.getElementById('tableMultiplicationSelect').value);
+    
+    if (!tableNumber) {
+        alert('Aram dit : "Choisis d\'abord une table !" 🤖');
+        return;
+    }
+    
+    multiplicationCurrentQuestion = 0;
+    multiplicationScore = 0;
+    multiplicationStartTime = Date.now();
+    
+    multiplicationQuestions = [];
+    for (let i = 1; i <= 10; i++) {
+        const num1 = tableNumber;
+        const num2 = i;
+        const reponse = num1 * num2;
+        multiplicationQuestions.push({ num1, num2, reponse, tableNumber });
+    }
+    
+    document.getElementById('selectionTableMultiplication').style.display = 'none';
+    document.getElementById('interfaceJeuMultiplication').style.display = 'block';
+    document.getElementById('resultatMultiplication').style.display = 'none';
+    document.getElementById('totalMultiplication').textContent = '10';
+    
+    multiplicationInterval = setInterval(updateChronometreMultiplication, 1000);
+    afficherQuestionMultiplication();
+}
+
+function updateChronometreMultiplication() {
+    const elapsed = Math.floor((Date.now() - multiplicationStartTime) / 1000);
+    const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+    const seconds = (elapsed % 60).toString().padStart(2, '0');
+    document.getElementById('tempsMultiplication').textContent = `${minutes}:${seconds}`;
+}
+
+function afficherQuestionMultiplication() {
+    const question = multiplicationQuestions[multiplicationCurrentQuestion];
+    
+    document.getElementById('questionMultiplicationText').textContent = 
+        `Question ${multiplicationCurrentQuestion + 1}/10 : ${question.num1} × ${question.num2} = ?`;
+    document.getElementById('reponseMultiplicationInput').value = '';
+    document.getElementById('reponseMultiplicationInput').focus();
+    document.getElementById('feedbackMultiplication').innerHTML = '';
+}
+
+function verifierReponseMultiplication() {
+    const reponseUtilisateur = parseInt(document.getElementById('reponseMultiplicationInput').value);
+    const question = multiplicationQuestions[multiplicationCurrentQuestion];
+    const feedback = document.getElementById('feedbackMultiplication');
+    
+    if (isNaN(reponseUtilisateur)) {
+        alert('Entre un nombre !');
+        return;
+    }
+    
+    if (reponseUtilisateur === question.reponse) {
+        multiplicationScore++;
+        feedback.innerHTML = `
+            <div class="feedback-correct">
+                <i class="fas fa-check-circle"></i>
+                <p>Aram dit : "BRAVO ! ${question.num1} × ${question.num2} = ${question.reponse} !" 🎉</p>
+            </div>
+        `;
+    } else {
+        feedback.innerHTML = `
+            <div class="feedback-incorrect">
+                <i class="fas fa-times-circle"></i>
+                <p>Aram dit : "Non ! ${question.num1} × ${question.num2} = ${question.reponse}. Continue !" 💪</p>
+            </div>
+        `;
+    }
+    
+    document.getElementById('scoreMultiplication').textContent = multiplicationScore;
+    
+    multiplicationCurrentQuestion++;
+    
+    if (multiplicationCurrentQuestion < multiplicationQuestions.length) {
+        setTimeout(() => {
+            afficherQuestionMultiplication();
+        }, 1500);
+    } else {
+        setTimeout(() => {
+            terminerJeuMultiplication();
+        }, 1500);
+    }
+}
+
+function terminerJeuMultiplication() {
+    clearInterval(multiplicationInterval);
+    
+    const elapsed = Math.floor((Date.now() - multiplicationStartTime) / 1000);
+    const minutes = Math.floor(elapsed / 60);
+    const seconds = elapsed % 60;
+    
+    let niveau = '';
+    let emoji = '';
+    
+    if (multiplicationScore === 10) {
+        niveau = 'PARFAIT ! 🏆';
+        emoji = '🌟🌟🌟';
+    } else if (multiplicationScore >= 8) {
+        niveau = 'EXCELLENT ! 🥇';
+        emoji = '🌟🌟';
+    } else if (multiplicationScore >= 6) {
+        niveau = 'TRÈS BIEN ! 🥈';
+        emoji = '🌟';
+    } else {
+        niveau = 'CONTINUE ! 💪';
+        emoji = '📚';
+    }
+    
+    document.getElementById('interfaceJeuMultiplication').style.display = 'none';
+    document.getElementById('resultatMultiplication').style.display = 'block';
+    document.getElementById('titreResultatMultiplication').textContent = niveau;
+    document.getElementById('messageResultatMultiplication').innerHTML = `
+        ${emoji}<br>
+        Score : ${multiplicationScore}/10<br>
+        Temps : ${minutes}:${seconds.toString().padStart(2, '0')}<br>
+        Aram dit : "Bravo pour ton effort ! Continue à t'entraîner !" 🎉
+    `;
+}
+
+function recommencerJeuMultiplication() {
+    document.getElementById('selectionTableMultiplication').style.display = 'block';
+    document.getElementById('interfaceJeuMultiplication').style.display = 'none';
+    document.getElementById('resultatMultiplication').style.display = 'none';
+    document.getElementById('tableMultiplicationSelect').value = '';
+    if (multiplicationInterval) clearInterval(multiplicationInterval);
+}
+
+document.getElementById('reponseMultiplicationInput')?.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        verifierReponseMultiplication();
+    }
+});
+</script>
+{% elif exercice.id == 'jeu_pas_touche' %}
+<script>
+const gameDataPasTouche = [
+    {
+        title: "TACHE BLEUE",
+        words: ["chez", "assez", "beaucoup", "tout à coup", "trop", "déjà", "là-bas", "d'abord", "tard", "quand"],
+        color: "#4169E1"
+    },
+    {
+        title: "TACHE VERTE", 
+        words: ["dedans", "dehors", "dessous", "dessus", "ailleurs", "alors", "longtemps", "moins", "sans", "toujours"],
+        color: "#32CD32"
+    },
+    {
+        title: "TACHE ORANGE",
+        words: ["avant", "autant", "pendant", "souvent", "vraiment", "seulement"],
+        color: "#FF8C00"
+    },
+    {
+        title: "TACHE ROSE",
+        words: ["demain", "maintenant", "soudain", "puis", "depuis", "autrefois", "parfois", "quelques fois", "mais", "jamais"],
+        color: "#FF69B4"
+    },
+    {
+        title: "TACHE MARRON",
+        words: ["pour", "pourquoi", "pourtant", "combien", "comment", "comme"],
+        color: "#8B4513"
+    },
+    {
+        title: "TACHE VIOLETTE",
+        words: ["sur", "surtout", "autour", "aujourd'hui", "plus", "plusieurs", "encore", "enfin", "ensuite"],
+        color: "#8A2BE2"
+    },
+    {
+        title: "TACHE ROUGE",
+        words: ["avec", "cela", "debout", "derrière", "hier", "ici", "loin", "même", "mieux", "personne", "un peu de", "peut-être"],
+        color: "#DC143C"
+    },
+    {
+        title: "TACHE JAUNE",
+        words: ["tôt", "bien", "bientôt", "aussi", "aussitôt", "plutôt", "après", "très", "près de", "presque", "parce que", "dès que"],
+        color: "#FFD700"
+    }
+];
+
+function createGameCardPasTouche(data) {
+    const card = document.createElement('div');
+    card.className = 'game-card-pas-touche';
+    
+    let wordSections = '';
+    data.words.forEach(word => {
+        wordSections += `
+            <div class="word-pas-touche">
+                <span>${word}</span>
+                <div class="circles-pas-touche">
+                    ${Array.from({length: 5}, () => 
+                        `<div class="circle-pas-touche" onclick="toggleCirclePasTouche(this)"></div>`
+                    ).join('')}
+                </div>
+            </div>
+        `;
+    });
+
+    card.innerHTML = `
+        <div class="card-header-pas-touche">
+            ${data.title}
+            <div class="stars-pas-touche">⭐⭐⭐</div>
+        </div>
+        <div class="word-grid-pas-touche">
+            ${wordSections}
+        </div>
+        <div class="color-dot-pas-touche" style="background-color: ${data.color}"></div>
+    `;
+
+    return card;
+}
+
+function toggleCirclePasTouche(circle) {
+    circle.classList.toggle('filled');
+    
+    circle.style.transform = 'scale(1.2)';
+    setTimeout(() => {
+        circle.style.transform = 'scale(1)';
+    }, 150);
+}
+
+function initializeGamePasTouche() {
+    const gameGrid = document.getElementById('gameGridPasTouche');
+    if (!gameGrid) return;
+    
+    gameGrid.innerHTML = '';
+    gameDataPasTouche.forEach((data, index) => {
+        const card = createGameCardPasTouche(data);
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        gameGrid.appendChild(card);
+        
+        setTimeout(() => {
+            card.style.transition = 'all 0.6s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, index * 100);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    if (document.getElementById('gameGridPasTouche')) {
+        initializeGamePasTouche();
+    }
+});
+</script>
+{% elif exercice.id == 'jeu_chrono_poeme' %}
+<script>
+let chronoIntervalPoeme = null;
+let tempsChronoPoeme = 0;
+let chronoActifPoeme = false;
+
+function demarrerChronoPoeme() {
+    if (!chronoActifPoeme) {
+        chronoActifPoeme = true;
+        tempsChronoPoeme = 0;
+        
+        document.getElementById('btnDemarrerPoeme').disabled = true;
+        document.getElementById('btnArreterPoeme').disabled = false;
+        document.getElementById('timerStatusPoeme').textContent = 'Récite le poème !';
+        
+        chronoIntervalPoeme = setInterval(function() {
+            tempsChronoPoeme++;
+            afficherTempsPoeme();
+        }, 100);
+    }
+}
+
+function arreterChronoPoeme() {
+    if (chronoActifPoeme) {
+        chronoActifPoeme = false;
+        clearInterval(chronoIntervalPoeme);
+        
+        document.getElementById('btnDemarrerPoeme').disabled = false;
+        document.getElementById('btnArreterPoeme').disabled = true;
+        document.getElementById('timerStatusPoeme').textContent = 'Temps arrêté !';
+        
+        afficherResultatsPoeme();
+    }
+}
+
+function resetChronoPoeme() {
+    chronoActifPoeme = false;
+    clearInterval(chronoIntervalPoeme);
+    tempsChronoPoeme = 0;
+    
+    document.getElementById('btnDemarrerPoeme').disabled = false;
+    document.getElementById('btnArreterPoeme').disabled = true;
+    document.getElementById('timerStatusPoeme').textContent = 'Prêt à commencer !';
+    document.getElementById('chronoTimerPoeme').textContent = '00:00.0';
+    document.getElementById('chronoResultsPoeme').style.display = 'none';
+}
+
+function afficherTempsPoeme() {
+    const minutes = Math.floor(tempsChronoPoeme / 600);
+    const secondes = Math.floor((tempsChronoPoeme % 600) / 10);
+    const centiemes = tempsChronoPoeme % 10;
+    
+    const tempsFormate = `${minutes.toString().padStart(2, '0')}:${secondes.toString().padStart(2, '0')}.${centiemes}`;
+    document.getElementById('chronoTimerPoeme').textContent = tempsFormate;
+}
+
+function afficherResultatsPoeme() {
+    const tempsEnSecondes = tempsChronoPoeme / 10;
+    const minutes = Math.floor(tempsEnSecondes / 60);
+    const secondes = Math.floor((tempsEnSecondes % 60));
+    const centiemes = Math.floor((tempsEnSecondes % 1) * 10);
+    
+    const tempsFormate = `${minutes.toString().padStart(2, '0')}:${secondes.toString().padStart(2, '0')}.${centiemes}`;
+    document.getElementById('tempsFinalPoeme').textContent = tempsFormate;
+    
+    let niveau = '';
+    let message = '';
+    
+    if (tempsEnSecondes < 15) {
+        niveau = 'CHAMPION ! 🏆';
+        message = 'Aram dit : "INCROYABLE ! Tu récites super vite ! Tu es un champion ! 🌟🌟🌟"';
+    } else if (tempsEnSecondes < 25) {
+        niveau = 'EXCELLENT ! 🥇';
+        message = 'Aram dit : "EXCELLENT ! Tu récites très bien le poème ! 🌟🌟"';
+    } else if (tempsEnSecondes < 35) {
+        niveau = 'TRÈS BIEN ! 🥈';
+        message = 'Aram dit : "TRÈS BIEN ! Continue à t\'entraîner pour être encore plus rapide ! 🌟"';
+    } else {
+        niveau = 'BIEN ! 🥉';
+        message = 'Aram dit : "BIEN ! Continue à t\'entraîner, tu vas progresser ! 💪"';
+    }
+    
+    document.getElementById('niveauFinalPoeme').textContent = niveau;
+    document.getElementById('messageChronoPoeme').textContent = message;
+    document.getElementById('chronoResultsPoeme').style.display = 'block';
+}
+</script>
+{% endif %}
+

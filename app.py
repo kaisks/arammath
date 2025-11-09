@@ -41,6 +41,17 @@ db = mongo.db
 # Importer les modèles
 from models import Parent, Enfant, Session, ContenuSession, Lecon
 
+# Importer la bibliothèque d'exercices
+from exercices_library import (
+    EXERCICES_BIBLIOTHEQUE,
+    get_exercices_by_matiere,
+    get_exercices_by_categorie,
+    get_exercice_by_id,
+    get_exercices_by_niveau,
+    get_all_exercices,
+    get_exercices_for_session
+)
+
 # Importer les guard rails pour le chatbot
 try:
     from chatbot_guardrails import (
@@ -434,38 +445,173 @@ if ANTHROPIC_AVAILABLE and os.getenv('ANTHROPIC_API_KEY'):
 
 @app.route('/')
 def index():
-    """Page d'accueil"""
-    return render_template('index.html')
+    """Page d'accueil avec architecture de cartes"""
+    # Récupérer toutes les leçons depuis MongoDB
+    lecons_francais = list(db.lecons.find({'matiere': 'Français', 'active': True}).sort('numero', 1))
+    lecons_anglais = list(db.lecons.find({'matiere': 'Anglais', 'active': True}).sort('numero', 1))
+    
+    # Récupérer tous les exercices depuis la bibliothèque
+    exercices_math = get_exercices_by_matiere('Math')
+    exercices_francais = get_exercices_by_matiere('Français')
+    exercices_anglais = get_exercices_by_matiere('Anglais')
+    
+    # Organiser par catégories
+    lecons_math = get_exercices_by_categorie('Math', 'lecons')
+    methodes_math = get_exercices_by_categorie('Math', 'methodes')
+    jeux_math = get_exercices_by_categorie('Math', 'jeux')
+    lecons_fr = get_exercices_by_categorie('Français', 'lecons')
+    jeux_francais = get_exercices_by_categorie('Français', 'jeux')
+    lecons_ang = get_exercices_by_categorie('Anglais', 'lecons')
+    
+    # Convertir en JSON
+    lecons_francais_json = convert_objectid_to_str(lecons_francais)
+    lecons_anglais_json = convert_objectid_to_str(lecons_anglais)
+    
+    # Récupérer les sessions si l'utilisateur est connecté
+    sessions_actives = []
+    if flask_session.get('parent_id'):
+        parent_id = flask_session.get('parent_id')
+        enfants = list(db.enfants.find({'parent_id': parent_id}))
+        enfants_ids = [str(e['_id']) for e in enfants]
+        
+        sessions_actives = list(db.sessions.find({
+            'enfant_id': {'$in': enfants_ids},
+            'statut': {'$in': ['planifiee', 'en_cours']}
+        }).sort('date_creation', -1).limit(5))
+        sessions_actives = convert_objectid_to_str(sessions_actives)
+    
+    return render_template('index_cartes.html',
+                         lecons_francais=lecons_francais_json,
+                         lecons_anglais=lecons_anglais_json,
+                         lecons_math=[ex.to_json() for ex in lecons_math],
+                         methodes_math=[ex.to_json() for ex in methodes_math],
+                         jeux_math=[ex.to_json() for ex in jeux_math],
+                         lecons_fr=[ex.to_json() for ex in lecons_fr],
+                         jeux_francais=[ex.to_json() for ex in jeux_francais],
+                         lecons_ang=[ex.to_json() for ex in lecons_ang],
+                         sessions_actives=sessions_actives,
+                         parent_id=flask_session.get('parent_id'))
 
 @app.route('/presentation')
 def presentation():
     """Page de présentation d'Aram"""
     return render_template('presentation.html')
 
-@app.route('/methodes')
-def methodes():
-    """Page des méthodes d'addition"""
-    return render_template('methodes.html')
-
-@app.route('/jeu')
-def jeu():
-    """Page du jeu avec Aram"""
-    return render_template('jeu.html')
+@app.route('/confident')
+def confident():
+    """Page quotidien - anciens contenus"""
+    # Récupérer tous les anciens contenus
+    exercices_math_objects = get_exercices_by_matiere('Math')
+    methodes_objects = get_exercices_by_categorie('Math', 'methodes')
+    jeux_math_objects = get_exercices_by_categorie('Math', 'jeux')
+    
+    exercices_francais_objects = get_exercices_by_matiere('Français')
+    lecons_fr_objects = get_exercices_by_categorie('Français', 'lecons')
+    jeux_fr_objects = get_exercices_by_categorie('Français', 'jeux')
+    
+    exercices_anglais_objects = get_exercices_by_matiere('Anglais')
+    lecons_ang_objects = get_exercices_by_categorie('Anglais', 'lecons')
+    
+    # Convertir en dictionnaires pour le template
+    exercices_math = [ex.to_json() for ex in exercices_math_objects]
+    methodes = [ex.to_json() for ex in methodes_objects]
+    jeux_math = [ex.to_json() for ex in jeux_math_objects]
+    
+    exercices_francais = [ex.to_json() for ex in exercices_francais_objects]
+    lecons_fr = [ex.to_json() for ex in lecons_fr_objects]
+    jeux_francais = [ex.to_json() for ex in jeux_fr_objects]
+    
+    exercices_anglais = [ex.to_json() for ex in exercices_anglais_objects]
+    lecons_ang = [ex.to_json() for ex in lecons_ang_objects]
+    
+    # Récupérer aussi les leçons depuis MongoDB
+    lecons_francais_db = list(db.lecons.find({'matiere': 'Français', 'active': True}).sort('numero', 1))
+    lecons_anglais_db = list(db.lecons.find({'matiere': 'Anglais', 'active': True}).sort('numero', 1))
+    lecons_francais_db = convert_objectid_to_str(lecons_francais_db)
+    lecons_anglais_db = convert_objectid_to_str(lecons_anglais_db)
+    
+    return render_template('confident.html',
+                         exercices_math=exercices_math,
+                         methodes=methodes,
+                         jeux_math=jeux_math,
+                         exercices_francais=exercices_francais,
+                         lecons_fr=lecons_fr,
+                         jeux_francais=jeux_francais,
+                         lecons_francais_db=lecons_francais_db,
+                         exercices_anglais=exercices_anglais,
+                         lecons_ang=lecons_ang,
+                         lecons_anglais_db=lecons_anglais_db)
 
 @app.route('/devoirs')
 def devoirs():
     """Page des devoirs du jour"""
     return render_template('devoirs.html')
 
+@app.route('/methodes')
+def methodes():
+    """Page des méthodes d'addition (ancien contenu)"""
+    # Récupérer les exercices mathématiques depuis la bibliothèque (objets Exercice)
+    exercices_math_objects = get_exercices_by_matiere('Math')
+    methodes_objects = get_exercices_by_categorie('Math', 'methodes')
+    jeux_objects = get_exercices_by_categorie('Math', 'jeux')
+    
+    # Convertir en dictionnaires pour le template
+    exercices_math = [ex.to_json() for ex in exercices_math_objects]
+    methodes = [ex.to_json() for ex in methodes_objects]
+    jeux = [ex.to_json() for ex in jeux_objects]
+    
+    return render_template('methodes.html',
+                         exercices_math=exercices_math,
+                         methodes=methodes,
+                         jeux=jeux)
+
 @app.route('/francais')
 def francais():
-    """Page des méthodes de français"""
-    return render_template('francais.html')
+    """Page des méthodes de français (ancien contenu)"""
+    # Récupérer les exercices français depuis la bibliothèque (objets Exercice)
+    exercices_francais_objects = get_exercices_by_matiere('Français')
+    lecons_objects = get_exercices_by_categorie('Français', 'lecons')
+    jeux_objects = get_exercices_by_categorie('Français', 'jeux')
+    
+    # Convertir en dictionnaires pour le template
+    exercices_francais = [ex.to_json() for ex in exercices_francais_objects]
+    lecons = [ex.to_json() for ex in lecons_objects]
+    jeux = [ex.to_json() for ex in jeux_objects]
+    
+    # Récupérer aussi les leçons depuis MongoDB
+    lecons_db = list(db.lecons.find({'matiere': 'Français', 'active': True}).sort('numero', 1))
+    lecons_db = convert_objectid_to_str(lecons_db)
+    
+    return render_template('francais.html',
+                         exercices_francais=exercices_francais,
+                         lecons=lecons,
+                         jeux=jeux,
+                         lecons_db=lecons_db)
 
 @app.route('/anglais')
 def anglais():
-    """Page des méthodes d'anglais"""
-    return render_template('anglais.html')
+    """Page des méthodes d'anglais (ancien contenu)"""
+    # Récupérer les exercices anglais depuis la bibliothèque (objets Exercice)
+    exercices_anglais_objects = get_exercices_by_matiere('Anglais')
+    lecons_objects = get_exercices_by_categorie('Anglais', 'lecons')
+    
+    # Convertir en dictionnaires pour le template
+    exercices_anglais = [ex.to_json() for ex in exercices_anglais_objects]
+    lecons = [ex.to_json() for ex in lecons_objects]
+    
+    # Récupérer aussi les leçons depuis MongoDB
+    lecons_db = list(db.lecons.find({'matiere': 'Anglais', 'active': True}).sort('numero', 1))
+    lecons_db = convert_objectid_to_str(lecons_db)
+    
+    return render_template('anglais.html',
+                         exercices_anglais=exercices_anglais,
+                         lecons=lecons,
+                         lecons_db=lecons_db)
+
+@app.route('/jeu')
+def jeu():
+    """Page du jeu avec Aram (ancien contenu)"""
+    return render_template('jeu.html')
 
 @app.route('/chat')
 def chat():
@@ -489,11 +635,15 @@ def api_methode(methode_id):
         nombre = random.randint(12, 45)
         result = aram.methode_des_doubles(nombre)
     elif methode_id == 7:
-        # Moitié - générer un nombre pair aléatoire
-        nombre = random.choice([20, 24, 30, 36, 40, 48, 50, 60])
+        # Moitié - utiliser le nombre a de l'exercice (qui devrait être pair)
+        # Si a n'est pas pair, on génère un nombre pair
+        nombre = a if (a % 2 == 0 and a > 0) else random.choice([20, 24, 30, 36, 40, 48, 50, 54, 60])
         moitie = nombre // 2
         dizaines = (nombre // 10) * 10
         unites = nombre % 10
+        moitie_dizaines = dizaines // 2
+        moitie_unites = unites // 2
+        
         result = {
             'methode': 'Moitié',
             'message_aram': f'Je vais te montrer comment trouver la moitié de {nombre} ! ✂️',
@@ -503,10 +653,11 @@ def api_methode(methode_id):
                 f'Étape 1 : Je décompose {nombre} en deux parties plus faciles',
                 f'{nombre} = {dizaines} + {unites}',
                 f'Étape 2 : Je calcule la moitié de chaque partie',
-                f'Moitié de {dizaines} = {dizaines // 2}',
-                f'Moitié de {unites} = {unites // 2}',
+                f'Moitié de {dizaines} = {moitie_dizaines}',
+                f'Moitié de {unites} = {moitie_unites}',
                 f'Étape 3 : J\'additionne les deux moitiés',
-                f'{dizaines // 2} + {unites // 2} = {moitie}'
+                f'{moitie_dizaines} + {moitie_unites} = {moitie}',
+                f'Donc la moitié de {nombre} = {moitie} ✓'
             ]
         }
     else:
@@ -605,6 +756,32 @@ def api_methode_exercice():
     elif methode_id == 6:
         # Pour la méthode des doubles, on utilise le nombre a comme base
         result = aram.methode_des_doubles(a)
+    elif methode_id == 7:
+        # Moitié - utiliser le nombre a de l'exercice (qui devrait être pair)
+        # Si a n'est pas pair, on génère un nombre pair
+        nombre = a if (a % 2 == 0 and a > 0) else random.choice([20, 24, 30, 36, 40, 48, 50, 54, 60])
+        moitie = nombre // 2
+        dizaines = (nombre // 10) * 10
+        unites = nombre % 10
+        moitie_dizaines = dizaines // 2
+        moitie_unites = unites // 2
+        
+        result = {
+            'methode': 'Moitié',
+            'message_aram': f'Je vais te montrer comment trouver la moitié de {nombre} ! ✂️',
+            'calcul': f'Moitié de {nombre} = ?',
+            'resultat': moitie,
+            'etapes': [
+                f'Étape 1 : Je décompose {nombre} en deux parties plus faciles',
+                f'{nombre} = {dizaines} + {unites}',
+                f'Étape 2 : Je calcule la moitié de chaque partie',
+                f'Moitié de {dizaines} = {moitie_dizaines}',
+                f'Moitié de {unites} = {moitie_unites}',
+                f'Étape 3 : J\'additionne les deux moitiés',
+                f'{moitie_dizaines} + {moitie_unites} = {moitie}',
+                f'Donc la moitié de {nombre} = {moitie} ✓'
+            ]
+        }
     else:
         return jsonify({'error': 'Méthode non trouvée'}), 404
     
@@ -1023,30 +1200,38 @@ def session_create():
         description = request.form.get('description')
         matiere = request.form.get('matiere')
         nombre_exercices = int(request.form.get('nombre_exercices', 5))
-        lecon_id = request.form.get('lecon_id')  # Récupérer la leçon sélectionnée
+        duree_minutes = int(request.form.get('duree_minutes', 30))
+        niveau = request.form.get('niveau')
         
-        # Construire le contenu des exercices
+        # Récupérer les exercices sélectionnés
+        exercices_selectionnes = request.form.getlist('exercices[]')
+        
+        if not exercices_selectionnes:
+            flash('Veuillez sélectionner au moins un exercice.', 'danger')
+            return redirect(url_for('session_create'))
+        
+        # Construire le contenu des exercices avec les rubriques sélectionnées
         contenu_data = {
-            'type': 'math_addition' if matiere == 'Math' else 'francais' if matiere == 'Français' else 'anglais',
-            'niveau': request.form.get('niveau'),
-            'nombre': nombre_exercices
+            'type': 'parcours_personnalise',
+            'matiere': matiere,
+            'niveau': niveau,
+            'nombre_exercices_par_rubrique': nombre_exercices,
+            'duree_minutes': duree_minutes,
+            'exercices': exercices_selectionnes,
+            'rubriques': {}
         }
         
-        # Si une leçon est sélectionnée, l'ajouter
-        if lecon_id:
-            try:
-                lecon_data = db.lecons.find_one({'_id': ObjectId(lecon_id)})
-                if lecon_data:
-                    contenu_data['lecon_id'] = lecon_id
-                    contenu_data['lecon_numero'] = lecon_data.get('numero')
-                    contenu_data['lecon_titre'] = lecon_data.get('titre')
-            except:
-                pass  # Si l'ObjectId est invalide, on ignore
+        # Organiser les exercices par rubrique
+        for exercice in exercices_selectionnes:
+            rubrique = 'methodes' if 'methode' in exercice else 'jeux' if 'jeu' in exercice else 'lecons'
+            if rubrique not in contenu_data['rubriques']:
+                contenu_data['rubriques'][rubrique] = []
+            contenu_data['rubriques'][rubrique].append(exercice)
         
         contenu_exercices = json.dumps(contenu_data)
         
         session = Session(enfant_id, parent_id, titre, description, matiere, 
-                         contenu_exercices, nombre_exercices)
+                         contenu_exercices, nombre_exercices, duree_estimee=None, duree_minutes=duree_minutes)
         result = db.sessions.insert_one(session.to_dict())
         
         if result.inserted_id:
@@ -1060,15 +1245,28 @@ def session_create():
     matieres = ['Math', 'Français', 'Anglais']
     niveaux = ['CP', 'CE1', 'CE2', 'CM1', 'CM2']
     
-    # Récupérer les leçons disponibles
+    # Récupérer les leçons disponibles depuis MongoDB
     lecons = list(db.lecons.find({'active': True}).sort('numero', 1))
     lecons = convert_objectid_to_str(lecons)
+    
+    # Récupérer les exercices disponibles depuis la bibliothèque (objets Exercice)
+    exercices_math_objects = get_exercices_by_matiere('Math')
+    exercices_francais_objects = get_exercices_by_matiere('Français')
+    exercices_anglais_objects = get_exercices_by_matiere('Anglais')
+    
+    # Convertir en dictionnaires pour le template
+    exercices_math = [ex.to_json() for ex in exercices_math_objects]
+    exercices_francais = [ex.to_json() for ex in exercices_francais_objects]
+    exercices_anglais = [ex.to_json() for ex in exercices_anglais_objects]
     
     return render_template('session_create.html', 
                          enfants=enfants, 
                          matieres=matieres, 
                          niveaux=niveaux,
-                         lecons=lecons)
+                         lecons=lecons,
+                         exercices_math=exercices_math,
+                         exercices_francais=exercices_francais,
+                         exercices_anglais=exercices_anglais)
 
 def convert_objectid_to_str(obj):
     """Convertit les ObjectId en string pour la sérialisation JSON"""
@@ -1085,6 +1283,804 @@ def convert_objectid_to_str(obj):
     elif hasattr(obj, '__class__') and obj.__class__.__name__ == 'ObjectId':
         return str(obj)
     return obj
+
+@app.route('/sessions/enfant/<enfant_id>')
+def sessions_enfant(enfant_id):
+    """Page des sessions pour un enfant"""
+    # Vérifier que l'enfant existe
+    enfant = db.enfants.find_one({'_id': ObjectId(enfant_id)})
+    if not enfant:
+        flash('Enfant non trouvé.', 'danger')
+        return redirect(url_for('index'))
+    
+    # Récupérer les sessions de l'enfant
+    sessions_planifiees = list(db.sessions.find({
+        'enfant_id': enfant_id,
+        'statut': 'planifiee'
+    }).sort('date_creation', -1))
+    
+    sessions_en_cours = list(db.sessions.find({
+        'enfant_id': enfant_id,
+        'statut': 'en_cours'
+    }).sort('date_debut', -1))
+    
+    sessions_terminees = list(db.sessions.find({
+        'enfant_id': enfant_id,
+        'statut': 'terminee'
+    }).sort('date_fin', -1).limit(10))
+    
+    # Convertir les ObjectId en string
+    sessions_planifiees = convert_objectid_to_str(sessions_planifiees)
+    sessions_en_cours = convert_objectid_to_str(sessions_en_cours)
+    sessions_terminees = convert_objectid_to_str(sessions_terminees)
+    
+    # Vérifier si l'utilisateur est le parent de l'enfant
+    parent_id = flask_session.get('parent_id')
+    is_parent = False
+    if parent_id and enfant.get('parent_id') == parent_id:
+        is_parent = True
+    
+    return render_template('sessions_enfant.html',
+                         enfant=convert_objectid_to_str(enfant),
+                         sessions_planifiees=sessions_planifiees,
+                         sessions_en_cours=sessions_en_cours,
+                         sessions_terminees=sessions_terminees,
+                         is_parent=is_parent,
+                         parent_id=parent_id)
+
+@app.route('/sessions/<session_id>/start', methods=['POST'])
+def session_start(session_id):
+    """Démarrer une session"""
+    try:
+        session_data = db.sessions.find_one({'_id': ObjectId(session_id)})
+        if not session_data:
+            return jsonify({'error': 'Session non trouvée'}), 404
+        
+        # Mettre à jour le statut
+        db.sessions.update_one(
+            {'_id': ObjectId(session_id)},
+            {
+                '$set': {
+                    'statut': 'en_cours',
+                    'date_debut': datetime.utcnow()
+                }
+            }
+        )
+        
+        return jsonify({'success': True, 'redirect': f'/sessions/{session_id}/play'})
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/sessions/<session_id>/play')
+def session_play(session_id):
+    """Page de jeu de la session"""
+    try:
+        session_data = db.sessions.find_one({'_id': ObjectId(session_id)})
+        if not session_data:
+            flash('Session non trouvée.', 'danger')
+            return redirect(url_for('index'))
+        
+        session = Session.from_dict(session_data)
+        
+        # Si la session n'est pas encore démarrée, la démarrer
+        if session.statut == 'planifiee':
+            db.sessions.update_one(
+                {'_id': ObjectId(session_id)},
+                {
+                    '$set': {
+                        'statut': 'en_cours',
+                        'date_debut': datetime.utcnow()
+                    }
+                }
+            )
+            session.statut = 'en_cours'
+            session.date_debut = datetime.utcnow()
+        
+        # Charger le contenu des exercices
+        contenu_data = json.loads(session.contenu_exercices) if isinstance(session.contenu_exercices, str) else session.contenu_exercices
+        
+        # Debug: afficher le contenu des exercices
+        exercices_ids = contenu_data.get('exercices', [])
+        print(f"🔍 IDs des exercices dans la session: {exercices_ids}")
+        
+        # Récupérer les détails des exercices depuis la bibliothèque
+        exercices_objects = get_exercices_for_session(exercices_ids)
+        print(f"🔍 Exercices récupérés: {len(exercices_objects)} sur {len(exercices_ids)}")
+        
+        # Convertir en dictionnaires pour le template
+        exercices_details = [ex.to_json() for ex in exercices_objects if ex]
+        print(f"🔍 Détails des exercices: {[ex.get('id') for ex in exercices_details]}")
+        
+        return render_template('session_play.html',
+                             session=convert_objectid_to_str(session.to_dict()),
+                             contenu_data=contenu_data,
+                             exercices_details=exercices_details)
+    except Exception as e:
+        flash(f'Erreur : {str(e)}', 'danger')
+        return redirect(url_for('index'))
+
+@app.route('/api/sessions/<session_id>/complete', methods=['POST'])
+def session_complete(session_id):
+    """Terminer une session"""
+    try:
+        data = request.get_json()
+        score = data.get('score', 0)
+        score_max = data.get('score_max', 0)
+        exercices_completes = data.get('exercices_completes', 0)
+        
+        # Mettre à jour la session
+        db.sessions.update_one(
+            {'_id': ObjectId(session_id)},
+            {
+                '$set': {
+                    'statut': 'terminee',
+                    'score': score,
+                    'score_max': score_max,
+                    'date_fin': datetime.utcnow()
+                }
+            }
+        )
+        
+        return jsonify({'success': True, 'message': 'Session terminée avec succès'})
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/sessions/<session_id>/delete', methods=['POST'])
+@login_required
+def session_delete(session_id):
+    """Supprimer une session (parent uniquement)"""
+    try:
+        parent_id = flask_session.get('parent_id')
+        if not parent_id:
+            flash('Vous devez être connecté en tant que parent.', 'danger')
+            return redirect(url_for('login'))
+        
+        # Vérifier que la session existe et appartient au parent
+        session_data = db.sessions.find_one({'_id': ObjectId(session_id)})
+        if not session_data:
+            flash('Session non trouvée.', 'danger')
+            return redirect(url_for('dashboard_parent'))
+        
+        if session_data.get('parent_id') != parent_id:
+            flash('Vous n\'avez pas le droit de supprimer cette session.', 'danger')
+            return redirect(url_for('dashboard_parent'))
+        
+        # Supprimer la session
+        db.sessions.delete_one({'_id': ObjectId(session_id)})
+        
+        flash('Session supprimée avec succès.', 'success')
+        return redirect(request.referrer or url_for('dashboard_parent'))
+    except Exception as e:
+        flash(f'Erreur lors de la suppression : {str(e)}', 'danger')
+        return redirect(request.referrer or url_for('dashboard_parent'))
+
+@app.route('/sessions/<session_id>/finalize', methods=['POST'])
+@login_required
+def session_finalize(session_id):
+    """Finaliser une session (marquer comme terminée) - parent uniquement"""
+    try:
+        parent_id = flask_session.get('parent_id')
+        if not parent_id:
+            flash('Vous devez être connecté en tant que parent.', 'danger')
+            return redirect(url_for('login'))
+        
+        # Vérifier que la session existe et appartient au parent
+        session_data = db.sessions.find_one({'_id': ObjectId(session_id)})
+        if not session_data:
+            flash('Session non trouvée.', 'danger')
+            return redirect(url_for('dashboard_parent'))
+        
+        if session_data.get('parent_id') != parent_id:
+            flash('Vous n\'avez pas le droit de finaliser cette session.', 'danger')
+            return redirect(url_for('dashboard_parent'))
+        
+        # Finaliser la session
+        db.sessions.update_one(
+            {'_id': ObjectId(session_id)},
+            {
+                '$set': {
+                    'statut': 'terminee',
+                    'date_fin': datetime.utcnow()
+                }
+            }
+        )
+        
+        flash('Parcours finalisé avec succès.', 'success')
+        return redirect(request.referrer or url_for('dashboard_parent'))
+    except Exception as e:
+        flash(f'Erreur lors de la finalisation : {str(e)}', 'danger')
+        return redirect(request.referrer or url_for('dashboard_parent'))
+
+@app.route('/api/exercices')
+def api_exercices():
+    """API pour récupérer tous les exercices disponibles"""
+    matiere = request.args.get('matiere', None)
+    categorie = request.args.get('categorie', None)
+    niveau = request.args.get('niveau', None)
+    
+    exercices = get_all_exercices()
+    
+    if matiere:
+        exercices = [ex for ex in exercices if ex.matiere == matiere]
+    
+    if categorie:
+        exercices = [ex for ex in exercices if ex.categorie == categorie]
+    
+    if niveau:
+        exercices = [ex for ex in exercices if ex.est_compatible_niveau(niveau)]
+    
+    # Convertir les objets Exercice en dictionnaires pour JSON
+    exercices_dict = [ex.to_json() for ex in exercices]
+    
+    return jsonify({
+        'exercices': exercices_dict,
+        'count': len(exercices_dict)
+    })
+
+@app.route('/api/exercices/<exercice_id>')
+def api_exercice_detail(exercice_id):
+    """API pour récupérer les détails d'un exercice"""
+    exercice = get_exercice_by_id(exercice_id)
+    
+    if not exercice:
+        return jsonify({'error': 'Exercice non trouvé'}), 404
+    
+    return jsonify(exercice.to_json())
+
+@app.route('/api/exercices/matiere/<matiere>')
+def api_exercices_matiere(matiere):
+    """API pour récupérer les exercices d'une matière"""
+    exercices = get_exercices_by_matiere(matiere)
+    
+    # Organiser par catégorie
+    categories = {}
+    exercices_dict = []
+    for ex in exercices:
+        cat = ex.categorie
+        ex_dict = ex.to_json()
+        exercices_dict.append(ex_dict)
+        if cat not in categories:
+            categories[cat] = []
+        categories[cat].append(ex_dict)
+    
+    return jsonify({
+        'matiere': matiere,
+        'exercices': exercices_dict,
+        'par_categorie': categories,
+        'count': len(exercices_dict)
+    })
+
+def generer_contenu_lecon_generique(exercice):
+    """Génère automatiquement le contenu HTML pour une leçon si elle n'est pas dans MongoDB"""
+    # Mapping des leçons connues avec leur contenu généré
+    lecons_generiques = {
+        'lecon_poeme': {
+            'numero': 5,
+            'titre': 'Poème de rentrée',
+            'matiere': 'Français',
+            'niveau': 'CP',
+            'description': 'Leçon sur le poème de rentrée',
+            'generateur': lambda: generer_contenu_poeme_rentree()
+        },
+        'lecon_verbe': {
+            'numero': 8,
+            'titre': 'Le verbe',
+            'matiere': 'Français',
+            'niveau': 'CP',
+            'description': 'Identifier les verbes',
+            'generateur': lambda: generer_contenu_lecon_verbe()
+        },
+        'lecon_present': {
+            'numero': 9,
+            'titre': 'Le présent',
+            'matiere': 'Français',
+            'niveau': 'CE1',
+            'description': 'Conjugaison au présent',
+            'generateur': lambda: generer_contenu_lecon_present()
+        },
+        'lecon_imparfait': {
+            'numero': 11,
+            'titre': 'L\'imparfait',
+            'matiere': 'Français',
+            'niveau': 'CE2',
+            'description': 'Conjugaison à l\'imparfait',
+            'generateur': lambda: generer_contenu_lecon_imparfait()
+        },
+        'lecon_pluriel': {
+            'numero': 25,
+            'titre': 'Le pluriel',
+            'matiere': 'Français',
+            'niveau': 'CE1',
+            'description': 'Formation du pluriel',
+            'generateur': lambda: generer_contenu_lecon_pluriel()
+        },
+        'lecon_anglais_poeme': {
+            'numero': None,
+            'titre': 'Poème anglais',
+            'matiere': 'Anglais',
+            'niveau': 'CE1',
+            'description': 'Apprends un poème en anglais',
+            'generateur': lambda: generer_contenu_lecon_anglais_poeme()
+        },
+        'lecon_anglais_vocabulaire': {
+            'numero': None,
+            'titre': 'Vocabulaire anglais',
+            'matiere': 'Anglais',
+            'niveau': 'CE1',
+            'description': 'Apprends du vocabulaire anglais',
+            'generateur': lambda: generer_contenu_lecon_anglais_vocabulaire()
+        }
+    }
+    
+    # Vérifier si c'est une leçon connue
+    if exercice.id in lecons_generiques:
+        lecon_info = lecons_generiques[exercice.id]
+        contenu_html = lecon_info['generateur']()
+        
+        return {
+            'numero': lecon_info['numero'],
+            'titre': lecon_info['titre'],
+            'matiere': lecon_info['matiere'],
+            'niveau': lecon_info['niveau'],
+            'description': lecon_info['description'],
+            'contenu': contenu_html,
+            'exercices': []
+        }
+    
+    # Si aucune leçon générique n'est trouvée, générer un contenu par défaut basé sur l'exercice
+    return generer_contenu_lecon_par_defaut(exercice)
+
+def generer_contenu_poeme_rentree():
+    """Génère le contenu HTML pour le poème de rentrée"""
+    aram_francais = AramFrancais()
+    poeme_data = aram_francais.poeme_rentree()
+    
+    return f"""
+    <div class="poeme-lecon-content">
+        <h2 style="color: #10b981; text-align: center; margin-bottom: 30px;">
+            🌟 {poeme_data['methode']} 🌟
+        </h2>
+        
+        <div class="poeme-text" style="background: linear-gradient(135deg, #f0fdf4, #dcfce7); padding: 30px; border-radius: 12px; margin-bottom: 30px; border-left: 5px solid #10b981;">
+            <pre style="font-family: 'Open Sans', sans-serif; font-size: 1.2rem; line-height: 1.8; white-space: pre-wrap; margin: 0; color: #065f46;">{poeme_data['resultat']}</pre>
+        </div>
+        
+        <div class="poeme-etapes" style="background: white; padding: 25px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <h3 style="color: #10b981; margin-bottom: 20px;"> 
+                <i class="fas fa-list-ol"></i> Étapes pour réciter le poème :
+            </h3>
+            <ol style="line-height: 2; padding-left: 25px;">
+                {' '.join([f'<li style="margin-bottom: 10px; color: #374151;">{etape}</li>' for etape in poeme_data['etapes']])}
+            </ol>
+        </div>
+        
+        <div class="poeme-message" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 12px; text-align: center;">
+            <p style="margin: 0; font-size: 1.1rem; font-weight: 600;">
+                <i class="fas fa-robot"></i> {poeme_data['message_aram']}
+            </p>
+        </div>
+    </div>
+    """
+
+def generer_contenu_lecon_verbe():
+    """Génère le contenu HTML pour la leçon sur le verbe"""
+    return """
+    <div class="lecon-verbe-content">
+        <h2 style="color: #10b981; text-align: center; margin-bottom: 30px;">
+            🎯 Le Verbe
+        </h2>
+        
+        <div style="background: linear-gradient(135deg, #f0fdf4, #dcfce7); padding: 30px; border-radius: 12px; margin-bottom: 30px; border-left: 5px solid #10b981;">
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #065f46; margin-bottom: 20px;">
+                Le verbe exprime une <strong>action</strong> ou un <strong>état</strong>.
+            </p>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h3 style="color: #10b981; margin-bottom: 15px;">
+                    <i class="fas fa-lightbulb"></i> Exemples :
+                </h3>
+                <ul style="line-height: 2; padding-left: 25px;">
+                    <li><strong>Manger</strong> → action (je mange une pomme)</li>
+                    <li><strong>Courir</strong> → action (il court vite)</li>
+                    <li><strong>Être</strong> → état (je suis content)</li>
+                    <li><strong>Avoir</strong> → état (j'ai un chat)</li>
+                </ul>
+            </div>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px;">
+                <h3 style="color: #10b981; margin-bottom: 15px;">
+                    <i class="fas fa-question-circle"></i> Comment trouver le verbe ?
+                </h3>
+                <p style="line-height: 1.8; color: #374151;">
+                    Pour trouver le verbe dans une phrase, pose-toi la question : <strong>"Qu'est-ce qui se passe ?"</strong> ou <strong>"Que fait-on ?"</strong>
+                </p>
+                <p style="line-height: 1.8; color: #374151; margin-top: 15px;">
+                    <strong>Exemple :</strong> "Lucas mange une pomme."<br>
+                    Que fait Lucas ? Il <strong>mange</strong> → Le verbe est "mange" !
+                </p>
+            </div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 12px; text-align: center;">
+            <p style="margin: 0; font-size: 1.1rem; font-weight: 600;">
+                <i class="fas fa-robot"></i> Aram dit : "Bravo ! Tu comprends maintenant ce qu'est un verbe ! 🎯"
+            </p>
+        </div>
+    </div>
+    """
+
+def generer_contenu_lecon_present():
+    """Génère le contenu HTML pour la leçon sur le présent"""
+    return """
+    <div class="lecon-present-content">
+        <h2 style="color: #10b981; text-align: center; margin-bottom: 30px;">
+            📝 Le Présent
+        </h2>
+        
+        <div style="background: linear-gradient(135deg, #f0fdf4, #dcfce7); padding: 30px; border-radius: 12px; margin-bottom: 30px; border-left: 5px solid #10b981;">
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #065f46; margin-bottom: 20px;">
+                Le présent indique une action qui se passe <strong>maintenant</strong>.
+            </p>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h3 style="color: #10b981; margin-bottom: 15px;">
+                    <i class="fas fa-table"></i> Conjugaison au présent :
+                </h3>
+                <p style="line-height: 1.8; color: #374151; margin-bottom: 15px;">
+                    <strong>Exemple avec le verbe "CHANTER" :</strong>
+                </p>
+                <ul style="line-height: 2; padding-left: 25px;">
+                    <li>Je <strong>chante</strong></li>
+                    <li>Tu <strong>chantes</strong></li>
+                    <li>Il/Elle <strong>chante</strong></li>
+                    <li>Nous <strong>chantons</strong></li>
+                    <li>Vous <strong>chantez</strong></li>
+                    <li>Ils/Elles <strong>chantent</strong></li>
+                </ul>
+            </div>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px;">
+                <h3 style="color: #10b981; margin-bottom: 15px;">
+                    <i class="fas fa-lightbulb"></i> Astuce :
+                </h3>
+                <p style="line-height: 1.8; color: #374151;">
+                    Au présent, on ajoute généralement les terminaisons : <strong>-e, -es, -e, -ons, -ez, -ent</strong>
+                </p>
+            </div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 12px; text-align: center;">
+            <p style="margin: 0; font-size: 1.1rem; font-weight: 600;">
+                <i class="fas fa-robot"></i> Aram dit : "Excellent ! Tu maîtrises le présent ! 📝"
+            </p>
+        </div>
+    </div>
+    """
+
+def generer_contenu_lecon_imparfait():
+    """Génère le contenu HTML pour la leçon sur l'imparfait"""
+    return """
+    <div class="lecon-imparfait-content">
+        <h2 style="color: #10b981; text-align: center; margin-bottom: 30px;">
+            ⏰ L'Imparfait
+        </h2>
+        
+        <div style="background: linear-gradient(135deg, #f0fdf4, #dcfce7); padding: 30px; border-radius: 12px; margin-bottom: 30px; border-left: 5px solid #10b981;">
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #065f46; margin-bottom: 20px;">
+                L'imparfait indique une action qui se passait <strong>dans le passé</strong> et qui durait.
+            </p>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h3 style="color: #10b981; margin-bottom: 15px;">
+                    <i class="fas fa-table"></i> Conjugaison à l'imparfait :
+                </h3>
+                <p style="line-height: 1.8; color: #374151; margin-bottom: 15px;">
+                    <strong>Exemple avec le verbe "CHANTER" :</strong>
+                </p>
+                <ul style="line-height: 2; padding-left: 25px;">
+                    <li>Je <strong>chantais</strong></li>
+                    <li>Tu <strong>chantais</strong></li>
+                    <li>Il/Elle <strong>chantait</strong></li>
+                    <li>Nous <strong>chantions</strong></li>
+                    <li>Vous <strong>chantiez</strong></li>
+                    <li>Ils/Elles <strong>chantaient</strong></li>
+                </ul>
+            </div>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px;">
+                <h3 style="color: #10b981; margin-bottom: 15px;">
+                    <i class="fas fa-lightbulb"></i> Astuce :
+                </h3>
+                <p style="line-height: 1.8; color: #374151;">
+                    À l'imparfait, on utilise le radical du verbe + les terminaisons : <strong>-ais, -ais, -ait, -ions, -iez, -aient</strong>
+                </p>
+            </div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 12px; text-align: center;">
+            <p style="margin: 0; font-size: 1.1rem; font-weight: 600;">
+                <i class="fas fa-robot"></i> Aram dit : "Super ! Tu connais maintenant l'imparfait ! ⏰"
+            </p>
+        </div>
+    </div>
+    """
+
+def generer_contenu_lecon_pluriel():
+    """Génère le contenu HTML pour la leçon sur le pluriel"""
+    return """
+    <div class="lecon-pluriel-content">
+        <h2 style="color: #10b981; text-align: center; margin-bottom: 30px;">
+            📚 Le Pluriel
+        </h2>
+        
+        <div style="background: linear-gradient(135deg, #f0fdf4, #dcfce7); padding: 30px; border-radius: 12px; margin-bottom: 30px; border-left: 5px solid #10b981;">
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #065f46; margin-bottom: 20px;">
+                Le pluriel indique qu'il y a <strong>plusieurs</strong> choses ou personnes.
+            </p>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h3 style="color: #10b981; margin-bottom: 15px;">
+                    <i class="fas fa-list-ol"></i> Règles du pluriel :
+                </h3>
+                <ul style="line-height: 2; padding-left: 25px;">
+                    <li>Généralement, on ajoute un <strong>-s</strong> : chat → <strong>chats</strong></li>
+                    <li>Si le nom se termine par <strong>-s, -x, -z</strong> : pas de changement (un prix → des prix)</li>
+                    <li>Si le nom se termine par <strong>-eau</strong> : on ajoute <strong>-x</strong> (un château → des châteaux)</li>
+                    <li>Si le nom se termine par <strong>-al</strong> : on change en <strong>-aux</strong> (un cheval → des chevaux)</li>
+                </ul>
+            </div>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px;">
+                <h3 style="color: #10b981; margin-bottom: 15px;">
+                    <i class="fas fa-lightbulb"></i> Exemples :
+                </h3>
+                <ul style="line-height: 2; padding-left: 25px;">
+                    <li>un chat → des <strong>chats</strong></li>
+                    <li>une pomme → des <strong>pommes</strong></li>
+                    <li>un château → des <strong>châteaux</strong></li>
+                    <li>un cheval → des <strong>chevaux</strong></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 12px; text-align: center;">
+            <p style="margin: 0; font-size: 1.1rem; font-weight: 600;">
+                <i class="fas fa-robot"></i> Aram dit : "Parfait ! Tu maîtrises le pluriel ! 📚"
+            </p>
+        </div>
+    </div>
+    """
+
+def generer_contenu_lecon_anglais_poeme():
+    """Génère le contenu HTML pour la leçon sur le poème anglais"""
+    return """
+    <div class="lecon-anglais-poeme-content">
+        <h2 style="color: #dc2626; text-align: center; margin-bottom: 30px;">
+            🇬🇧 Learning English
+        </h2>
+        
+        <div style="background: linear-gradient(135deg, #fef2f2, #fee2e2); padding: 30px; border-radius: 12px; margin-bottom: 30px; border-left: 5px solid #dc2626;">
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #991b1b; margin-bottom: 20px;">
+                Apprends l'anglais avec ce magnifique poème !
+            </p>
+            
+            <div style="background: white; padding: 25px; border-radius: 8px; margin-bottom: 20px;">
+                <h3 style="color: #dc2626; margin-bottom: 15px;">
+                    <i class="fas fa-feather-alt"></i> Poème "Learning English" :
+                </h3>
+                <pre style="font-family: 'Open Sans', sans-serif; font-size: 1.1rem; line-height: 1.8; white-space: pre-wrap; margin: 0; color: #374151;">
+Hello, hello, how are you?
+I'm fine, I'm fine, and you?
+Learning English is so fun,
+With words and songs, we're done!
+
+ABC, 123,
+English is for you and me!
+                </pre>
+            </div>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px;">
+                <h3 style="color: #dc2626; margin-bottom: 15px;">
+                    <i class="fas fa-translate"></i> Traduction :
+                </h3>
+                <p style="line-height: 1.8; color: #374151;">
+                    Bonjour, bonjour, comment allez-vous ?<br>
+                    Je vais bien, je vais bien, et vous ?<br>
+                    Apprendre l'anglais est si amusant,<br>
+                    Avec des mots et des chansons, nous avons fini !<br><br>
+                    ABC, 123,<br>
+                    L'anglais est pour toi et moi !
+                </p>
+            </div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 12px; text-align: center;">
+            <p style="margin: 0; font-size: 1.1rem; font-weight: 600;">
+                <i class="fas fa-robot"></i> Aram dit : "Bravo ! Tu apprends l'anglais ! 🇬🇧"
+            </p>
+        </div>
+    </div>
+    """
+
+def generer_contenu_lecon_anglais_vocabulaire():
+    """Génère le contenu HTML pour la leçon sur le vocabulaire anglais"""
+    return """
+    <div class="lecon-anglais-vocabulaire-content">
+        <h2 style="color: #dc2626; text-align: center; margin-bottom: 30px;">
+            📚 Vocabulaire Anglais
+        </h2>
+        
+        <div style="background: linear-gradient(135deg, #fef2f2, #fee2e2); padding: 30px; border-radius: 12px; margin-bottom: 30px; border-left: 5px solid #dc2626;">
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #991b1b; margin-bottom: 20px;">
+                Apprends les mots anglais de base !
+            </p>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h3 style="color: #dc2626; margin-bottom: 15px;">
+                    <i class="fas fa-book"></i> Mots de base :
+                </h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div style="padding: 15px; background: #f9fafb; border-radius: 8px;">
+                        <strong style="color: #dc2626;">Hello</strong> = Bonjour
+                    </div>
+                    <div style="padding: 15px; background: #f9fafb; border-radius: 8px;">
+                        <strong style="color: #dc2626;">Goodbye</strong> = Au revoir
+                    </div>
+                    <div style="padding: 15px; background: #f9fafb; border-radius: 8px;">
+                        <strong style="color: #dc2626;">Please</strong> = S'il te plaît
+                    </div>
+                    <div style="padding: 15px; background: #f9fafb; border-radius: 8px;">
+                        <strong style="color: #dc2626;">Thank you</strong> = Merci
+                    </div>
+                    <div style="padding: 15px; background: #f9fafb; border-radius: 8px;">
+                        <strong style="color: #dc2626;">Yes</strong> = Oui
+                    </div>
+                    <div style="padding: 15px; background: #f9fafb; border-radius: 8px;">
+                        <strong style="color: #dc2626;">No</strong> = Non
+                    </div>
+                    <div style="padding: 15px; background: #f9fafb; border-radius: 8px;">
+                        <strong style="color: #dc2626;">Cat</strong> = Chat
+                    </div>
+                    <div style="padding: 15px; background: #f9fafb; border-radius: 8px;">
+                        <strong style="color: #dc2626;">Dog</strong> = Chien
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px;">
+                <h3 style="color: #dc2626; margin-bottom: 15px;">
+                    <i class="fas fa-lightbulb"></i> Astuce :
+                </h3>
+                <p style="line-height: 1.8; color: #374151;">
+                    Répète les mots à voix haute plusieurs fois pour mieux les mémoriser !
+                </p>
+            </div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 12px; text-align: center;">
+            <p style="margin: 0; font-size: 1.1rem; font-weight: 600;">
+                <i class="fas fa-robot"></i> Aram dit : "Excellent ! Tu apprends le vocabulaire anglais ! 📚"
+            </p>
+        </div>
+    </div>
+    """
+
+def generer_contenu_lecon_par_defaut(exercice):
+    """Génère un contenu par défaut pour une leçon non reconnue"""
+    # Déterminer la couleur selon la matière
+    couleur_matiere = {
+        'Français': '#10b981',
+        'Anglais': '#dc2626',
+        'Math': '#667eea'
+    }.get(exercice.matiere, '#667eea')
+    
+    gradient_matiere = {
+        'Français': 'linear-gradient(135deg, #f0fdf4, #dcfce7)',
+        'Anglais': 'linear-gradient(135deg, #fef2f2, #fee2e2)',
+        'Math': 'linear-gradient(135deg, #eff6ff, #dbeafe)'
+    }.get(exercice.matiere, 'linear-gradient(135deg, #f0fdf4, #dcfce7)')
+    
+    couleur_texte = {
+        'Français': '#065f46',
+        'Anglais': '#991b1b',
+        'Math': '#1e40af'
+    }.get(exercice.matiere, '#065f46')
+    
+    return {
+        'numero': exercice.lecon_numero or 0,
+        'titre': exercice.nom,
+        'matiere': exercice.matiere,
+        'niveau': exercice.niveau[0] if exercice.niveau else 'CP',
+        'description': exercice.description,
+        'contenu': f"""
+        <div class="lecon-default-content">
+            <h2 style="color: {couleur_matiere}; text-align: center; margin-bottom: 30px;">
+                📖 {exercice.nom}
+            </h2>
+            
+            <div style="background: {gradient_matiere}; padding: 30px; border-radius: 12px; margin-bottom: 30px; border-left: 5px solid {couleur_matiere};">
+                <p style="font-size: 1.2rem; line-height: 1.8; color: {couleur_texte}; margin-bottom: 20px;">
+                    {exercice.description}
+                </p>
+                
+                <div style="background: white; padding: 20px; border-radius: 8px;">
+                    <p style="line-height: 1.8; color: #374151;">
+                        Cette leçon est en cours de préparation. Le contenu complet sera bientôt disponible !
+                    </p>
+                </div>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 12px; text-align: center;">
+                <p style="margin: 0; font-size: 1.1rem; font-weight: 600;">
+                    <i class="fas fa-robot"></i> Aram dit : "Je prépare cette leçon pour toi ! 📖"
+                </p>
+            </div>
+        </div>
+        """,
+        'exercices': []
+    }
+
+@app.route('/api/exercice/component/<exercice_id>')
+def api_exercice_component(exercice_id):
+    """API pour récupérer le composant HTML d'un exercice"""
+    exercice = get_exercice_by_id(exercice_id)
+    
+    if not exercice:
+        return jsonify({'error': 'Exercice non trouvé'}), 404
+    
+    # Charger le composant selon le type d'exercice
+    try:
+        if exercice.type == 'methode':
+            # Pour les méthodes mathématiques
+            if exercice.methode_id:
+                return render_template('components/methode_component.html', 
+                                     exercice=exercice.to_json(),
+                                     methode_id=exercice.methode_id)
+            else:
+                # Méthode sans methode_id - retourner un message d'erreur
+                return jsonify({'error': f'Méthode "{exercice.nom}" sans identifiant de méthode'}), 400
+                
+        elif exercice.type == 'jeu':
+            # Pour les jeux - toujours retourner le composant
+            return render_template('components/jeu_component.html', 
+                                 exercice=exercice.to_json())
+                                 
+        elif exercice.type == 'lecon':
+            # Pour les leçons - Système générique avec garantie de contenu
+            lecon_data = None
+            
+            # Chercher d'abord dans MongoDB si la leçon a un numéro
+            if exercice.lecon_numero:
+                query = {'numero': exercice.lecon_numero, 'active': True}
+                if exercice.matiere:
+                    query['matiere'] = exercice.matiere
+                
+                lecon_db = db.lecons.find_one(query)
+                if lecon_db:
+                    lecon_data = convert_objectid_to_str(lecon_db)
+            
+            # Si pas trouvé dans MongoDB, générer automatiquement le contenu
+            if not lecon_data:
+                lecon_data = generer_contenu_lecon_generique(exercice)
+            
+            # S'assurer qu'on a toujours du contenu (fallback final)
+            if not lecon_data:
+                lecon_data = generer_contenu_lecon_par_defaut(exercice)
+            
+            # Double vérification - ne jamais retourner None
+            if not lecon_data:
+                return jsonify({'error': f'Impossible de générer le contenu pour la leçon "{exercice.nom}"'}), 500
+            
+            return render_template('components/lecon_component.html', 
+                                 exercice=exercice.to_json(),
+                                 lecon_data=lecon_data)
+        else:
+            return jsonify({'error': f'Type d\'exercice non supporté: {exercice.type}'}), 400
+            
+    except Exception as e:
+        # Gestion d'erreur globale pour toutes les cartes
+        print(f"❌ Erreur lors du chargement de l'exercice {exercice_id}: {str(e)}")
+        return jsonify({'error': f'Erreur lors du chargement de l\'exercice: {str(e)}'}), 500
 
 @app.route('/api/lecons')
 def api_lecons():

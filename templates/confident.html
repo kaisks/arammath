@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}Quotidien - Aram{% endblock %}
+
+{% block content %}
+<div class="confident-container">
+    <div class="confident-header">
+        <h1 class="confident-title">
+            <i class="fas fa-calendar-day"></i> Quotidien
+        </h1>
+        <p class="confident-subtitle">
+            Accédez aux pages originales des méthodes, jeux et leçons
+        </p>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Retour à l'accueil
+        </a>
+    </div>
+
+    <!-- Section Mathématiques -->
+    <div class="confident-section" id="methodes">
+        <h2 class="section-title-confident">
+            <i class="fas fa-calculator"></i> Mathématiques
+        </h2>
+        <div class="confident-links">
+            <a href="/methodes" class="confident-link-card">
+                <div class="link-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <div class="link-content">
+                    <h3>Méthodes Mathématiques</h3>
+                    <p>Accéder à la page complète des méthodes d'addition</p>
+                </div>
+                <div class="link-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+            <a href="/jeu" class="confident-link-card">
+                <div class="link-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="link-content">
+                    <h3>Jeux Mathématiques</h3>
+                    <p>Accéder à la page complète des jeux mathématiques</p>
+                </div>
+                <div class="link-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Section Français -->
+    <div class="confident-section" id="francais">
+        <h2 class="section-title-confident">
+            <i class="fas fa-book"></i> Français
+        </h2>
+        <div class="confident-links">
+            <a href="/francais" class="confident-link-card">
+                <div class="link-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="link-content">
+                    <h3>Leçons et Jeux Français</h3>
+                    <p>Accéder à la page complète des leçons et jeux de français</p>
+                </div>
+                <div class="link-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Section Anglais -->
+    <div class="confident-section" id="anglais">
+        <h2 class="section-title-confident">
+            <i class="fas fa-globe"></i> Anglais
+        </h2>
+        <div class="confident-links">
+            <a href="/anglais" class="confident-link-card">
+                <div class="link-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <div class="link-content">
+                    <h3>Leçons Anglais</h3>
+                    <p>Accéder à la page complète des leçons d'anglais</p>
+                </div>
+                <div class="link-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Section Jeux -->
+    <div class="confident-section" id="jeux">
+        <h2 class="section-title-confident">
+            <i class="fas fa-gamepad"></i> Jeux
+        </h2>
+        <div class="confident-links">
+            <a href="/jeu" class="confident-link-card">
+                <div class="link-icon">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="link-content">
+                    <h3>Jeu Principal</h3>
+                    <p>Accéder au jeu principal avec Aram</p>
+                </div>
+                <div class="link-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.confident-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.confident-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.confident-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.5rem;
+    color: var(--text-color);
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+}
+
+.confident-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    font-weight: 500;
+}
+
+.confident-section {
+    margin-bottom: 50px;
+}
+
+.section-title-confident {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: var(--text-color);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+}
+
+.confident-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+}
+
+.confident-link-card {
+    background: var(--white);
+    border-radius: var(--border-radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid #E5E7EB;
+    text-decoration: none;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.confident-link-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.confident-link-card:hover .link-arrow {
+    transform: translateX(5px);
+}
+
+.link-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--border-radius);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.link-content {
+    flex: 1;
+}
+
+.link-content h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 6px;
+    font-family: 'Inter', sans-serif;
+}
+
+.link-content p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.link-arrow {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .confident-links {
+        grid-template-columns: 1fr;
+    }
+    
+    .confident-title {
+        font-size: 2rem;
+    }
+}
+</style>
+{% endblock %}
+

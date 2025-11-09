@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Aram - Méthodes d'Addition{% endblock %}</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Inter:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
 </head>
 <body>
@@ -39,14 +39,17 @@
                 <a href="{{ url_for('presentation') }}" class="nav-link">
                     <i class="fas fa-user"></i> Aram
                 </a>
-                <a href="{{ url_for('methodes') }}" class="nav-link">
-                    <i class="fas fa-calculator"></i> Math
+                <a href="{{ url_for('index') }}#lecons" class="nav-link">
+                    <i class="fas fa-book-open"></i> Leçons
                 </a>
-                <a href="{{ url_for('francais') }}" class="nav-link">
-                    <i class="fas fa-book"></i> Français
+                <a href="{{ url_for('index') }}#methodes" class="nav-link">
+                    <i class="fas fa-magic"></i> Méthodes
                 </a>
-                <a href="{{ url_for('anglais') }}" class="nav-link">
-                    <i class="fas fa-globe"></i> Anglais
+                <a href="{{ url_for('index') }}#jeux" class="nav-link">
+                    <i class="fas fa-gamepad"></i> Jeux
+                </a>
+                <a href="{{ url_for('confident') }}" class="nav-link">
+                    <i class="fas fa-calendar-day"></i> Quotidien
                 </a>
                 <a href="{{ url_for('chat') }}" class="nav-link">
                     <i class="fas fa-comments"></i> Chat
@@ -68,7 +71,7 @@
 
     <footer class="footer">
         <div class="footer-content">
-            <p>&copy; 2024 Aram - Ton assistant pour les additions ! 🤖</p>
+            <p>&copy; 2025 Aram - Ton assistant pour les additions ! 🤖</p>
         </div>
     </footer>
 

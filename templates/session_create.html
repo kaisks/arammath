@@ -5,9 +5,14 @@
 {% block content %}
 <div class="form-container">
     <div class="form-card">
-        <h1 class="form-title"><i class="fas fa-plus-circle"></i> Créer une session</h1>
+        <h1 class="form-title"><i class="fas fa-plus-circle"></i> Créer un parcours personnalisé</h1>
         
-        <form method="POST" class="modern-form">
+        <form method="POST" class="modern-form" id="sessionForm">
+            <!-- Informations de base -->
+            <div class="section-divider">
+                <h2><i class="fas fa-info-circle"></i> Informations générales</h2>
+            </div>
+            
             <div class="form-group">
                 <label for="enfant_id"><i class="fas fa-user"></i> Enfant</label>
                 <select id="enfant_id" name="enfant_id" required>
@@ -18,19 +23,19 @@
             </div>
             
             <div class="form-group">
-                <label for="titre"><i class="fas fa-heading"></i> Titre de la session</label>
-                <input type="text" id="titre" name="titre" placeholder="Ex: Additions niveau CE1" required>
+                <label for="titre"><i class="fas fa-heading"></i> Titre du parcours</label>
+                <input type="text" id="titre" name="titre" placeholder="Ex: Révision additions CE1" required>
             </div>
             
             <div class="form-group">
                 <label for="description"><i class="fas fa-align-left"></i> Description</label>
-                <textarea id="description" name="description" rows="3" placeholder="Description de la session..."></textarea>
+                <textarea id="description" name="description" rows="3" placeholder="Description du parcours..."></textarea>
             </div>
             
             <div class="form-row">
                 <div class="form-group">
-                    <label for="matiere"><i class="fas fa-book"></i> Matière</label>
-                    <select id="matiere" name="matiere" required>
+                    <label for="matiere"><i class="fas fa-book"></i> Matière principale</label>
+                    <select id="matiere" name="matiere" required onchange="updateExercices()">
                         {% for matiere in matieres %}
                         <option value="{{ matiere }}">{{ matiere }}</option>
                         {% endfor %}
@@ -38,9 +43,162 @@
                 </div>
                 
                 <div class="form-group">
-                    <label for="nombre_exercices"><i class="fas fa-list-ol"></i> Nombre d'exercices</label>
-                    <input type="number" id="nombre_exercices" name="nombre_exercices" min="1" max="20" value="5" required>
+                    <label for="duree_minutes"><i class="fas fa-clock"></i> Durée (minutes)</label>
+                    <input type="number" id="duree_minutes" name="duree_minutes" min="5" max="120" value="30" step="5" required>
+                    <small>Durée totale du parcours en minutes</small>
                 </div>
+            </div>
+            
+            <!-- Sélection des exercices par rubrique -->
+            <div class="section-divider">
+                <h2><i class="fas fa-tasks"></i> Sélection des exercices</h2>
+                <p class="section-description">Choisissez les exercices que l'élève devra faire dans ce parcours</p>
+            </div>
+            
+            <!-- Section Mathématiques -->
+            <div id="section-math" class="exercices-section">
+                <h3><i class="fas fa-calculator"></i> Mathématiques</h3>
+                
+                <div class="rubrique-group">
+                    <h4>Méthodes d'addition</h4>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="methode_complement_10" data-rubrique="methodes">
+                            <span>Complément à 10</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="methode_double" data-rubrique="methodes">
+                            <span>Double</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="methode_decomposition" data-rubrique="methodes">
+                            <span>Décomposition</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="methode_double_superieur" data-rubrique="methodes">
+                            <span>Double Supérieur</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="methode_addition_dizaine" data-rubrique="methodes">
+                            <span>Addition à la Dizaine</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="methode_doubles" data-rubrique="methodes">
+                            <span>Méthode des Doubles</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="rubrique-group">
+                    <h4>Jeux spécialisés</h4>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="jeu_moitie" data-rubrique="jeux">
+                            <span>Jeu des Moitiés</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="jeu_monnaie" data-rubrique="jeux">
+                            <span>Jeu de la Monnaie</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="jeu_tables" data-rubrique="jeux">
+                            <span>Tables d'addition</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="jeu_multiplication" data-rubrique="jeux">
+                            <span>Tables de multiplication</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="jeu_soustraction" data-rubrique="jeux">
+                            <span>Soustractions</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="rubrique-group">
+                    <h4>Jeu principal</h4>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="jeu_principal" data-rubrique="jeux">
+                            <span>Jeu avec Aram (méthodes mixtes)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section Français -->
+            <div id="section-francais" class="exercices-section" style="display: none;">
+                <h3><i class="fas fa-book"></i> Français</h3>
+                
+                <div class="rubrique-group">
+                    <h4>Leçons</h4>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="lecon_poeme" data-rubrique="lecons">
+                            <span>Poème</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="lecon_verbe" data-rubrique="lecons">
+                            <span>Verbe</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="lecon_present" data-rubrique="lecons">
+                            <span>Présent</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="lecon_imparfait" data-rubrique="lecons">
+                            <span>Imparfait</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="lecon_pluriel" data-rubrique="lecons">
+                            <span>Pluriel</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="rubrique-group">
+                    <h4>Jeux</h4>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="jeu_dictee" data-rubrique="jeux">
+                            <span>Dictée à Thème - Magique</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="jeu_pas_touche" data-rubrique="jeux">
+                            <span>Jeu Pas Touché (Vocabulaire)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="jeu_chrono_poeme" data-rubrique="jeux">
+                            <span>Chrono Poème</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section Anglais -->
+            <div id="section-anglais" class="exercices-section" style="display: none;">
+                <h3><i class="fas fa-language"></i> Anglais</h3>
+                
+                <div class="rubrique-group">
+                    <h4>Leçons</h4>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="lecon_anglais_poeme" data-rubrique="lecons">
+                            <span>Poème "Learning English"</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="exercices[]" value="lecon_anglais_vocabulaire" data-rubrique="lecons">
+                            <span>Vocabulaire</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Nombre d'exercices par rubrique -->
+            <div class="form-group">
+                <label for="nombre_exercices"><i class="fas fa-list-ol"></i> Nombre d'exercices par rubrique</label>
+                <input type="number" id="nombre_exercices" name="nombre_exercices" min="1" max="20" value="5" required>
+                <small>Nombre d'exercices à générer pour chaque rubrique sélectionnée</small>
             </div>
             
             <div class="form-group">
@@ -52,30 +210,21 @@
                 </select>
             </div>
             
-            <div class="form-group">
-                <label for="lecon_id"><i class="fas fa-book-open"></i> Leçon (optionnel)</label>
-                <select id="lecon_id" name="lecon_id">
-                    <option value="">Aucune leçon spécifique</option>
-                    {% for lecon in lecons %}
-                    <option value="{{ lecon._id }}">{{ lecon.numero }} - {{ lecon.titre }}</option>
-                    {% endfor %}
-                </select>
-                <small>Choisissez une leçon existante ou laissez vide pour créer une session personnalisée</small>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-large">
+                    <i class="fas fa-save"></i> Créer le parcours
+                </button>
+                <a href="{{ url_for('dashboard_parent') }}" class="btn btn-secondary btn-large">
+                    <i class="fas fa-times"></i> Annuler
+                </a>
             </div>
-            
-            <button type="submit" class="btn btn-primary btn-large">
-                <i class="fas fa-save"></i> Créer la session
-            </button>
-            <a href="{{ url_for('dashboard_parent') }}" class="btn btn-secondary btn-large">
-                <i class="fas fa-times"></i> Annuler
-            </a>
         </form>
     </div>
 </div>
 
 <style>
 .form-container {
-    max-width: 700px;
+    max-width: 900px;
     margin: 40px auto;
     padding: 0 20px;
 }
@@ -93,6 +242,27 @@
     color: var(--primary-color);
     margin-bottom: 30px;
     text-align: center;
+}
+
+.section-divider {
+    margin: 30px 0 20px 0;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.section-divider h2 {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.section-description {
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-top: 5px;
 }
 
 .modern-form {
@@ -140,9 +310,80 @@
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
 }
 
+.form-group small {
+    color: #6b7280;
+    font-size: 0.85rem;
+}
+
+.exercices-section {
+    background: #f9fafb;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.exercices-section h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.rubrique-group {
+    margin-bottom: 20px;
+}
+
+.rubrique-group h4 {
+    color: #374151;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.checkbox-label:hover {
+    border-color: var(--primary-color);
+    background: #f0f4ff;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.checkbox-label span {
+    flex: 1;
+    font-size: 0.95rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
 .btn-large {
     padding: 15px 30px;
     font-size: 1.1rem;
+    flex: 1;
 }
 
 @media (max-width: 768px) {
@@ -153,7 +394,49 @@
     .form-row {
         grid-template-columns: 1fr;
     }
+    
+    .checkbox-group {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
 }
 </style>
-{% endblock %}
 
+<script>
+function updateExercices() {
+    const matiere = document.getElementById('matiere').value;
+    
+    // Masquer toutes les sections
+    document.getElementById('section-math').style.display = 'none';
+    document.getElementById('section-francais').style.display = 'none';
+    document.getElementById('section-anglais').style.display = 'none';
+    
+    // Afficher la section correspondante
+    if (matiere === 'Math') {
+        document.getElementById('section-math').style.display = 'block';
+    } else if (matiere === 'Français') {
+        document.getElementById('section-francais').style.display = 'block';
+    } else if (matiere === 'Anglais') {
+        document.getElementById('section-anglais').style.display = 'block';
+    }
+}
+
+// Initialiser au chargement
+document.addEventListener('DOMContentLoaded', function() {
+    updateExercices();
+    
+    // Validation du formulaire
+    document.getElementById('sessionForm').addEventListener('submit', function(e) {
+        const exercices = document.querySelectorAll('input[name="exercices[]"]:checked');
+        if (exercices.length === 0) {
+            e.preventDefault();
+            alert('Veuillez sélectionner au moins un exercice pour ce parcours.');
+            return false;
+        }
+    });
+});
+</script>
+{% endblock %}

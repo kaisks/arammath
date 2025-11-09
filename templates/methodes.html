@@ -773,17 +773,17 @@
                         
                         <div class="decomposition-inputs">
                             <div class="decomp-part">
-                                <label>Moitié de <input type="number" id="partie1" placeholder="40" min="0"> =</label>
-                                <input type="number" id="moitie1" placeholder="20" min="0">
+                                <label>Moitié de <input type="number" id="partie1" placeholder="" min="0" autocomplete="off"> =</label>
+                                <input type="number" id="moitie1" placeholder="" min="0" autocomplete="off">
                             </div>
                             <div class="decomp-plus">+</div>
                             <div class="decomp-part">
-                                <label>Moitié de <input type="number" id="partie2" placeholder="8" min="0"> =</label>
-                                <input type="number" id="moitie2" placeholder="4" min="0">
+                                <label>Moitié de <input type="number" id="partie2" placeholder="" min="0" autocomplete="off"> =</label>
+                                <input type="number" id="moitie2" placeholder="" min="0" autocomplete="off">
                             </div>
                             <div class="decomp-equals">=</div>
                             <div class="decomp-resultat">
-                                <input type="number" id="resultatDecomposition" placeholder="24" min="0">
+                                <input type="number" id="resultatDecomposition" placeholder="" min="0" autocomplete="off">
                             </div>
                         </div>
                         
@@ -2342,20 +2342,45 @@ function genererQuestionMoitie() {
         const dizaines = Math.floor(nombre / 10) * 10;
         const unites = nombre % 10;
         
-        document.getElementById('partie1').value = '';
-        document.getElementById('moitie1').value = '';
-        document.getElementById('partie2').value = '';
-        document.getElementById('moitie2').value = '';
-        document.getElementById('resultatDecomposition').value = '';
+        // Vider tous les champs complètement
+        const partie1Input = document.getElementById('partie1');
+        const moitie1Input = document.getElementById('moitie1');
+        const partie2Input = document.getElementById('partie2');
+        const moitie2Input = document.getElementById('moitie2');
+        const resultatInput = document.getElementById('resultatDecomposition');
+        
+        partie1Input.value = '';
+        moitie1Input.value = '';
+        partie2Input.value = '';
+        moitie2Input.value = '';
+        resultatInput.value = '';
+        
+        // Supprimer tous les placeholders avec des chiffres
+        partie1Input.placeholder = '';
+        moitie1Input.placeholder = '';
+        partie2Input.placeholder = '';
+        moitie2Input.placeholder = '';
+        resultatInput.placeholder = '';
+        
+        // Supprimer les attributs value pour éviter l'autocomplétion
+        partie1Input.removeAttribute('value');
+        moitie1Input.removeAttribute('value');
+        partie2Input.removeAttribute('value');
+        moitie2Input.removeAttribute('value');
+        resultatInput.removeAttribute('value');
+        
+        // Désactiver l'autocomplétion
+        partie1Input.setAttribute('autocomplete', 'off');
+        moitie1Input.setAttribute('autocomplete', 'off');
+        partie2Input.setAttribute('autocomplete', 'off');
+        moitie2Input.setAttribute('autocomplete', 'off');
+        resultatInput.setAttribute('autocomplete', 'off');
+        
         document.getElementById('feedbackDecomposition').innerHTML = '';
         document.getElementById('btnNouvelleMoitie').style.display = 'none';
         
-        // Afficher un exemple de décomposition comme placeholder
-        document.getElementById('partie1').placeholder = dizaines.toString();
-        document.getElementById('moitie1').placeholder = (dizaines / 2).toString();
-        document.getElementById('partie2').placeholder = unites.toString();
-        document.getElementById('moitie2').placeholder = (unites / 2).toString();
-        document.getElementById('resultatDecomposition').placeholder = (nombre / 2).toString();
+        // Focus sur le premier champ
+        setTimeout(() => partie1Input.focus(), 100);
     }
 }
 
@@ -2428,9 +2453,13 @@ function verifierReponseDecomposition() {
         return;
     }
     
-    const bonneMoitie1 = partie1 / 2;
-    const bonneMoitie2 = partie2 / 2;
-    const bonneReponse = moitieActuelle / 2;
+    // Utiliser la division entière pour éviter les problèmes de nombres décimaux
+    const bonneMoitie1 = Math.floor(partie1 / 2);
+    const bonneMoitie2 = Math.floor(partie2 / 2);
+    const bonneReponse = Math.floor(moitieActuelle / 2);
+    
+    // Vérifier que la somme des moitiés donne bien le résultat attendu
+    const sommeMoities = bonneMoitie1 + bonneMoitie2;
     
     moitieDejaVerifiee = true;
     moitieQuestions++;
@@ -2438,14 +2467,26 @@ function verifierReponseDecomposition() {
     let correct = true;
     let erreurs = [];
     
+    // Vérifier la moitié de la partie 1
     if (moitie1 !== bonneMoitie1) {
         correct = false;
         erreurs.push(`Moitié de ${partie1} = ${bonneMoitie1}, pas ${moitie1}`);
     }
+    
+    // Vérifier la moitié de la partie 2
     if (moitie2 !== bonneMoitie2) {
         correct = false;
         erreurs.push(`Moitié de ${partie2} = ${bonneMoitie2}, pas ${moitie2}`);
     }
+    
+    // Vérifier que la somme des moitiés est correcte
+    const sommeUtilisateur = moitie1 + moitie2;
+    if (sommeUtilisateur !== bonneReponse) {
+        correct = false;
+        erreurs.push(`La somme des moitiés ${moitie1} + ${moitie2} = ${sommeUtilisateur}, mais la moitié de ${moitieActuelle} = ${bonneReponse}`);
+    }
+    
+    // Vérifier le résultat final
     if (resultat !== bonneReponse) {
         correct = false;
         erreurs.push(`La moitié de ${moitieActuelle} = ${bonneReponse}, pas ${resultat}`);
@@ -2463,20 +2504,46 @@ function verifierReponseDecomposition() {
             <div class="feedback-correct-moitie">
                 <i class="fas fa-check-circle"></i>
                 <p>Aram dit : "${message}"</p>
-                <p class="feedback-calcul-moitie">Parfait ! Moitié de ${partie1} (${bonneMoitie1}) + Moitié de ${partie2} (${bonneMoitie2}) = ${bonneReponse} ✓</p>
+                <p class="feedback-calcul-moitie">
+                    <strong>Moitié de ${moitieActuelle} = ${bonneReponse} ✓</strong><br><br>
+                    <strong>Décomposition :</strong><br>
+                    ${moitieActuelle} = ${partie1} + ${partie2}<br>
+                    Moitié de ${partie1} = ${bonneMoitie1}<br>
+                    Moitié de ${partie2} = ${bonneMoitie2}<br>
+                    ${bonneMoitie1} + ${bonneMoitie2} = ${bonneReponse}<br><br>
+                    <strong>Donc la moitié de ${moitieActuelle} = ${bonneReponse}</strong>
+                </p>
             </div>
         `;
         
         afficherCelebrationMoitie();
         document.getElementById('btnNouvelleMoitie').style.display = 'inline-block';
     } else {
-        let messageErreur = 'Aram dit : "Presque ! Vérifie : ';
-        messageErreur += erreurs.join(' ; ') + '"';
+        const message = messagesErreurMoitie[Math.floor(Math.random() * messagesErreurMoitie.length)];
+        let messageErreur = `Aram dit : "${message}"`;
+        
+        // Ajouter des explications détaillées pour chaque erreur
+        if (erreurs.length > 0) {
+            messageErreur += '<br><br><strong>Corrections :</strong><br>';
+            erreurs.forEach(erreur => {
+                messageErreur += `• ${erreur}<br>`;
+            });
+        }
+        
+        // Afficher la solution correcte de manière claire
+        messageErreur += `<br><strong>Solution correcte :</strong><br>`;
+        messageErreur += `<strong>Moitié de ${moitieActuelle} = ${bonneReponse}</strong><br><br>`;
+        messageErreur += `<strong>Décomposition :</strong><br>`;
+        messageErreur += `${moitieActuelle} = ${partie1} + ${partie2}<br>`;
+        messageErreur += `Moitié de ${partie1} = ${bonneMoitie1}<br>`;
+        messageErreur += `Moitié de ${partie2} = ${bonneMoitie2}<br>`;
+        messageErreur += `${bonneMoitie1} + ${bonneMoitie2} = ${bonneReponse}<br><br>`;
+        messageErreur += `<strong>Donc la moitié de ${moitieActuelle} = ${bonneReponse}</strong>`;
+        
         feedback.innerHTML = `
             <div class="feedback-incorrect-moitie">
                 <i class="fas fa-times-circle"></i>
                 <p>${messageErreur}</p>
-                <p class="feedback-calcul-moitie">La bonne réponse : Moitié de ${moitieActuelle} = ${bonneReponse}</p>
             </div>
         `;
         document.getElementById('btnNouvelleMoitie').style.display = 'inline-block';

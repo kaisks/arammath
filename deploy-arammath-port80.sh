@@ -126,8 +126,24 @@ if [ -f "$LOCAL_APP_DIR/.env" ]; then
     log_info "Variables d'environnement chargées depuis .env"
 fi
 
-MONGO_URI_VALUE="${MONGO_URI:-mongodb://localhost:27017/arammath}"
+# Configuration MongoDB du serveur distant (par défaut pour la production)
+# Base: aramath, User: aram, Password: Ar@m2026!G
+# Les caractères spéciaux dans le mot de passe doivent être encodés: @=%40, !=%21
+MONGO_URI_REMOTE="mongodb://aram:Ar%40m2026%21G@localhost:27017/aramath"
+
+# Utiliser MONGO_URI du .env si défini, sinon utiliser la config du serveur distant
+# Note: En production, on utilise toujours la config du serveur distant
+MONGO_URI_VALUE="${MONGO_URI:-$MONGO_URI_REMOTE}"
+
+# Si MONGO_URI contient encore localhost sans utilisateur, utiliser la config distante
+if [[ "$MONGO_URI_VALUE" == *"mongodb://localhost"* ]] && [[ "$MONGO_URI_VALUE" != *"aram:"* ]]; then
+    MONGO_URI_VALUE="$MONGO_URI_REMOTE"
+    log_info "Utilisation de la configuration MongoDB du serveur distant"
+fi
+
 ANTHROPIC_KEY_VALUE="${ANTHROPIC_API_KEY:-}"
+
+log_info "Configuration MongoDB: $MONGO_URI_VALUE"
 
 # Script à exécuter sur le serveur
 REMOTE_SCRIPT=$(cat << ENDOFSCRIPT
@@ -201,18 +217,19 @@ else
     exit 1
 fi
 
-# Créer docker-compose.yml
-echo "📝 Création du fichier docker-compose.yml..."
-cat > docker-compose.yml << COMPOSE_EOF
-version: '3.8'
+# Avec network_mode: host, le conteneur peut utiliser localhost directement
+# Pas besoin de remplacer localhost par l'IP de la passerelle Docker
+echo "✅ Utilisation de network_mode: host - MongoDB accessible via localhost"
 
+# Créer docker-compose.yml avec network_mode: host pour accéder à MongoDB sur localhost
+echo "📝 Création du fichier docker-compose.yml avec network_mode: host..."
+cat > docker-compose.yml << COMPOSE_EOF
 services:
   arammath:
     image: \$IMAGE_NAME
     container_name: arammath
     restart: unless-stopped
-    ports:
-      - "\$DEPLOY_PORT:\$CONTAINER_PORT"
+    network_mode: host
     environment:
       - NODE_ENV=production
       - FLASK_APP=app.py
@@ -224,18 +241,12 @@ services:
     volumes:
       - ./data:/app/data
       - ./logs:/app/logs
-    networks:
-      - arammath-network
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:\$CONTAINER_PORT/').read()"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 40s
-
-networks:
-  arammath-network:
-    driver: bridge
 COMPOSE_EOF
 
 # Créer les répertoires nécessaires

@@ -73,15 +73,25 @@
                             <p id="aramMessageJeu">Aram dit : "..."</p>
                         </div>
                         <div class="etapes-container">
-                            <h4>Étapes :</h4>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <h4 style="margin: 0;">Étapes :</h4>
+                                <button class="btn btn-sm btn-info" onclick="demanderAideAram()" style="font-size: 0.9em; padding: 5px 10px;">
+                                    <i class="fas fa-question-circle"></i> Demander à Aram
+                                </button>
+                            </div>
                             <div id="etapesListJeu" class="etapes-list"></div>
                         </div>
                     </div>
 
                     <div id="reponseArea" class="reponse-area" style="display: none;">
-                        <h3>Aram dit : "Ta réponse :"</h3>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h3 style="margin: 0;">Aram dit : "Ta réponse :"</h3>
+                            <button class="btn btn-sm btn-info" onclick="demanderAideAram()" style="font-size: 0.9em; padding: 5px 10px;">
+                                <i class="fas fa-question-circle"></i> Demander à Aram
+                            </button>
+                        </div>
                         <div class="reponse-input">
-                            <input type="number" id="reponseInput" placeholder="Ta réponse">
+                            <input type="number" id="reponseInput" placeholder="Entre ta réponse" autocomplete="off">
                             <button class="btn btn-primary" onclick="verifierReponse()">
                                 <i class="fas fa-check"></i> Vérifier
                             </button>
@@ -110,28 +120,88 @@ let exerciceActuel = null;
 let methodeChoisie = null;
 
 function commencerJeu() {
+    // Réinitialiser le jeu au démarrage
+    exerciceActuel = null;
+    methodeChoisie = null;
+    
+    // Vider tous les champs
+    const reponseInput = document.getElementById('reponseInput');
+    if (reponseInput) {
+        reponseInput.value = '';
+        reponseInput.placeholder = 'Ta réponse';
+    }
+    
+    // Masquer toutes les sections
+    document.getElementById('methodeExpliquee').style.display = 'none';
+    document.getElementById('reponseArea').style.display = 'none';
+    document.getElementById('resultatArea').style.display = 'none';
+    
+    // Afficher le jeu
     document.getElementById('jeuStart').style.display = 'none';
     document.getElementById('jeuContent').style.display = 'block';
+    
+    // Générer le premier exercice
     nouveauDefi();
 }
 
 function nouveauDefi() {
+    // Réinitialiser l'état du jeu
+    methodeChoisie = null;
+    
+    // Vider tous les champs de saisie
+    const reponseInput = document.getElementById('reponseInput');
+    if (reponseInput) {
+        reponseInput.value = '';
+        reponseInput.placeholder = 'Entre ta réponse';
+        reponseInput.removeAttribute('value');
+    }
+    
+    // Masquer toutes les sections
+    document.getElementById('methodeExpliquee').style.display = 'none';
+    document.getElementById('reponseArea').style.display = 'none';
+    document.getElementById('resultatArea').style.display = 'none';
+    
+    // Réinitialiser les messages
+    document.getElementById('aramMessageJeu').textContent = 'Aram dit : "..."';
+    document.getElementById('etapesListJeu').innerHTML = '';
+    document.getElementById('resultatMessage').innerHTML = '';
+    
+    // Générer un nouvel exercice
     fetch('/api/exercice')
         .then(response => response.json())
         .then(data => {
             exerciceActuel = data;
             document.getElementById('calculJeu').textContent = `${data.calcul} = ?`;
-            document.getElementById('methodeExpliquee').style.display = 'none';
-            document.getElementById('reponseArea').style.display = 'none';
-            document.getElementById('resultatArea').style.display = 'none';
+            
+            // Scroll vers le haut pour voir le nouveau calcul
+            document.getElementById('calculJeu').scrollIntoView({ behavior: 'smooth', block: 'center' });
         })
         .catch(error => {
             console.error('Erreur:', error);
+            alert('Erreur lors du chargement de l\'exercice. Veuillez réessayer.');
         });
 }
 
 function choisirMethode(methodeId) {
+    if (!exerciceActuel) {
+        alert('Aram dit : "Choisis d\'abord un exercice !" 🤖');
+        return;
+    }
+    
     methodeChoisie = methodeId;
+    
+    // Vider le champ de réponse avant de charger la méthode
+    const reponseInput = document.getElementById('reponseInput');
+    reponseInput.value = '';
+    reponseInput.placeholder = 'Entre ta réponse';
+    reponseInput.removeAttribute('value');
+    
+    // Masquer le résultat précédent
+    document.getElementById('resultatArea').style.display = 'none';
+    
+    // Afficher un indicateur de chargement
+    document.getElementById('aramMessageJeu').textContent = 'Aram dit : "Je réfléchis..." 🤔';
+    document.getElementById('methodeExpliquee').style.display = 'block';
     
     fetch('/api/methode-exercice', {
         method: 'POST',
@@ -146,29 +216,78 @@ function choisirMethode(methodeId) {
     })
     .then(response => response.json())
     .then(data => {
+        if (data.error) {
+            alert(`Erreur : ${data.error}`);
+            return;
+        }
+        
         document.getElementById('aramMessageJeu').textContent = `Aram dit : "${data.message_aram}"`;
         
         const etapesList = document.getElementById('etapesListJeu');
         etapesList.innerHTML = '';
-        data.etapes.forEach(etape => {
+        data.etapes.forEach((etape, index) => {
             const etapeDiv = document.createElement('div');
             etapeDiv.className = 'etape';
-            etapeDiv.textContent = etape;
+            
+            // Améliorer l'affichage des étapes pour la méthode moitié
+            if (methodeId === 7 && etape.includes('Moitié de')) {
+                // Formater mieux l'affichage des moitiés
+                etapeDiv.innerHTML = etape.replace(/(Moitié de \d+ = \d+)/g, '<strong>$1</strong>');
+            } else {
+                etapeDiv.textContent = etape;
+            }
+            
             etapesList.appendChild(etapeDiv);
         });
         
         document.getElementById('methodeExpliquee').style.display = 'block';
         document.getElementById('reponseArea').style.display = 'block';
-        document.getElementById('reponseInput').value = '';
-        document.getElementById('reponseInput').focus();
+        
+        // S'assurer que le champ est complètement vide et focus dessus
+        reponseInput.value = '';
+        reponseInput.placeholder = 'Entre ta réponse';
+        reponseInput.removeAttribute('value');
+        reponseInput.setAttribute('autocomplete', 'off');
+        setTimeout(() => {
+            reponseInput.focus();
+            reponseInput.value = ''; // S'assurer qu'il est vide après le focus
+        }, 100);
+        
+        // Scroll vers la zone de réponse
+        reponseInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
     })
     .catch(error => {
         console.error('Erreur:', error);
+        document.getElementById('aramMessageJeu').textContent = 'Aram dit : "Oups ! Une erreur est survenue. Réessaie !" 😅';
+        alert('Erreur lors du chargement de la méthode. Veuillez réessayer.');
     });
 }
 
 function verifierReponse() {
-    const reponse = parseInt(document.getElementById('reponseInput').value);
+    const reponseInput = document.getElementById('reponseInput');
+    const reponse = reponseInput.value.trim();
+    
+    // Vérifier que l'utilisateur a entré une réponse
+    if (!reponse || reponse === '') {
+        alert('Aram dit : "Entre ta réponse d\'abord !" 🤖');
+        reponseInput.focus();
+        return;
+    }
+    
+    const reponseNum = parseInt(reponse);
+    if (isNaN(reponseNum)) {
+        alert('Aram dit : "Entre un nombre valide !" 🤖');
+        reponseInput.focus();
+        reponseInput.select();
+        return;
+    }
+    
+    // Désactiver le bouton pendant la vérification
+    const btnVerifier = document.querySelector('#reponseArea .btn-primary');
+    if (btnVerifier) {
+        btnVerifier.disabled = true;
+        btnVerifier.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Vérification...';
+    }
     
     fetch('/api/verifier', {
         method: 'POST',
@@ -176,7 +295,7 @@ function verifierReponse() {
             'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-            reponse: reponse,
+            reponse: reponseNum,
             resultat_attendu: exerciceActuel.resultat
         })
     })
@@ -184,6 +303,12 @@ function verifierReponse() {
     .then(data => {
         const resultatArea = document.getElementById('resultatArea');
         const resultatMessage = document.getElementById('resultatMessage');
+        
+        // Réactiver le bouton
+        if (btnVerifier) {
+            btnVerifier.disabled = false;
+            btnVerifier.innerHTML = '<i class="fas fa-check"></i> Vérifier';
+        }
         
         if (data.correct) {
             resultatMessage.innerHTML = `
@@ -212,28 +337,120 @@ function verifierReponse() {
                     <i class="fas fa-times-circle"></i>
                     <h3>${data.message}</h3>
                     <p>${data.message_aram}</p>
+                    <p><strong>La bonne réponse était : ${exerciceActuel.resultat}</strong></p>
                 </div>
             `;
         }
         
         resultatArea.style.display = 'block';
+        resultatArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+        // Vider complètement le champ de réponse après vérification
+        reponseInput.value = '';
+        reponseInput.placeholder = 'Entre ta réponse';
+        reponseInput.removeAttribute('value');
+        reponseInput.blur(); // Retirer le focus pour éviter l'autocomplétion
     })
     .catch(error => {
         console.error('Erreur:', error);
+        alert('Erreur lors de la vérification. Veuillez réessayer.');
+        // Réactiver le bouton en cas d'erreur
+        if (btnVerifier) {
+            btnVerifier.disabled = false;
+            btnVerifier.innerHTML = '<i class="fas fa-check"></i> Vérifier';
+        }
     });
 }
 
 function arreterJeu() {
+    // Réinitialiser complètement le jeu
+    exerciceActuel = null;
+    methodeChoisie = null;
+    
+    // Vider tous les champs
+    const reponseInput = document.getElementById('reponseInput');
+    if (reponseInput) {
+        reponseInput.value = '';
+        reponseInput.placeholder = 'Entre ta réponse';
+        reponseInput.removeAttribute('value');
+    }
+    
+    // Masquer toutes les sections
     document.getElementById('jeuContent').style.display = 'none';
     document.getElementById('jeuStart').style.display = 'block';
+    
+    // Réinitialiser les messages
+    document.getElementById('aramMessageJeu').textContent = 'Aram dit : "..."';
+    document.getElementById('etapesListJeu').innerHTML = '';
+    document.getElementById('resultatMessage').innerHTML = '';
+    document.getElementById('methodeExpliquee').style.display = 'none';
+    document.getElementById('reponseArea').style.display = 'none';
+    document.getElementById('resultatArea').style.display = 'none';
+}
+
+// Fonction pour demander de l'aide à Aram
+function demanderAideAram() {
+    let questionContextuelle = '';
+    
+    // Construire la question contextuelle selon l'état du jeu
+    if (exerciceActuel && methodeChoisie) {
+        const nomsMethodes = {
+            1: 'complément à 10',
+            2: 'double',
+            3: 'décomposition',
+            4: 'double supérieur',
+            5: 'addition à la dizaine',
+            6: 'méthode des doubles'
+        };
+        
+        const nomMethode = nomsMethodes[methodeChoisie] || 'cette méthode';
+        questionContextuelle = `Peux-tu m'expliquer la méthode du ${nomMethode} ?`;
+        
+        if (exerciceActuel.calcul) {
+            questionContextuelle += ` Je dois calculer : ${exerciceActuel.calcul}`;
+        }
+    } else if (exerciceActuel) {
+        questionContextuelle = `Peux-tu m'aider avec ce calcul : ${exerciceActuel.calcul} ?`;
+    } else {
+        questionContextuelle = "Peux-tu m'expliquer comment jouer à ce jeu ?";
+    }
+    
+    // Ouvrir le chat dans un nouvel onglet avec la question pré-remplie
+    const chatUrl = `/chat?question=${encodeURIComponent(questionContextuelle)}`;
+    window.open(chatUrl, '_blank');
 }
 
 // Permettre de valider avec Entrée
 document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('reponseInput').addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') {
-            verifierReponse();
+    // Attendre que l'élément soit disponible
+    const reponseInput = document.getElementById('reponseInput');
+    if (reponseInput) {
+        reponseInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                verifierReponse();
+            }
+        });
+    }
+    
+    // Ajouter le listener de manière dynamique quand le champ apparaît
+    const observer = new MutationObserver(function(mutations) {
+        const input = document.getElementById('reponseInput');
+        if (input && !input.dataset.listenerAdded) {
+            input.dataset.listenerAdded = 'true';
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    verifierReponse();
+                }
+            });
         }
+    });
+    
+    // Observer les changements dans le DOM
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
     });
 });
 </script>

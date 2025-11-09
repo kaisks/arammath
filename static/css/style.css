@@ -1,18 +1,51 @@
-/* Variables CSS */
+/* Variables CSS - Design Pro & Fun */
 :root {
-    --primary-color: #6366f1;
-    --secondary-color: #8b5cf6;
-    --accent-color: #f59e0b;
-    --success-color: #10b981;
-    --error-color: #ef4444;
-    --text-color: #1f2937;
-    --text-light: #6b7280;
-    --bg-color: #f8fafc;
-    --white: #ffffff;
-    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    /* Couleurs professionnelles mais fun */
+    --primary-color: #6366F1; /* Indigo moderne */
+    --primary-dark: #4F46E5;
+    --primary-light: #818CF8;
+    --secondary-color: #8B5CF6; /* Violet créatif */
+    --accent-color: #F59E0B; /* Orange énergique */
+    --accent-light: #FBBF24;
+    --success-color: #10B981; /* Vert succès */
+    --success-light: #34D399;
+    --error-color: #EF4444;
+    --warning-color: #F97316;
+    --info-color: #06B6D4;
+    
+    /* Couleurs par matière */
+    --math-color: #6366F1;
+    --francais-color: #10B981;
+    --anglais-color: #EC4899; /* Rose moderne */
+    
+    /* Couleurs de texte */
+    --text-color: #111827; /* Presque noir */
+    --text-secondary: #4B5563;
+    --text-light: #9CA3AF;
+    --bg-color: #FFFFFF;
+    --bg-light: #F9FAFB;
+    --bg-gradient: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+    --white: #FFFFFF;
+    
+    /* Ombres professionnelles */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    --shadow-colorful: 0 10px 30px rgba(99, 102, 241, 0.3);
+    
+    /* Bordures arrondies */
     --border-radius: 12px;
-    --transition: all 0.3s ease;
+    --border-radius-sm: 8px;
+    --border-radius-lg: 16px;
+    --border-radius-xl: 24px;
+    --border-radius-full: 9999px;
+    
+    /* Transitions fluides */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s ease;
+    --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Reset et base */
@@ -23,10 +56,28 @@
 }
 
 body {
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'Inter', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     line-height: 1.6;
     color: var(--text-color);
-    background-color: var(--bg-color);
+    background: var(--bg-light);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fond avec motif subtil */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
 }
 
 .container {
@@ -35,13 +86,15 @@ body {
     padding: 0 20px;
 }
 
-/* Navigation */
+/* Navigation - Style Pro & Fun */
 .navbar {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    box-shadow: var(--shadow);
+    background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+    box-shadow: var(--shadow-md);
     position: sticky;
     top: 0;
     z-index: 1000;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .nav-container {
@@ -57,10 +110,12 @@ body {
 .nav-logo {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     color: var(--white);
     font-family: 'Fredoka One', cursive;
-    font-size: 1.5rem;
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: -0.5px;
 }
 
 .nav-logo i {
@@ -88,23 +143,43 @@ body {
 .nav-link {
     color: var(--white);
     text-decoration: none;
-    font-weight: 600;
-    padding: 10px 15px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 8px 16px;
     border-radius: var(--border-radius);
     transition: var(--transition);
     display: flex;
     align-items: center;
     gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .nav-link:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 /* Main content */
 .main-content {
     min-height: calc(100vh - 140px);
+    position: relative;
+}
+
+/* Éléments décoratifs discrets - style école élémentaire */
+.main-content::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(59, 130, 246, 0.03) 35px, rgba(59, 130, 246, 0.03) 70px);
+    z-index: 0;
+    pointer-events: none;
 }
 
 /* Hero section */
@@ -156,30 +231,53 @@ body {
     flex-wrap: wrap;
 }
 
-/* Buttons */
+/* Buttons - Style Pro & Fun */
 .btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 15px 30px;
+    padding: 12px 24px;
     border: none;
     border-radius: var(--border-radius);
     font-weight: 600;
+    font-size: 0.95rem;
     text-decoration: none;
     cursor: pointer;
     transition: var(--transition);
-    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.3px;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--accent-color), #f97316);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
     color: var(--white);
-    box-shadow: var(--shadow);
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
 }
 
 .btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%);
 }
 
 .btn-secondary {
@@ -194,14 +292,15 @@ body {
 }
 
 .btn-game {
-    background: linear-gradient(135deg, var(--success-color), #059669);
+    background: linear-gradient(135deg, var(--success-color) 0%, #059669 100%);
     color: var(--white);
-    box-shadow: var(--shadow);
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
 }
 
 .btn-game:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+    background: linear-gradient(135deg, var(--success-light) 0%, var(--success-color) 100%);
 }
 
 .btn-methode {
@@ -1360,14 +1459,21 @@ body {
 
 /* Footer */
 .footer {
-    background: var(--text-color);
+    background: linear-gradient(135deg, #1F2937 0%, #111827 100%);
     color: var(--white);
     text-align: center;
-    padding: 30px 0;
+    padding: 40px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 60px;
 }
 
 .footer-content p {
+    font-size: 0.95rem;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
     opacity: 0.8;
+    margin: 0;
+    letter-spacing: 0.3px;
 }
 
 /* Responsive pour les catégories de jeux */

@@ -1,0 +1,1233 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil - Aram{% endblock %}
+
+{% block content %}
+<div class="cartes-container">
+    <!-- Hero Section avec Aram -->
+    <div class="hero-cartes">
+        <div class="aram-hero-card">
+            <div class="aram-avatar-large">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h1 class="hero-title-cartes">Salut ! Je suis Aram ! 👋</h1>
+            <p class="hero-subtitle-cartes">Ton assistant pour apprendre de manière amusante !</p>
+        </div>
+    </div>
+
+    <!-- Section Parcours Actifs (si connecté) -->
+    {% if parent_id and sessions_actives %}
+    <div class="section-cartes">
+        <div class="section-header-cartes">
+            <h2 class="section-title-cartes">
+                <i class="fas fa-route"></i> Mes Parcours
+            </h2>
+            <a href="{{ url_for('dashboard_parent') }}" class="btn-link-cartes">
+                Voir tout <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        <div class="cartes-grid">
+            {% for session in sessions_actives %}
+            <div class="carte-parcours" onclick="window.location.href='/sessions/{{ session._id }}/play'">
+                <div class="carte-header-parcours" style="background: linear-gradient(135deg, {{ session.matiere|lower == 'math' and '#667eea' or session.matiere|lower == 'français' and '#10b981' or '#dc2626' }}, {{ session.matiere|lower == 'math' and '#764ba2' or session.matiere|lower == 'français' and '#059669' or '#b91c1c' }});">
+                    <div class="carte-icon-parcours">
+                        <i class="fas fa-{{ session.matiere|lower == 'math' and 'calculator' or session.matiere|lower == 'français' and 'book' or 'globe' }}"></i>
+                    </div>
+                    <div class="carte-badge-statut statut-{{ session.statut }}">
+                        {{ session.statut|replace('planifiee', 'Planifié')|replace('en_cours', 'En cours')|replace('terminee', 'Terminé') }}
+                    </div>
+                </div>
+                <div class="carte-body-parcours">
+                    <h3 class="carte-titre-parcours">{{ session.titre }}</h3>
+                    <p class="carte-description-parcours">{{ session.description or 'Parcours personnalisé' }}</p>
+                    <div class="carte-meta-parcours">
+                        <span class="meta-item">
+                            <i class="fas fa-book"></i> {{ session.matiere }}
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-clock"></i> {{ session.duree_minutes or 30 }} min
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-list-ol"></i> {{ session.nombre_exercices or 5 }} exercices
+                        </span>
+                    </div>
+                </div>
+                <div class="carte-footer-parcours">
+                    <button class="btn-carte btn-primary-carte">
+                        {% if session.statut == 'planifiee' %}
+                            <i class="fas fa-play"></i> Commencer
+                        {% elif session.statut == 'en_cours' %}
+                            <i class="fas fa-play-circle"></i> Continuer
+                        {% else %}
+                            <i class="fas fa-eye"></i> Voir
+                        {% endif %}
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+            
+            <!-- Carte pour créer un nouveau parcours -->
+            <div class="carte-parcours carte-nouveau" onclick="window.location.href='{{ url_for('session_create') }}'">
+                <div class="carte-body-parcours" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 200px;">
+                    <div class="carte-icon-nouveau">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <h3 class="carte-titre-parcours">Créer un parcours</h3>
+                    <p class="carte-description-parcours">Personnalise un parcours pour ton enfant</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Section Leçons (Point de départ) -->
+    <div class="section-cartes" id="lecons">
+        <div class="section-header-cartes">
+            <h2 class="section-title-cartes">
+                <i class="fas fa-book-open"></i> Leçons
+            </h2>
+            <p class="section-description-cartes">Commence par apprendre avec les leçons ! 📚</p>
+        </div>
+        
+        <!-- Leçons Français -->
+        {% if lecons_francais or lecons_fr %}
+        <div class="categorie-cartes">
+            <h3 class="categorie-title">
+                <i class="fas fa-book" style="color: #10b981;"></i> Français
+            </h3>
+            <div class="cartes-grid">
+                {% for lecon in lecons_francais %}
+                <div class="carte-lecon" onclick="ouvrirLecon('{{ lecon._id }}', '{{ lecon.numero }}')">
+                    <div class="carte-header-lecon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <div class="carte-icon-lecon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="carte-numero-lecon">Leçon {{ lecon.numero }}</div>
+                    </div>
+                    <div class="carte-body-lecon">
+                        <h3 class="carte-titre-lecon">{{ lecon.titre }}</h3>
+                        <p class="carte-description-lecon">{{ lecon.description }}</p>
+                        <div class="carte-meta-lecon">
+                            <span class="badge-niveau badge-{{ lecon.niveau|lower }}">{{ lecon.niveau }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                
+                {% for lecon in lecons_fr %}
+                <div class="carte-lecon" onclick="ouvrirExercice('{{ lecon.id }}', 'lecon')">
+                    <div class="carte-header-lecon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <div class="carte-icon-lecon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="carte-numero-lecon">{{ lecon.nom }}</div>
+                    </div>
+                    <div class="carte-body-lecon">
+                        <h3 class="carte-titre-lecon">{{ lecon.nom }}</h3>
+                        <p class="carte-description-lecon">{{ lecon.description }}</p>
+                        <div class="carte-meta-lecon">
+                            {% for niveau in lecon.niveau %}
+                            <span class="badge-niveau badge-{{ niveau|lower }}">{{ niveau }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Leçons Math -->
+        {% if lecons_math %}
+        <div class="categorie-cartes">
+            <h3 class="categorie-title">
+                <i class="fas fa-calculator" style="color: #667eea;"></i> Mathématiques
+            </h3>
+            <div class="cartes-grid">
+                {% for lecon in lecons_math %}
+                <div class="carte-lecon" onclick="ouvrirExercice('{{ lecon.id }}', 'lecon')">
+                    <div class="carte-header-lecon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <div class="carte-icon-lecon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="carte-numero-lecon">{{ lecon.nom }}</div>
+                    </div>
+                    <div class="carte-body-lecon">
+                        <h3 class="carte-titre-lecon">{{ lecon.nom }}</h3>
+                        <p class="carte-description-lecon">{{ lecon.description }}</p>
+                        <div class="carte-meta-lecon">
+                            {% for niveau in lecon.niveau %}
+                            <span class="badge-niveau badge-{{ niveau|lower }}">{{ niveau }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Leçons Anglais -->
+        {% if lecons_anglais or lecons_ang %}
+        <div class="categorie-cartes">
+            <h3 class="categorie-title">
+                <i class="fas fa-globe" style="color: #dc2626;"></i> Anglais
+            </h3>
+            <div class="cartes-grid">
+                {% for lecon in lecons_anglais %}
+                <div class="carte-lecon" onclick="ouvrirLecon('{{ lecon._id }}', '{{ lecon.numero }}')">
+                    <div class="carte-header-lecon" style="background: linear-gradient(135deg, #dc2626, #b91c1c);">
+                        <div class="carte-icon-lecon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="carte-numero-lecon">Leçon {{ lecon.numero }}</div>
+                    </div>
+                    <div class="carte-body-lecon">
+                        <h3 class="carte-titre-lecon">{{ lecon.titre }}</h3>
+                        <p class="carte-description-lecon">{{ lecon.description }}</p>
+                        <div class="carte-meta-lecon">
+                            <span class="badge-niveau badge-{{ lecon.niveau|lower }}">{{ lecon.niveau }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                
+                {% for lecon in lecons_ang %}
+                <div class="carte-lecon" onclick="ouvrirExercice('{{ lecon.id }}', 'lecon')">
+                    <div class="carte-header-lecon" style="background: linear-gradient(135deg, #dc2626, #b91c1c);">
+                        <div class="carte-icon-lecon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="carte-numero-lecon">{{ lecon.nom }}</div>
+                    </div>
+                    <div class="carte-body-lecon">
+                        <h3 class="carte-titre-lecon">{{ lecon.nom }}</h3>
+                        <p class="carte-description-lecon">{{ lecon.description }}</p>
+                        <div class="carte-meta-lecon">
+                            {% for niveau in lecon.niveau %}
+                            <span class="badge-niveau badge-{{ niveau|lower }}">{{ niveau }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Section Méthodes -->
+    {% if methodes_math %}
+    <div class="section-cartes" id="methodes">
+        <div class="section-header-cartes">
+            <h2 class="section-title-cartes">
+                <i class="fas fa-magic"></i> Méthodes Mathématiques
+            </h2>
+            <p class="section-description-cartes">Apprends les techniques de calcul avec Aram ! ✨</p>
+        </div>
+        <div class="cartes-grid">
+            {% for methode in methodes_math %}
+            <div class="carte-methode" onclick="ouvrirExercice('{{ methode.id }}', 'methode')">
+                <div class="carte-header-methode" style="background: linear-gradient(135deg, {{ methode.couleur }}, {{ methode.couleur }}dd);">
+                    <div class="carte-icon-methode">
+                        <i class="fas fa-{{ methode.icone }}"></i>
+                    </div>
+                </div>
+                <div class="carte-body-methode">
+                    <h3 class="carte-titre-methode">{{ methode.nom }}</h3>
+                    <p class="carte-description-methode">{{ methode.description }}</p>
+                    <div class="carte-meta-methode">
+                        {% for niveau in methode.niveau %}
+                        <span class="badge-niveau badge-{{ niveau|lower }}">{{ niveau }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Section Jeux -->
+    {% if jeux_math or jeux_francais %}
+    <div class="section-cartes" id="jeux">
+        <div class="section-header-cartes">
+            <h2 class="section-title-cartes">
+                <i class="fas fa-gamepad"></i> Jeux
+            </h2>
+            <p class="section-description-cartes">Joue et apprends en t'amusant ! 🎮</p>
+        </div>
+        
+        <!-- Jeux Math -->
+        {% if jeux_math %}
+        <div class="categorie-cartes">
+            <h3 class="categorie-title">
+                <i class="fas fa-calculator" style="color: #667eea;"></i> Mathématiques
+            </h3>
+            <div class="cartes-grid">
+                {% for jeu in jeux_math %}
+                <div class="carte-jeu" onclick="ouvrirExercice('{{ jeu.id }}', 'jeu')">
+                    <div class="carte-header-jeu" style="background: linear-gradient(135deg, {{ jeu.couleur }}, {{ jeu.couleur }}dd);">
+                        <div class="carte-icon-jeu">
+                            <i class="fas fa-{{ jeu.icone }}"></i>
+                        </div>
+                    </div>
+                    <div class="carte-body-jeu">
+                        <h3 class="carte-titre-jeu">{{ jeu.nom }}</h3>
+                        <p class="carte-description-jeu">{{ jeu.description }}</p>
+                        <div class="carte-meta-jeu">
+                            {% for niveau in jeu.niveau %}
+                            <span class="badge-niveau badge-{{ niveau|lower }}">{{ niveau }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Jeux Français -->
+        {% if jeux_francais %}
+        <div class="categorie-cartes">
+            <h3 class="categorie-title">
+                <i class="fas fa-book" style="color: #10b981;"></i> Français
+            </h3>
+            <div class="cartes-grid">
+                {% for jeu in jeux_francais %}
+                <div class="carte-jeu" onclick="ouvrirExercice('{{ jeu.id }}', 'jeu')">
+                    <div class="carte-header-jeu" style="background: linear-gradient(135deg, {{ jeu.couleur }}, {{ jeu.couleur }}dd);">
+                        <div class="carte-icon-jeu">
+                            <i class="fas fa-{{ jeu.icone }}"></i>
+                        </div>
+                    </div>
+                    <div class="carte-body-jeu">
+                        <h3 class="carte-titre-jeu">{{ jeu.nom }}</h3>
+                        <p class="carte-description-jeu">{{ jeu.description }}</p>
+                        <div class="carte-meta-jeu">
+                            {% for niveau in jeu.niveau %}
+                            <span class="badge-niveau badge-{{ niveau|lower }}">{{ niveau }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<!-- Modal pour afficher l'exercice -->
+<div id="exerciceModal" class="modal-exercice" style="display: none;">
+    <div class="modal-content-exercice">
+        <div class="modal-header-exercice">
+            <h3 id="modalTitleExercice">Chargement...</h3>
+            <button class="modal-close-exercice" onclick="fermerModalExercice()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body-exercice" id="modalBodyExercice">
+            <div style="text-align: center; padding: 40px;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--primary-color);"></i>
+                <p style="margin-top: 20px;">Chargement...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.cartes-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.hero-cartes {
+    margin-bottom: 50px;
+}
+
+.aram-hero-card {
+    background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+    color: white;
+    padding: 60px 50px;
+    border-radius: var(--border-radius-xl);
+    text-align: center;
+    box-shadow: var(--shadow-xl);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.aram-hero-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.aram-avatar-large {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+.hero-title-cartes {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3rem;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-subtitle-cartes {
+    font-size: 1.3rem;
+    opacity: 0.9;
+}
+
+.section-cartes {
+    margin-bottom: 60px;
+}
+
+.section-header-cartes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.section-title-cartes {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+}
+
+.section-description-cartes {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}
+
+.btn-link-cartes {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.btn-link-cartes:hover {
+    gap: 12px;
+    color: var(--secondary-color);
+}
+
+.cartes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+    padding: 20px 0;
+}
+
+.categorie-cartes {
+    margin-bottom: 50px;
+}
+
+.categorie-title {
+    font-size: 1.5rem;
+    font-family: 'Fredoka One', cursive;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+}
+
+/* Cartes Parcours */
+.carte-parcours {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.carte-parcours:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.carte-parcours.carte-nouveau {
+    border: 2px dashed #cbd5e1;
+    background: #f8fafc;
+}
+
+.carte-parcours.carte-nouveau:hover {
+    border-color: var(--primary-color);
+    background: #f0f4ff;
+}
+
+.carte-header-parcours {
+    padding: 25px;
+    color: white;
+    position: relative;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.carte-icon-parcours {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.carte-badge-statut {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+}
+
+.statut-planifiee {
+    background: rgba(251, 191, 36, 0.9);
+    color: #92400e;
+}
+
+.statut-en_cours {
+    background: rgba(59, 130, 246, 0.9);
+    color: white;
+}
+
+.statut-terminee {
+    background: rgba(16, 185, 129, 0.9);
+    color: white;
+}
+
+.carte-body-parcours {
+    padding: 25px;
+    flex: 1;
+}
+
+.carte-titre-parcours {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.carte-description-parcours {
+    color: #6b7280;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.carte-meta-parcours {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: #6b7280;
+    background: #f3f4f6;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.carte-footer-parcours {
+    padding: 20px 25px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.carte-icon-nouveau {
+    font-size: 4rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+/* Cartes Leçons */
+.carte-lecon {
+    background: var(--white);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: var(--transition);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid #E5E7EB;
+    position: relative;
+}
+
+.carte-lecon:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.carte-header-lecon {
+    padding: 35px;
+    color: white;
+    text-align: center;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+.carte-icon-lecon {
+    font-size: 3.5rem;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+}
+
+.carte-numero-lecon {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    font-weight: 600;
+}
+
+.carte-body-lecon {
+    padding: 25px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.carte-titre-lecon {
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+    margin-bottom: 8px;
+    line-height: 1.4;
+    letter-spacing: -0.3px;
+}
+
+.carte-description-lecon {
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    flex: 1;
+    line-height: 1.6;
+}
+
+.carte-meta-lecon {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+/* Cartes Méthodes */
+.carte-methode {
+    background: var(--white);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: var(--transition);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid #E5E7EB;
+    position: relative;
+}
+
+.carte-methode:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--math-color);
+}
+
+.carte-header-methode {
+    padding: 45px;
+    color: white;
+    text-align: center;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+.carte-icon-methode {
+    font-size: 3.5rem;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+}
+
+.carte-body-methode {
+    padding: 25px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.carte-titre-methode {
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+    margin-bottom: 8px;
+    line-height: 1.4;
+    letter-spacing: -0.3px;
+}
+
+.carte-description-methode {
+    color: #6b7280;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    flex: 1;
+    line-height: 1.6;
+}
+
+.carte-meta-methode {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+/* Cartes Jeux */
+.carte-jeu {
+    background: var(--white);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: var(--transition);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid #E5E7EB;
+    position: relative;
+}
+
+.carte-jeu:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--success-color);
+}
+
+.carte-header-jeu {
+    padding: 45px;
+    color: white;
+    text-align: center;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+.carte-icon-jeu {
+    font-size: 3.5rem;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+}
+
+.carte-body-jeu {
+    padding: 25px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.carte-titre-jeu {
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+    margin-bottom: 8px;
+    line-height: 1.4;
+    letter-spacing: -0.3px;
+}
+
+.carte-description-jeu {
+    color: #6b7280;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    flex: 1;
+    line-height: 1.6;
+}
+
+.carte-meta-jeu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+/* Badges */
+.badge-niveau {
+    padding: 6px 12px;
+    border-radius: var(--border-radius-full);
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-fast);
+    letter-spacing: 0.2px;
+}
+
+.badge-niveau:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+}
+
+.badge-cp { 
+    background: #FEF3C7; 
+    color: #92400E; 
+    border-color: #FCD34D;
+}
+.badge-ce1 { 
+    background: #DBEAFE; 
+    color: #1E40AF; 
+    border-color: #60A5FA;
+}
+.badge-ce2 { 
+    background: #D1FAE5; 
+    color: #065F46; 
+    border-color: #34D399;
+}
+.badge-cm1 { 
+    background: #FCE7F3; 
+    color: #9F1239; 
+    border-color: #F472B6;
+}
+.badge-cm2 { 
+    background: #E9D5FF; 
+    color: #6B21A8; 
+    border-color: #A78BFA;
+}
+
+/* Boutons */
+.btn-carte {
+    width: 100%;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-carte::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+.btn-carte:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary-carte {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+    border: none;
+}
+
+.btn-primary-carte:hover {
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+}
+
+/* Modal Exercice */
+.modal-exercice {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content-exercice {
+    background: var(--white);
+    border-radius: var(--border-radius-xl);
+    max-width: 1200px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header-exercice {
+    padding: 24px 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+
+.modal-header-exercice h3 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.modal-close-exercice {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close-exercice:hover {
+    background: rgba(255,255,255,0.3);
+    transform: rotate(90deg);
+}
+
+.modal-body-exercice {
+    padding: 32px;
+    overflow-y: auto;
+    flex: 1;
+    background: var(--bg-light);
+}
+
+.lecon-content-modal {
+    padding: 20px;
+}
+
+.lecon-body-modal {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    line-height: 1.8;
+    font-size: 1.1rem;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.lecon-body-modal img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.lecon-body-modal h1,
+.lecon-body-modal h2,
+.lecon-body-modal h3,
+.lecon-body-modal h4 {
+    color: var(--primary-color);
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.lecon-body-modal p {
+    margin-bottom: 15px;
+}
+
+.lecon-body-modal ul,
+.lecon-body-modal ol {
+    margin-left: 30px;
+    margin-bottom: 15px;
+}
+
+.lecon-body-modal li {
+    margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+    .cartes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .section-header-cartes {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .hero-title-cartes {
+        font-size: 1.8rem;
+    }
+    
+    .aram-hero-card {
+        padding: 30px 20px;
+    }
+    
+    .modal-content-exercice {
+        max-height: 95vh;
+    }
+}
+</style>
+
+<script>
+function ouvrirLecon(leconId, numero) {
+    // Ouvrir la leçon depuis MongoDB
+    const modal = document.getElementById('exerciceModal');
+    const modalTitle = document.getElementById('modalTitleExercice');
+    const modalBody = document.getElementById('modalBodyExercice');
+    
+    modal.style.display = 'flex';
+    modalTitle.textContent = 'Chargement...';
+    modalBody.innerHTML = `
+        <div style="text-align: center; padding: 40px;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--primary-color);"></i>
+            <p style="margin-top: 20px;">Chargement de la leçon...</p>
+        </div>
+    `;
+    
+    fetch(`/api/lecons/${numero}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                modalBody.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #dc2626;"></i>
+                        <p style="margin-top: 20px; color: #dc2626;">${data.error}</p>
+                        <button class="btn-carte btn-primary-carte" onclick="fermerModalExercice()" style="margin-top: 20px;">
+                            Fermer
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            modalTitle.textContent = data.titre || `Leçon ${data.numero}`;
+            modalBody.innerHTML = `
+                <div class="lecon-content-modal">
+                    <div class="lecon-body-modal">
+                        ${data.contenu || data.description || 'Contenu de la leçon'}
+                    </div>
+                    <div style="margin-top: 30px; text-align: center;">
+                        <button class="btn-carte btn-primary-carte" onclick="fermerModalExercice()">
+                            <i class="fas fa-check"></i> J'ai terminé cette leçon
+                        </button>
+                    </div>
+                </div>
+            `;
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            modalBody.innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #dc2626;"></i>
+                    <p style="margin-top: 20px; color: #dc2626;">Erreur lors du chargement de la leçon.</p>
+                    <button class="btn-carte btn-primary-carte" onclick="fermerModalExercice()" style="margin-top: 20px;">
+                        Fermer
+                    </button>
+                </div>
+            `;
+        });
+}
+
+function ouvrirExercice(exerciceId, type) {
+    // Charger le composant de l'exercice
+    const modal = document.getElementById('exerciceModal');
+    const modalTitle = document.getElementById('modalTitleExercice');
+    const modalBody = document.getElementById('modalBodyExercice');
+    
+    modal.style.display = 'flex';
+    modalTitle.textContent = 'Chargement...';
+    modalBody.innerHTML = `
+        <div style="text-align: center; padding: 40px;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--primary-color);"></i>
+            <p style="margin-top: 20px;">Chargement de l'exercice...</p>
+        </div>
+    `;
+    
+    fetch(`/api/exercice/component/${exerciceId}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Erreur lors du chargement');
+            }
+            return response.text();
+        })
+        .then(html => {
+            modalBody.innerHTML = html;
+            
+            // Récupérer le titre depuis le composant
+            const titreElement = modalBody.querySelector('.component-header h3');
+            if (titreElement) {
+                modalTitle.textContent = titreElement.textContent;
+            }
+            
+            // Exécuter les scripts dans le composant chargé
+            const scripts = modalBody.querySelectorAll('script');
+            scripts.forEach(oldScript => {
+                const newScript = document.createElement('script');
+                if (oldScript.src) {
+                    newScript.src = oldScript.src;
+                } else {
+                    newScript.textContent = oldScript.textContent;
+                }
+                oldScript.parentNode.replaceChild(newScript, oldScript);
+            });
+            
+            // Ajouter le bouton de fermeture dans le composant
+            const completionButton = document.createElement('div');
+            completionButton.style.cssText = 'margin-top: 20px; text-align: center;';
+            completionButton.innerHTML = `
+                <button class="btn-carte btn-primary-carte" onclick="fermerModalExercice()">
+                    <i class="fas fa-check"></i> J'ai terminé
+                </button>
+            `;
+            modalBody.appendChild(completionButton);
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            modalBody.innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #dc2626;"></i>
+                    <p style="margin-top: 20px; color: #dc2626;">Erreur lors du chargement de l'exercice.</p>
+                    <button class="btn-carte btn-primary-carte" onclick="fermerModalExercice()" style="margin-top: 20px;">
+                        Fermer
+                    </button>
+                </div>
+            `;
+        });
+}
+
+function afficherModalExercice(titre, contenu, type) {
+    const modal = document.getElementById('exerciceModal');
+    const modalTitle = document.getElementById('modalTitleExercice');
+    const modalBody = document.getElementById('modalBodyExercice');
+    
+    modal.style.display = 'flex';
+    modalTitle.textContent = titre;
+    
+    if (type === 'lecon') {
+        modalBody.innerHTML = `
+            <div class="lecon-content-modal">
+                <div class="lecon-body-modal">
+                    ${contenu}
+                </div>
+                <div style="margin-top: 30px; text-align: center;">
+                    <button class="btn-carte btn-primary-carte" onclick="fermerModalExercice()">
+                        <i class="fas fa-check"></i> J'ai terminé cette leçon
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+}
+
+function fermerModalExercice() {
+    document.getElementById('exerciceModal').style.display = 'none';
+}
+
+// Fermer le modal en cliquant à l'extérieur
+document.getElementById('exerciceModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        fermerModalExercice();
+    }
+});
+
+// Fermer avec Échap
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        fermerModalExercice();
+    }
+});
+</script>
+{% endblock %}
+

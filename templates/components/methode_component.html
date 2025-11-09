@@ -1,0 +1,185 @@
+<div class="methode-component" data-exercice-id="{{ exercice.id }}">
+    <div class="component-header">
+        <h3>{{ exercice.nom }}</h3>
+        <p class="component-description">{{ exercice.description }}</p>
+    </div>
+    
+    <div class="methode-interface">
+        <div id="methodeExpliquee" class="methode-expliquee" style="display: none;">
+            <div class="aram-message">
+                <div class="aram-avatar-small">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <p id="aramMessageMethode">Aram dit : "..."</p>
+            </div>
+            <div class="etapes-container">
+                <h4>Étapes :</h4>
+                <div id="etapesListMethode" class="etapes-list"></div>
+            </div>
+        </div>
+        
+        <div id="reponseAreaMethode" class="reponse-area" style="display: none;">
+            <h3>Aram dit : "Ta réponse :"</h3>
+            <div class="reponse-input">
+                <input type="number" id="reponseInputMethode" placeholder="Entre ta réponse" autocomplete="off">
+                <button class="btn btn-primary" onclick="verifierReponseMethode()">
+                    <i class="fas fa-check"></i> Vérifier
+                </button>
+            </div>
+        </div>
+        
+        <div id="resultatAreaMethode" class="resultat-area" style="display: none;">
+            <div id="resultatMessageMethode"></div>
+        </div>
+        
+        <div class="methode-actions">
+            <button class="btn btn-primary" onclick="genererExerciceMethode({{ methode_id }})">
+                <i class="fas fa-play"></i> Générer un exercice
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+let exerciceMethodeActuel = null;
+const methodeId = {{ methode_id }};
+
+function genererExerciceMethode(methodeId) {
+    // Générer un exercice aléatoire
+    const a = Math.floor(Math.random() * 20) + 1;
+    const b = Math.floor(Math.random() * 20) + 1;
+    
+    fetch('/api/methode-exercice', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            a: a,
+            b: b,
+            methode: methodeId
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        exerciceMethodeActuel = data;
+        document.getElementById('aramMessageMethode').textContent = `Aram dit : "${data.message_aram}"`;
+        
+        const etapesList = document.getElementById('etapesListMethode');
+        etapesList.innerHTML = '';
+        data.etapes.forEach((etape, index) => {
+            const etapeDiv = document.createElement('div');
+            etapeDiv.className = 'etape';
+            etapeDiv.textContent = etape;
+            etapesList.appendChild(etapeDiv);
+        });
+        
+        document.getElementById('methodeExpliquee').style.display = 'block';
+        document.getElementById('reponseAreaMethode').style.display = 'block';
+        document.getElementById('resultatAreaMethode').style.display = 'none';
+        document.getElementById('reponseInputMethode').value = '';
+        document.getElementById('reponseInputMethode').focus();
+    })
+    .catch(error => {
+        console.error('Erreur:', error);
+        alert('Erreur lors du chargement de l\'exercice.');
+    });
+}
+
+function verifierReponseMethode() {
+    const reponseInput = document.getElementById('reponseInputMethode');
+    const reponse = parseInt(reponseInput.value);
+    
+    if (isNaN(reponse)) {
+        alert('Aram dit : "Entre un nombre valide !" 🤖');
+        return;
+    }
+    
+    if (!exerciceMethodeActuel) {
+        alert('Aram dit : "Génère d\'abord un exercice !" 🤖');
+        return;
+    }
+    
+    fetch('/api/verifier', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            reponse: reponse,
+            resultat_attendu: exerciceMethodeActuel.resultat
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        const resultatArea = document.getElementById('resultatAreaMethode');
+        const resultatMessage = document.getElementById('resultatMessageMethode');
+        
+        if (data.correct) {
+            resultatMessage.innerHTML = `
+                <div class="resultat-correct">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>${data.message}</h3>
+                    <p>${data.message_aram}</p>
+                </div>
+            `;
+        } else {
+            resultatMessage.innerHTML = `
+                <div class="resultat-incorrect">
+                    <i class="fas fa-times-circle"></i>
+                    <h3>${data.message}</h3>
+                    <p>${data.message_aram}</p>
+                    <p><strong>La bonne réponse était : ${exerciceMethodeActuel.resultat}</strong></p>
+                </div>
+            `;
+        }
+        
+        resultatArea.style.display = 'block';
+        reponseInput.value = '';
+    })
+    .catch(error => {
+        console.error('Erreur:', error);
+        alert('Erreur lors de la vérification.');
+    });
+}
+
+// Permettre de valider avec Entrée
+document.getElementById('reponseInputMethode').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        verifierReponseMethode();
+    }
+});
+</script>
+
+<style>
+.methode-component {
+    padding: 20px;
+}
+
+.component-header {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.component-header h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.component-description {
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.methode-interface {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.methode-actions {
+    text-align: center;
+    margin-top: 20px;
+}
+</style>
+

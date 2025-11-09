@@ -120,7 +120,7 @@ class Session:
     """Modèle pour les sessions d'apprentissage"""
     
     def __init__(self, enfant_id, parent_id, titre, description, matiere, 
-                 contenu_exercices, nombre_exercices=5, duree_estimee=None):
+                 contenu_exercices, nombre_exercices=5, duree_estimee=None, duree_minutes=None):
         self.enfant_id = enfant_id
         self.parent_id = parent_id
         self.titre = titre
@@ -129,6 +129,7 @@ class Session:
         self.contenu_exercices = contenu_exercices  # Liste ou JSON
         self.nombre_exercices = nombre_exercices
         self.duree_estimee = duree_estimee
+        self.duree_minutes = duree_minutes  # Durée en minutes fixée par le parent
         self.statut = 'planifiee'  # planifiee, en_cours, terminee
         self.score = 0
         self.score_max = 0
@@ -150,6 +151,7 @@ class Session:
             'contenu_exercices': self.contenu_exercices,
             'nombre_exercices': self.nombre_exercices,
             'duree_estimee': self.duree_estimee,
+            'duree_minutes': self.duree_minutes,
             'statut': self.statut,
             'score': self.score,
             'score_max': self.score_max,
@@ -174,6 +176,7 @@ class Session:
         session.contenu_exercices = data.get('contenu_exercices')
         session.nombre_exercices = data.get('nombre_exercices', 5)
         session.duree_estimee = data.get('duree_estimee')
+        session.duree_minutes = data.get('duree_minutes')
         session.statut = data.get('statut', 'planifiee')
         session.score = data.get('score', 0)
         session.score_max = data.get('score_max', 0)
@@ -277,4 +280,100 @@ class Lecon:
         lecon.date_creation = data.get('date_creation')
         lecon.active = data.get('active', True)
         return lecon
+
+
+class Exercice:
+    """Modèle pour les exercices (méthodes, jeux, leçons)"""
+    
+    def __init__(self, id_exercice, type_exercice, categorie, matiere, nom, description, 
+                 niveau, url, icone='book', couleur='#667eea', actif=True, **kwargs):
+        self.id = id_exercice
+        self.type = type_exercice  # methode, jeu, lecon
+        self.categorie = categorie  # methodes, jeux, lecons
+        self.matiere = matiere  # Math, Français, Anglais
+        self.nom = nom
+        self.description = description
+        self.niveau = niveau if isinstance(niveau, list) else [niveau]  # Liste de niveaux
+        self.url = url
+        self.icone = icone
+        self.couleur = couleur
+        self.actif = actif
+        
+        # Propriétés spécifiques selon le type
+        self.methode_id = kwargs.get('methode_id', None)  # Pour les méthodes math
+        self.lecon_numero = kwargs.get('lecon_numero', None)  # Pour les leçons
+        
+        # Métadonnées
+        self.date_creation = datetime.utcnow()
+        self.date_modification = datetime.utcnow()
+    
+    def to_dict(self):
+        """Convertir en dictionnaire"""
+        return {
+            'id': self.id,
+            'type': self.type,
+            'categorie': self.categorie,
+            'matiere': self.matiere,
+            'nom': self.nom,
+            'description': self.description,
+            'niveau': self.niveau,
+            'url': self.url,
+            'icone': self.icone,
+            'couleur': self.couleur,
+            'actif': self.actif,
+            'methode_id': self.methode_id,
+            'lecon_numero': self.lecon_numero,
+            'date_creation': self.date_creation,
+            'date_modification': self.date_modification
+        }
+    
+    def to_json(self):
+        """Convertir en JSON (sans les dates pour compatibilité)"""
+        return {
+            'id': self.id,
+            'type': self.type,
+            'categorie': self.categorie,
+            'matiere': self.matiere,
+            'nom': self.nom,
+            'description': self.description,
+            'niveau': self.niveau,
+            'url': self.url,
+            'icone': self.icone,
+            'couleur': self.couleur,
+            'actif': self.actif,
+            'methode_id': self.methode_id,
+            'lecon_numero': self.lecon_numero
+        }
+    
+    @staticmethod
+    def from_dict(data):
+        """Créer depuis un dictionnaire"""
+        exercice = Exercice.__new__(Exercice)
+        exercice.id = data.get('id')
+        exercice.type = data.get('type')
+        exercice.categorie = data.get('categorie')
+        exercice.matiere = data.get('matiere')
+        exercice.nom = data.get('nom')
+        exercice.description = data.get('description')
+        exercice.niveau = data.get('niveau', [])
+        exercice.url = data.get('url')
+        exercice.icone = data.get('icone', 'book')
+        exercice.couleur = data.get('couleur', '#667eea')
+        exercice.actif = data.get('actif', True)
+        exercice.methode_id = data.get('methode_id')
+        exercice.lecon_numero = data.get('lecon_numero')
+        exercice.date_creation = data.get('date_creation', datetime.utcnow())
+        exercice.date_modification = data.get('date_modification', datetime.utcnow())
+        return exercice
+    
+    def est_compatible_niveau(self, niveau):
+        """Vérifier si l'exercice est compatible avec un niveau"""
+        return niveau in self.niveau
+    
+    def est_actif(self):
+        """Vérifier si l'exercice est actif"""
+        return self.actif
+    
+    def __repr__(self):
+        return f"<Exercice {self.id}: {self.nom} ({self.matiere})>"
 

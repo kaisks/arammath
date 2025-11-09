@@ -1,0 +1,170 @@
+<div class="lecon-component" data-exercice-id="{{ exercice.id }}">
+    <div class="component-header">
+        <h3>{{ exercice.nom }}</h3>
+        <p class="component-description">{{ exercice.description }}</p>
+    </div>
+    
+    <div class="lecon-interface">
+        {% if lecon_data %}
+            <div class="lecon-content">
+                <div class="lecon-body">
+                    {{ lecon_data.contenu | safe }}
+                </div>
+                
+                {% if lecon_data.exercices %}
+                <div class="lecon-exercices">
+                    <h4>Exercices</h4>
+                    <div class="exercices-list">
+                        {% for exercice_item in lecon_data.exercices %}
+                        <div class="exercice-item">
+                            <p>{{ exercice_item.question }}</p>
+                            <input type="text" class="exercice-input" placeholder="Ta réponse">
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        {% else %}
+            <div class="lecon-redirect">
+                <div class="lecon-placeholder">
+                    <i class="fas fa-book-open" style="font-size: 3rem; color: #cbd5e1; margin-bottom: 20px;"></i>
+                    <p style="color: #6b7280; margin-bottom: 20px;">Cette leçon sera bientôt disponible.</p>
+                    <p style="color: #9ca3af; font-size: 0.9rem;">Le contenu est en cours de préparation.</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.lecon-component {
+    padding: 20px;
+}
+
+.component-header {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.component-header h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.component-description {
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.lecon-interface {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.lecon-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.lecon-body {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.lecon-body h1,
+.lecon-body h2,
+.lecon-body h3,
+.lecon-body h4 {
+    color: var(--primary-color);
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.lecon-body p {
+    margin-bottom: 15px;
+}
+
+.lecon-body ul,
+.lecon-body ol {
+    margin-left: 30px;
+    margin-bottom: 15px;
+}
+
+.lecon-body li {
+    margin-bottom: 8px;
+}
+
+.lecon-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.lecon-body pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.poeme-lecon-content {
+    width: 100%;
+}
+
+.poeme-text {
+    text-align: center;
+}
+
+.poeme-etapes ol {
+    list-style-type: decimal;
+}
+
+.poeme-message {
+    margin-top: 20px;
+}
+
+.lecon-exercices {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid #e5e7eb;
+}
+
+.lecon-exercices h4 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.exercice-item {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+.exercice-input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: 2px solid #e5e7eb;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.lecon-redirect {
+    text-align: center;
+    padding: 40px;
+}
+
+.lecon-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+}
+</style>
+

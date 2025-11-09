@@ -9,6 +9,18 @@ document.addEventListener('DOMContentLoaded', function() {
     // Historique de conversation
     let conversationHistory = [];
     
+    // Variable pour stocker la question à envoyer automatiquement
+    let questionAutoSend = null;
+    
+    // Vérifier si une question est passée en paramètre URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const questionParam = urlParams.get('question');
+    if (questionParam) {
+        // Stocker la question pour l'envoyer automatiquement après le chargement
+        questionAutoSend = decodeURIComponent(questionParam);
+        chatInput.value = questionAutoSend;
+    }
+    
     // Focus automatique sur l'input
     chatInput.focus();
     
@@ -177,6 +189,13 @@ document.addEventListener('DOMContentLoaded', function() {
             sendMessage();
         }
     });
+    
+    // Envoyer automatiquement la question si elle a été passée en paramètre URL
+    if (questionAutoSend) {
+        setTimeout(() => {
+            sendMessage();
+        }, 800); // Délai pour s'assurer que tout est chargé
+    }
     
     // Scroll automatique au chargement
     scrollToBottom();

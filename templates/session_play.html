@@ -1,0 +1,704 @@
+{% extends "base.html" %}
+
+{% block title %}{{ session.get('titre', 'Parcours') }} - Aram{% endblock %}
+
+{% block content %}
+<script>
+// Masquer immédiatement la zone d'exercice AVANT le chargement complet
+(function() {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+            const area = document.getElementById('exerciseArea');
+            if (area) {
+                area.classList.remove('show');
+            }
+        });
+    } else {
+        const area = document.getElementById('exerciseArea');
+        if (area) {
+            area.classList.remove('show');
+        }
+    }
+})();
+</script>
+<div class="session-play-container">
+    <!-- En-tête de la session -->
+    <div class="session-header">
+        <div class="session-header-top">
+            <a href="/sessions/enfant/{{ session.get('enfant_id') }}" class="btn btn-secondary btn-sm">
+                <i class="fas fa-arrow-left"></i> Retour
+            </a>
+            <div class="session-timer" id="sessionTimer">
+                <i class="fas fa-clock"></i>
+                <span id="timerDisplay">--:--</span>
+            </div>
+        </div>
+        <h1 class="session-title">{{ session.get('titre', 'Parcours') }}</h1>
+        <p class="session-description">{{ session.get('description', '') }}</p>
+        <div class="session-meta">
+            <span class="meta-badge">
+                <i class="fas fa-book"></i> {{ session.get('matiere', '') }}
+            </span>
+            <span class="meta-badge">
+                <i class="fas fa-list-ol"></i> {{ session.get('nombre_exercices', 0) }} exercices
+            </span>
+            <span class="meta-badge">
+                <i class="fas fa-clock"></i> {{ session.get('duree_minutes', 30) }} min
+            </span>
+        </div>
+    </div>
+
+    <!-- Barre de progression -->
+    <div class="progress-section">
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+            <span class="progress-text" id="progressText">0 / {{ session.get('nombre_exercices', 0) }} exercices complétés</span>
+        </div>
+        <div class="score-display">
+            <i class="fas fa-trophy"></i>
+            <span>Score : <strong id="currentScore">{{ session.get('score', 0) }}</strong> / <strong id="maxScore">{{ session.get('score_max', 0) }}</strong></span>
+        </div>
+    </div>
+
+    <!-- Liste des exercices -->
+    <div class="exercices-section">
+        <h2><i class="fas fa-tasks"></i> Exercices du parcours</h2>
+        <p class="section-description" style="color: #6b7280; margin-bottom: 20px; font-size: 0.95rem;">
+            Cliquez sur "Commencer" pour démarrer un exercice
+        </p>
+        <div class="exercices-list" id="exercicesList">
+            <div style="text-align: center; padding: 40px; color: #6b7280;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 15px;"></i>
+                <p>Chargement des exercices...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zone d'exercice actif -->
+    <div class="exercise-area" id="exerciseArea">
+        <div class="exercise-header">
+            <h3 id="exerciseTitle">Chargement...</h3>
+            <button class="btn btn-secondary btn-sm" onclick="fermerExercice()">
+                <i class="fas fa-times"></i> Fermer
+            </button>
+        </div>
+        <div class="exercise-content" id="exerciseContent">
+            <!-- Le contenu de l'exercice sera chargé ici -->
+        </div>
+    </div>
+
+    <!-- Message de fin -->
+    <div class="session-complete" id="sessionComplete" style="display: none;">
+        <div class="complete-content">
+            <i class="fas fa-trophy"></i>
+            <h2>Bravo ! Parcours terminé ! 🎉</h2>
+            <p>Tu as complété tous les exercices !</p>
+            <div class="final-score">
+                <p>Score final : <strong id="finalScore">0</strong> / <strong id="finalMaxScore">0</strong></p>
+            </div>
+            <div class="complete-actions">
+                <button class="btn btn-primary" onclick="terminerSession()">
+                    <i class="fas fa-check"></i> Terminer le parcours
+                </button>
+                <a href="/sessions/enfant/{{ session.get('enfant_id') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Retour aux parcours
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.session-play-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.session-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.session-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.session-timer {
+    background: rgba(255,255,255,0.2);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.session-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    margin: 0 0 10px 0;
+}
+
+.session-description {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 15px;
+}
+
+.session-meta {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.meta-badge {
+    background: rgba(255,255,255,0.2);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.progress-section {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.progress-bar-container {
+    background: #e5e7eb;
+    border-radius: 8px;
+    height: 30px;
+    position: relative;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.3s;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+
+.score-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+}
+
+.exercices-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.exercices-section h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.exercices-list {
+    display: grid;
+    gap: 15px;
+}
+
+.exercise-card {
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.exercise-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+    transform: translateY(-2px);
+}
+
+.exercise-card.completed {
+    background: #d1fae5;
+    border-color: #10b981;
+}
+
+.exercise-card.current {
+    background: #dbeafe;
+    border-color: var(--primary-color);
+}
+
+.exercise-info {
+    flex: 1;
+}
+
+.exercise-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.exercise-type {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.exercise-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-badge.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-badge.completed {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.exercise-area {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: none !important; /* Forcer le masquage par défaut */
+    visibility: hidden !important;
+}
+
+.exercise-area.show {
+    display: block !important;
+    visibility: visible !important;
+}
+
+.exercise-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.exercise-header h3 {
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.exercise-content {
+    min-height: 400px;
+}
+
+.session-complete {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    padding: 60px 40px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.complete-content i {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.complete-content h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.final-score {
+    font-size: 1.5rem;
+    margin: 20px 0;
+}
+
+.complete-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+@media (max-width: 768px) {
+    .session-header-top {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .complete-actions {
+        flex-direction: column;
+    }
+}
+</style>
+
+<script>
+const sessionId = '{{ session.get("_id") }}';
+const contenuData = {{ contenu_data | tojson }};
+const exercicesDetails = {{ exercices_details | tojson }};
+const dureeMinutes = {{ session.get('duree_minutes', 30) }};
+let exercicesCompletes = 0;
+let scoreActuel = {{ session.get('score', 0) }};
+let scoreMax = {{ session.get('score_max', 0) }};
+let tempsDebut = null;
+let timerInterval = null;
+
+// Créer le mapping depuis les détails des exercices
+const exerciceMapping = {};
+if (exercicesDetails && Array.isArray(exercicesDetails)) {
+    exercicesDetails.forEach(ex => {
+        if (ex && ex.id) {
+            exerciceMapping[ex.id] = {
+                type: ex.type || ex.type_exercice,
+                url: ex.url,
+                nom: ex.nom,
+                description: ex.description,
+                icone: ex.icone,
+                couleur: ex.couleur
+            };
+        }
+    });
+}
+
+console.log('🔍 Mapping créé:', exerciceMapping);
+console.log('🔍 Nombre d\'exercices dans le mapping:', Object.keys(exerciceMapping).length);
+
+// Initialiser la page
+document.addEventListener('DOMContentLoaded', function() {
+    // FORCER la zone d'exercice à être masquée AVANT tout
+    const exerciseArea = document.getElementById('exerciseArea');
+    if (exerciseArea) {
+        exerciseArea.classList.remove('show');
+    }
+    
+    // Vider le contenu de l'exercice pour éviter tout affichage résiduel
+    const exerciseContent = document.getElementById('exerciseContent');
+    if (exerciseContent) {
+        exerciseContent.innerHTML = '';
+    }
+    
+    initialiserSession();
+    
+    // Générer la liste des exercices
+    genererListeExercices();
+    
+    // Démarrer le timer
+    demarrerTimer();
+    
+    // Debug: vérifier que les données sont bien chargées
+    console.log('📊 Données de la session:', {
+        contenuData: contenuData,
+        exercicesDetails: exercicesDetails,
+        exerciceMapping: exerciceMapping,
+        exercicesCount: contenuData.exercices ? contenuData.exercices.length : 0
+    });
+    
+    // Vérifier que la zone d'exercice est bien masquée
+    console.log('🔍 Zone d\'exercice masquée:', exerciseArea ? exerciseArea.style.display : 'non trouvée');
+});
+
+function initialiserSession() {
+    // Enregistrer le début de la session si pas déjà fait
+    if (!tempsDebut) {
+        tempsDebut = new Date();
+    }
+}
+
+function genererListeExercices() {
+    const listeContainer = document.getElementById('exercicesList');
+    const exercices = contenuData.exercices || [];
+    
+    console.log('📋 Exercices à afficher:', exercices);
+    console.log('📋 Mapping des exercices:', exerciceMapping);
+    console.log('📋 Détails des exercices:', exercicesDetails);
+    
+    listeContainer.innerHTML = '';
+    
+    if (exercices.length === 0) {
+        listeContainer.innerHTML = `
+            <div style="text-align: center; padding: 40px; color: #6b7280;">
+                <i class="fas fa-info-circle" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                <p>Aucun exercice trouvé dans ce parcours.</p>
+            </div>
+        `;
+        return;
+    }
+    
+    exercices.forEach((exerciceId, index) => {
+        const exerciceInfo = exerciceMapping[exerciceId];
+        if (!exerciceInfo) {
+            console.warn(`⚠️ Exercice non trouvé: ${exerciceId}`);
+            // Afficher quand même une carte avec l'ID
+            const card = document.createElement('div');
+            card.className = 'exercise-card';
+            card.dataset.exerciceId = exerciceId;
+            card.dataset.index = index;
+            card.innerHTML = `
+                <div class="exercise-info">
+                    <div class="exercise-title">${index + 1}. Exercice: ${exerciceId}</div>
+                    <div class="exercise-type" style="color: #dc2626;">⚠️ Exercice non trouvé</div>
+                </div>
+                <div class="exercise-status">
+                    <span class="status-badge pending" id="status-${index}">Erreur</span>
+                </div>
+            `;
+            listeContainer.appendChild(card);
+            return;
+        }
+        
+        const card = document.createElement('div');
+        card.className = 'exercise-card';
+        card.dataset.exerciceId = exerciceId;
+        card.dataset.index = index;
+        
+        card.innerHTML = `
+            <div class="exercise-info">
+                <div class="exercise-title">${index + 1}. ${exerciceInfo.nom}</div>
+                <div class="exercise-type">${getTypeLabel(exerciceInfo.type)}</div>
+            </div>
+            <div class="exercise-status">
+                <span class="status-badge pending" id="status-${index}">À faire</span>
+                <button class="btn btn-primary btn-sm" onclick="ouvrirExercice('${exerciceId}', ${index})">
+                    <i class="fas fa-play"></i> Commencer
+                </button>
+            </div>
+        `;
+        
+        listeContainer.appendChild(card);
+    });
+}
+
+function getTypeLabel(type) {
+    const labels = {
+        'methode': 'Méthode',
+        'jeu': 'Jeu',
+        'lecon': 'Leçon'
+    };
+    return labels[type] || 'Exercice';
+}
+
+function ouvrirExercice(exerciceId, index) {
+    const exerciceInfo = exerciceMapping[exerciceId];
+    if (!exerciceInfo) {
+        alert('Exercice non trouvé');
+        return;
+    }
+    
+    // Mettre à jour l'interface
+    document.getElementById('exerciseTitle').textContent = `${index + 1}. ${exerciceInfo.nom}`;
+    const exerciseArea = document.getElementById('exerciseArea');
+    exerciseArea.classList.add('show');
+    
+    // Marquer comme en cours
+    const card = document.querySelector(`[data-exercice-id="${exerciceId}"]`);
+    if (card) {
+        card.classList.add('current');
+    }
+    
+    // Afficher un indicateur de chargement
+    const content = document.getElementById('exerciseContent');
+    content.innerHTML = `
+        <div style="text-align: center; padding: 40px;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--primary-color);"></i>
+            <p style="margin-top: 20px;">Chargement de l'exercice...</p>
+        </div>
+    `;
+    
+    // Charger le composant de l'exercice via API
+    fetch(`/api/exercice/component/${exerciceId}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Erreur lors du chargement du composant');
+            }
+            return response.text();
+        })
+        .then(html => {
+            content.innerHTML = html;
+            
+            // Ajouter le bouton de complétion
+            const completionButton = document.createElement('div');
+            completionButton.style.cssText = 'margin-top: 20px; text-align: center;';
+            completionButton.innerHTML = `
+                <button class="btn btn-success" onclick="marquerExerciceComplet('${exerciceId}', ${index})">
+                    <i class="fas fa-check"></i> J'ai terminé cet exercice
+                </button>
+            `;
+            content.appendChild(completionButton);
+            
+            // Scroll vers l'exercice
+            document.getElementById('exerciseArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            content.innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #dc2626;"></i>
+                    <p style="margin-top: 20px; color: #dc2626;">Erreur lors du chargement de l'exercice.</p>
+                    <button class="btn btn-secondary" onclick="fermerExercice()" style="margin-top: 20px;">
+                        Fermer
+                    </button>
+                </div>
+            `;
+        });
+}
+
+function fermerExercice() {
+    const exerciseArea = document.getElementById('exerciseArea');
+    if (exerciseArea) {
+        exerciseArea.classList.remove('show');
+    }
+    
+    // Retirer la classe "current" de toutes les cartes
+    document.querySelectorAll('.exercise-card.current').forEach(card => {
+        card.classList.remove('current');
+    });
+    
+    console.log('✅ Exercice fermé, retour à la liste');
+}
+
+function marquerExerciceComplet(exerciceId, index) {
+    // Mettre à jour l'interface
+    const card = document.querySelector(`[data-exercice-id="${exerciceId}"]`);
+    const statusBadge = document.getElementById(`status-${index}`);
+    
+    if (card) {
+        card.classList.remove('current');
+        card.classList.add('completed');
+    }
+    
+    if (statusBadge) {
+        statusBadge.textContent = 'Terminé';
+        statusBadge.className = 'status-badge completed';
+    }
+    
+    // Mettre à jour le bouton
+    const button = card.querySelector('button');
+    if (button) {
+        button.innerHTML = '<i class="fas fa-check"></i> Terminé';
+        button.disabled = true;
+        button.classList.remove('btn-primary');
+        button.classList.add('btn-success');
+    }
+    
+    exercicesCompletes++;
+    scoreActuel += 10; // Points par exercice
+    scoreMax += 10;
+    
+    mettreAJourProgression();
+    fermerExercice();
+    
+    // Vérifier si tous les exercices sont complétés
+    if (exercicesCompletes >= contenuData.exercices.length) {
+        terminerSession();
+    }
+}
+
+function mettreAJourProgression() {
+    const total = contenuData.exercices.length;
+    const pourcentage = (exercicesCompletes / total) * 100;
+    
+    document.getElementById('progressBar').style.width = pourcentage + '%';
+    document.getElementById('progressText').textContent = `${exercicesCompletes} / ${total} exercices complétés`;
+    document.getElementById('currentScore').textContent = scoreActuel;
+    document.getElementById('maxScore').textContent = scoreMax;
+}
+
+function demarrerTimer() {
+    const dureeSecondes = dureeMinutes * 60;
+    let tempsRestant = dureeSecondes;
+    
+    function mettreAJourTimer() {
+        const minutes = Math.floor(tempsRestant / 60);
+        const secondes = tempsRestant % 60;
+        const affichage = `${String(minutes).padStart(2, '0')}:${String(secondes).padStart(2, '0')}`;
+        
+        document.getElementById('timerDisplay').textContent = affichage;
+        
+        if (tempsRestant <= 0) {
+            clearInterval(timerInterval);
+            alert('Temps écoulé ! Le parcours sera terminé.');
+            terminerSession();
+        } else {
+            tempsRestant--;
+        }
+    }
+    
+    mettreAJourTimer();
+    timerInterval = setInterval(mettreAJourTimer, 1000);
+}
+
+function terminerSession() {
+    clearInterval(timerInterval);
+    
+    // Afficher le message de fin
+    document.getElementById('sessionComplete').style.display = 'block';
+    document.getElementById('finalScore').textContent = scoreActuel;
+    document.getElementById('finalMaxScore').textContent = scoreMax;
+    
+    // Enregistrer les résultats
+    fetch(`/api/sessions/${sessionId}/complete`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            score: scoreActuel,
+            score_max: scoreMax,
+            exercices_completes: exercicesCompletes
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log('Session terminée:', data);
+    })
+    .catch(error => {
+        console.error('Erreur:', error);
+    });
+}
+</script>
+{% endblock %}
+

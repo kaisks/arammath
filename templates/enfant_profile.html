@@ -138,12 +138,16 @@
         <a href="{{ url_for('dashboard_parent') }}" class="btn btn-secondary">
             <i class="fas fa-arrow-left"></i> Retour au dashboard
         </a>
+        <a href="/sessions/enfant/{{ enfant.get('_id') }}" class="btn btn-primary" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+            <i class="fas fa-play-circle"></i> Voir les parcours de {{ enfant.get('prenom', '') }}
+        </a>
         <a href="{{ url_for('session_create') }}" class="btn btn-primary">
             <i class="fas fa-plus-circle"></i> Créer une session
         </a>
     </div>
 </div>
 {% endblock %}
+
 
 
 

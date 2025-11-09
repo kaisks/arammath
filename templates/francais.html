@@ -448,7 +448,12 @@
                         </div>
 
                         <div class="question-dictee">
-                            <h3 id="questionDictee">Écris le mot :</h3>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <h3 id="questionDictee" style="margin: 0;">Écris le mot :</h3>
+                                <button class="btn btn-sm btn-info" onclick="demanderSensMot()" style="font-size: 0.9em; padding: 5px 10px;">
+                                    <i class="fas fa-question-circle"></i> Demander le sens
+                                </button>
+                            </div>
                             <p id="indiceDictee" class="indice-dictee"></p>
                             <div class="input-dictee-container">
                                 <input type="text" id="reponseDictee" class="input-dictee" placeholder="Écris le mot ici..." autocomplete="off" autofocus>
@@ -1801,6 +1806,25 @@ function verifierDictee() {
             document.getElementById('reponseDictee').focus();
         }, 3000);
     }
+}
+
+// Fonction pour demander le sens d'un mot à Aram
+function demanderSensMot() {
+    if (!dicteeMotCourant) {
+        alert('Aram dit : "Choisis d\'abord un mot !" 🤖');
+        return;
+    }
+    
+    // Construire la question contextuelle
+    let questionContextuelle = `Peux-tu m'expliquer le sens du mot "${dicteeMotCourant.mot}" ?`;
+    
+    if (dicteeMotCourant.indice) {
+        questionContextuelle += ` L'indice est : ${dicteeMotCourant.indice}`;
+    }
+    
+    // Ouvrir le chat dans un nouvel onglet avec la question pré-remplie et envoyée automatiquement
+    const chatUrl = `/chat?question=${encodeURIComponent(questionContextuelle)}`;
+    window.open(chatUrl, '_blank');
 }
 
 // Gérer la touche Entrée pour vérifier
