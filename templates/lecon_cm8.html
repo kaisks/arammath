@@ -1,0 +1,239 @@
+<div class="lecon-cm8">
+    <style>
+        .lecon-cm8 .container { max-width: 1000px; margin: 0 auto; padding: 8px 12px; }
+        .lecon-cm8 .header { text-align: center; padding: 16px 12px; background: linear-gradient(135deg, #eff6ff, #dbeafe); border-radius: 12px; border-left: 5px solid #1e40af; margin-bottom: 12px; }
+        .lecon-cm8 .header h1 { margin: 0; color: #1e3a8a; font-size: 24px; }
+        .lecon-cm8 .subtitle { color: #1e40af; margin: 6px 0 0; font-size: 14px; }
+        .lecon-cm8 .section { background: #ffffff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin: 10px 0; padding: 12px; }
+        .lecon-cm8 .section h2 { margin: 0 0 8px; color: #1e40af; font-size: 18px; }
+        .lecon-cm8 p, .lecon-cm8 li { color: #1f2937; line-height: 1.6; font-size: 14px; }
+        .lecon-cm8 .callout { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; margin-top: 8px; }
+        .lecon-cm8 .example { background: #f1f5f9; border-left: 4px solid #1e40af; padding: 10px; border-radius: 8px; margin: 8px 0; }
+        .lecon-cm8 .number-line { display: flex; align-items: center; gap: 8px; margin: 12px 0; padding: 12px; background: #fef3c7; border-radius: 8px; flex-wrap: wrap; }
+        .lecon-cm8 .number-line .start { font-weight: bold; font-size: 18px; color: #1e40af; }
+        .lecon-cm8 .number-line .arrow { color: #3b82f6; font-size: 20px; }
+        .lecon-cm8 .number-line .label { background: #3b82f6; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+        .lecon-cm8 .number-line .end { font-weight: bold; font-size: 18px; color: #059669; }
+        .lecon-cm8 .quiz-card { background: #ffffff; border-radius: 12px; border: 1px solid #e5e7eb; padding: 12px; }
+        .lecon-cm8 .quiz-card h3 { margin: 0 0 8px; color: #111827; font-size: 16px; }
+        .lecon-cm8 .input { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; outline: none; }
+        .lecon-cm8 .btn { background: #1e3a8a; color: #fff; padding: 10px 14px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; transition: transform .05s ease; }
+        .lecon-cm8 .btn:hover { transform: translateY(-1px); }
+        .lecon-cm8 .btn.secondary { background: #111827; }
+        .lecon-cm8 .result { margin-top: 8px; font-weight: 600; }
+        .lecon-cm8 .ok { color: #059669; }
+        .lecon-cm8 .ko { color: #dc2626; }
+        .lecon-cm8 .mini { font-size: 12px; color: #374151; }
+        .lecon-cm8 .tips { background: #ecfeff; border: 1px solid #bae6fd; border-radius: 10px; padding: 8px 10px; }
+        .lecon-cm8 .retention { background: linear-gradient(135deg, #1e3a8a, #4f46e5); color: white; text-align: center; padding: 12px; border-radius: 12px; }
+        .lecon-cm8 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+    </style>
+
+    <div class="container">
+        <div class="header">
+            <h1>➕ CM 8 : Ajouter 8, 18, 28 ou 38</h1>
+            <p class="subtitle">Stratégie de calcul mental : ajouter 10/20/30/40 puis soustraire 2</p>
+        </div>
+
+        <div class="section">
+            <h2>📚 La stratégie</h2>
+            <p>Pour ajouter un nombre qui se termine par <strong>8</strong> (8, 18, 28, 38...), on peut utiliser une astuce : <strong>ajouter le multiple de 10 suivant puis soustraire 2</strong> !</p>
+        </div>
+
+        <div class="section">
+            <h2>1️⃣ Ajouter 8 à un nombre</h2>
+            <p><strong>Méthode :</strong> Pour ajouter 8 à un nombre, je peux ajouter 10 puis soustraire 2. Je fais <strong>+10 -2</strong>.</p>
+            <div class="example">
+                <p><strong>Exemple : 27 + 8 = ?</strong></p>
+                <div class="number-line">
+                    <span class="start">27</span>
+                    <span class="arrow">→</span>
+                    <span class="label">+10</span>
+                    <span class="arrow">→</span>
+                    <span>37</span>
+                    <span class="arrow">←</span>
+                    <span class="label">-2</span>
+                    <span class="arrow">←</span>
+                    <span class="end">35</span>
+                </div>
+                <p style="text-align: center; margin-top: 8px; font-weight: 600; color: #1e40af;">27 + 8 = 35</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>2️⃣ Ajouter 18 à un nombre</h2>
+            <p><strong>Méthode :</strong> Pour ajouter 18 à un nombre, je peux ajouter 20 puis soustraire 2. Je fais <strong>+20 -2</strong>.</p>
+            <div class="example">
+                <p><strong>Exemple : 64 + 18 = ?</strong></p>
+                <div class="number-line">
+                    <span class="start">64</span>
+                    <span class="arrow">→</span>
+                    <span class="label">+20</span>
+                    <span class="arrow">→</span>
+                    <span>84</span>
+                    <span class="arrow">←</span>
+                    <span class="label">-2</span>
+                    <span class="arrow">←</span>
+                    <span class="end">82</span>
+                </div>
+                <p style="text-align: center; margin-top: 8px; font-weight: 600; color: #1e40af;">64 + 18 = 82</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>3️⃣ Ajouter 28 à un nombre</h2>
+            <p><strong>Méthode :</strong> Pour ajouter 28 à un nombre, je peux ajouter 30 puis soustraire 2. Je fais <strong>+30 -2</strong>.</p>
+            <div class="example">
+                <p><strong>Exemple : 46 + 28 = ?</strong></p>
+                <div class="number-line">
+                    <span class="start">46</span>
+                    <span class="arrow">→</span>
+                    <span class="label">+30</span>
+                    <span class="arrow">→</span>
+                    <span>76</span>
+                    <span class="arrow">←</span>
+                    <span class="label">-2</span>
+                    <span class="arrow">←</span>
+                    <span class="end">74</span>
+                </div>
+                <p style="text-align: center; margin-top: 8px; font-weight: 600; color: #1e40af;">46 + 28 = 74</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>4️⃣ Ajouter 38 à un nombre</h2>
+            <p><strong>Méthode :</strong> Pour ajouter 38 à un nombre, je peux ajouter 40 puis soustraire 2. Je fais <strong>+40 -2</strong>.</p>
+            <div class="example">
+                <p><strong>Exemple : 27 + 38 = ?</strong></p>
+                <div class="number-line">
+                    <span class="start">27</span>
+                    <span class="arrow">→</span>
+                    <span class="label">+40</span>
+                    <span class="arrow">→</span>
+                    <span>67</span>
+                    <span class="arrow">←</span>
+                    <span class="label">-2</span>
+                    <span class="arrow">←</span>
+                    <span class="end">65</span>
+                </div>
+                <p style="text-align: center; margin-top: 8px; font-weight: 600; color: #1e40af;">27 + 38 = 65</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💡 Astuces spéciales</h2>
+            <div class="tips">
+                <ul>
+                    <li>Si le nombre se termine par <strong>0</strong>, on peut ajouter directement les 8 unités.</li>
+                    <li>Si le nombre se termine par <strong>1</strong>, il suffit d'agir sur le chiffre des unités du nombre initial.</li>
+                    <li>Si le nombre se termine par <strong>2</strong>, on peut utiliser les compléments à 10.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>5️⃣ Entraîne-toi ! (Quiz interactif)</h2>
+            <div class="grid">
+                <div class="quiz-card" data-quiz="q1">
+                    <h3>42 + 8 = ?</h3>
+                    <p class="mini">Indice: +10 puis -2</p>
+                    <input class="input" placeholder="Réponse" type="number" />
+                    <div class="result"></div>
+                </div>
+                <div class="quiz-card" data-quiz="q2">
+                    <h3>55 + 18 = ?</h3>
+                    <p class="mini">Indice: +20 puis -2</p>
+                    <input class="input" placeholder="Réponse" type="number" />
+                    <div class="result"></div>
+                </div>
+                <div class="quiz-card" data-quiz="q3">
+                    <h3>38 + 28 = ?</h3>
+                    <p class="mini">Indice: +30 puis -2</p>
+                    <input class="input" placeholder="Réponse" type="number" />
+                    <div class="result"></div>
+                </div>
+                <div class="quiz-card" data-quiz="q4">
+                    <h3>91 + 38 = ?</h3>
+                    <p class="mini">Indice: +40 puis -2</p>
+                    <input class="input" placeholder="Réponse" type="number" />
+                    <div class="result"></div>
+                </div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+                <button class="btn" id="btnCheck">Vérifier mes réponses</button>
+                <button class="btn secondary" id="btnShow">Voir les solutions</button>
+            </div>
+            <div id="scoreZone" class="result" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="retention">
+            <p>Aram dit : « Excellent ! Tu maîtrises maintenant CM 8 ! » 🎉</p>
+        </div>
+    </div>
+
+    <script>
+        (function(){
+            const expected = {
+                q1: 50,   // 42 + 8 = 50
+                q2: 73,   // 55 + 18 = 73
+                q3: 66,   // 38 + 28 = 66
+                q4: 129   // 91 + 38 = 129
+            };
+            const container = document.currentScript.closest('.lecon-cm8');
+            const quizCards = container.querySelectorAll('.quiz-card[data-quiz]');
+            const btnCheck = container.querySelector('#btnCheck');
+            const btnShow = container.querySelector('#btnShow');
+            const scoreZone = container.querySelector('#scoreZone');
+
+            function parseIntSafe(v){ const n = parseInt(String(v).trim(), 10); return Number.isFinite(n) ? n : NaN; }
+
+            function checkAll(){
+                let score = 0;
+                let total = 0;
+                quizCards.forEach(card => {
+                    const id = card.getAttribute('data-quiz');
+                    const input = card.querySelector('input');
+                    const result = card.querySelector('.result');
+                    const exp = expected[id];
+                    const val = parseIntSafe(input.value);
+                    total += 1;
+                    if (!Number.isFinite(val)) {
+                        result.textContent = 'Entre un nombre';
+                        result.className = 'result ko';
+                        return;
+                    }
+                    if (val === exp) {
+                        result.textContent = '✅ Correct';
+                        result.className = 'result ok';
+                        score += 1;
+                    } else {
+                        result.textContent = `❌ Incorrect (attendu: ${exp})`;
+                        result.className = 'result ko';
+                    }
+                });
+                scoreZone.textContent = `Score: ${score} / ${total}`;
+                if (score === total) {
+                    scoreZone.className = 'result ok';
+                    scoreZone.textContent += ' 🎉 Bravo !';
+                }
+            }
+
+            function showSolutions(){
+                quizCards.forEach(card => {
+                    const id = card.getAttribute('data-quiz');
+                    const input = card.querySelector('input');
+                    const result = card.querySelector('.result');
+                    const exp = expected[id];
+                    input.value = String(exp);
+                    result.textContent = '✅ Correct';
+                    result.className = 'result ok';
+                });
+                scoreZone.textContent = 'Solutions affichées. Tu peux réessayer !';
+            }
+
+            btnCheck.addEventListener('click', checkAll);
+            btnShow.addEventListener('click', showSolutions);
+        })();
+    </script>
+</div>
+

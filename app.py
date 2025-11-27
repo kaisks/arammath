@@ -10,8 +10,11 @@ from bson import ObjectId
 import random
 import json
 import os
+import base64
 from datetime import datetime
 from functools import wraps
+from urllib import request as urllib_request, error as urllib_error
+import ssl
 
 # Charger les variables d'environnement depuis .env
 try:
@@ -447,6 +450,173 @@ if ANTHROPIC_AVAILABLE and os.getenv('ANTHROPIC_API_KEY'):
     except Exception as e:
         print(f"Erreur lors de l'initialisation du client Anthropic: {e}")
 
+
+def _extraire_texte_claude(contenu):
+    """Concaténer tous les blocs de texte retournés par Claude."""
+    message = ""
+    if contenu:
+        for bloc in contenu:
+            bloc_type = getattr(bloc, "type", None) or bloc.get("type")
+            if bloc_type == "text":
+                texte = getattr(bloc, "text", None) or bloc.get("text", "")
+                message += texte
+    return message
+
+
+def appeler_claude(messages, system_prompt):
+    """
+    Générer une réponse avec Claude en utilisant soit le SDK officiel, soit un fallback HTTP.
+    """
+    api_key = os.getenv('ANTHROPIC_API_KEY')
+
+    if anthropic_client:
+        response = anthropic_client.messages.create(
+            model="claude-3-opus-20240229",
+            max_tokens=1024,
+            system=system_prompt,
+            messages=messages
+        )
+        return _extraire_texte_claude(response.content)
+
+    if api_key:
+        try:
+            payload_bytes = json.dumps({
+                "model": "claude-3-opus-20240229",
+                "max_tokens": 1024,
+                "system": system_prompt,
+                "messages": messages
+            }).encode("utf-8")
+
+            # Créer un contexte SSL pour la requête
+            try:
+                import certifi
+                ssl_context = ssl.create_default_context(cafile=certifi.where())
+            except ImportError:
+                ssl_context = ssl.create_default_context()
+                try:
+                    ssl_context.load_default_certs()
+                except:
+                    pass
+
+            http_request = urllib_request.Request(
+                "https://api.anthropic.com/v1/messages",
+                data=payload_bytes,
+                headers={
+                    "Content-Type": "application/json",
+                    "x-api-key": api_key,
+                    "anthropic-version": "2023-06-01"
+                },
+                method="POST"
+            )
+
+            with urllib_request.urlopen(http_request, timeout=30, context=ssl_context) as http_response:
+                response_body = http_response.read().decode("utf-8")
+                payload = json.loads(response_body)
+
+        except urllib_error.HTTPError as exc:
+            try:
+                error_body = exc.read().decode("utf-8")
+            except Exception:
+                error_body = ""
+            raise RuntimeError(f"Erreur HTTP Claude ({exc.code}): {error_body or exc.reason}") from exc
+        except urllib_error.URLError as exc:
+            raise RuntimeError(f"Erreur réseau Claude: {exc.reason}") from exc
+        except ValueError as exc:
+            raise RuntimeError("Réponse JSON invalide de l'API Claude") from exc
+
+        contenu = payload.get("content", [])
+        return _extraire_texte_claude(contenu)
+
+    raise RuntimeError("API Claude non configurée")
+
+
+def appeler_claude_avec_image(messages, system_prompt):
+    """
+    Générer une réponse avec Claude en incluant des images dans les messages.
+    Les messages peuvent contenir des images en base64.
+    """
+    api_key = os.getenv('ANTHROPIC_API_KEY')
+
+    if anthropic_client:
+        try:
+            # Convertir le format des messages pour le SDK Anthropic
+            # Le SDK accepte le format dict directement, mais on doit s'assurer que c'est correct
+            response = anthropic_client.messages.create(
+                model="claude-3-5-sonnet-20240620",  # Modèle qui supporte les images
+                max_tokens=2048,
+                system=system_prompt,
+                messages=messages
+            )
+            return _extraire_texte_claude(response.content)
+        except Exception as e:
+            import traceback
+            error_details = traceback.format_exc()
+            print(f"Erreur SDK Claude avec image: {error_details}")
+            # Si le SDK échoue, essayer avec HTTP
+            if api_key:
+                pass  # On va essayer HTTP ci-dessous
+            else:
+                raise RuntimeError(f"Erreur SDK Claude: {str(e)}") from e
+
+    if api_key:
+        try:
+            # S'assurer que les messages sont au bon format pour l'API HTTP
+            # L'API HTTP accepte le même format que le SDK
+            payload_bytes = json.dumps({
+                "model": "claude-3-5-sonnet-20240620",
+                "max_tokens": 2048,
+                "system": system_prompt,
+                "messages": messages
+            }).encode("utf-8")
+
+            # Créer un contexte SSL qui utilise les certificats système
+            # Si certifi est disponible, l'utiliser, sinon utiliser le contexte par défaut
+            try:
+                import certifi
+                ssl_context = ssl.create_default_context(cafile=certifi.where())
+            except ImportError:
+                # Si certifi n'est pas disponible, créer un contexte SSL par défaut
+                # qui devrait utiliser les certificats système
+                ssl_context = ssl.create_default_context()
+                # Sur macOS, parfois il faut charger les certificats système explicitement
+                try:
+                    ssl_context.load_default_certs()
+                except:
+                    pass
+
+            http_request = urllib_request.Request(
+                "https://api.anthropic.com/v1/messages",
+                data=payload_bytes,
+                headers={
+                    "Content-Type": "application/json",
+                    "x-api-key": api_key,
+                    "anthropic-version": "2023-06-01"
+                },
+                method="POST"
+            )
+
+            with urllib_request.urlopen(http_request, timeout=60, context=ssl_context) as http_response:
+                response_body = http_response.read().decode("utf-8")
+                payload = json.loads(response_body)
+
+        except urllib_error.HTTPError as exc:
+            try:
+                error_body = exc.read().decode("utf-8")
+                print(f"Erreur HTTP Claude: {error_body}")
+            except Exception:
+                error_body = ""
+            raise RuntimeError(f"Erreur HTTP Claude ({exc.code}): {error_body or exc.reason}") from exc
+        except urllib_error.URLError as exc:
+            raise RuntimeError(f"Erreur réseau Claude: {exc.reason}") from exc
+        except ValueError as exc:
+            raise RuntimeError("Réponse JSON invalide de l'API Claude") from exc
+
+        contenu = payload.get("content", [])
+        return _extraire_texte_claude(contenu)
+
+    raise RuntimeError("API Claude non configurée")
+
+
 @app.route('/')
 def index():
     """Page d'accueil avec architecture de cartes"""
@@ -508,6 +678,7 @@ def confident():
     exercices_math_objects = get_exercices_by_matiere('Math')
     methodes_objects = get_exercices_by_categorie('Math', 'methodes')
     jeux_math_objects = get_exercices_by_categorie('Math', 'jeux')
+    lecons_math_objects = get_exercices_by_categorie('Math', 'lecons')
     
     exercices_francais_objects = get_exercices_by_matiere('Français')
     lecons_fr_objects = get_exercices_by_categorie('Français', 'lecons')
@@ -520,6 +691,7 @@ def confident():
     exercices_math = [ex.to_json() for ex in exercices_math_objects]
     methodes = [ex.to_json() for ex in methodes_objects]
     jeux_math = [ex.to_json() for ex in jeux_math_objects]
+    lecons_math = [ex.to_json() for ex in lecons_math_objects]
     
     exercices_francais = [ex.to_json() for ex in exercices_francais_objects]
     lecons_fr = [ex.to_json() for ex in lecons_fr_objects]
@@ -538,6 +710,7 @@ def confident():
                          exercices_math=exercices_math,
                          methodes=methodes,
                          jeux_math=jeux_math,
+                         lecons_math=lecons_math,
                          exercices_francais=exercices_francais,
                          lecons_fr=lecons_fr,
                          jeux_francais=jeux_francais,
@@ -621,6 +794,110 @@ def jeu():
 def chat():
     """Page du chatbot Aram"""
     return render_template('chat.html')
+
+@app.route('/presentation-livre')
+def presentation_livre():
+    """Page de présentation de livre à partir d'une image"""
+    return render_template('presentation_livre.html')
+
+@app.route('/api/presentation-livre', methods=['POST'])
+def api_presentation_livre():
+    """API pour analyser une image et présenter un livre"""
+    if not (anthropic_client or os.getenv('ANTHROPIC_API_KEY')):
+        return jsonify({
+            'error': 'API Claude non configurée',
+            'message': "Désolé, je ne peux pas analyser l'image pour le moment. Contacte un adulte pour configurer l'API."
+        }), 503
+    
+    try:
+        data = request.json or {}
+        image_base64 = data.get('image', '')
+        demande = data.get('demande', 'Présente-moi ce livre de manière adaptée à un enfant.')
+        
+        if not image_base64:
+            return jsonify({'error': 'Aucune image fournie'}), 400
+        
+        # Sauvegarder l'image originale pour la détection du type
+        image_original = image_base64
+        
+        # Retirer le préfixe data:image/...;base64, si présent
+        if ',' in image_base64:
+            image_base64 = image_base64.split(',')[1]
+        
+        # Détecter le type d'image depuis l'image originale
+        image_type = 'jpeg'  # Par défaut
+        if data.get('image_type'):
+            image_type = data.get('image_type')
+        elif 'data:image/png' in image_original or image_original.startswith('data:image/png'):
+            image_type = 'png'
+        elif 'data:image/jpeg' in image_original or 'data:image/jpg' in image_original or image_original.startswith('data:image/jpeg') or image_original.startswith('data:image/jpg'):
+            image_type = 'jpeg'
+        elif 'data:image/webp' in image_original or image_original.startswith('data:image/webp'):
+            image_type = 'webp'
+        elif 'data:image/gif' in image_original or image_original.startswith('data:image/gif'):
+            image_type = 'gif'
+        
+        # Système de prompt pour la présentation de livre
+        system_prompt = """Tu es Aram, un assistant bienveillant qui aide les enfants à découvrir des livres.
+
+Ta mission :
+- Analyser l'image d'un livre (couverture, titre, auteur, illustrations)
+- Présenter le livre de manière adaptée aux enfants (langage simple, enthousiaste)
+- Inclure : le titre, l'auteur/illustrateur, un résumé adapté à l'âge, les thèmes principaux
+- Utiliser des emojis pour rendre la présentation plus attrayante
+- Encourager la lecture de manière positive
+- Si tu ne peux pas voir clairement le livre, l'indiquer poliment
+
+Ton style :
+- Langage simple et accessible
+- Enthousiaste mais pas exagéré
+- Bienveillant et encourageant
+- Utilise des emojis pertinents (📚, ✨, 🎨, etc.)
+- Structure claire avec des sections"""
+        
+        # Construire le message avec l'image - format pour Claude API
+        messages = [{
+            "role": "user",
+            "content": [
+                {
+                    "type": "image",
+                    "source": {
+                        "type": "base64",
+                        "media_type": f"image/{image_type}",
+                        "data": image_base64
+                    }
+                },
+                {
+                    "type": "text",
+                    "text": demande
+                }
+            ]
+        }]
+        
+        # Appeler Claude avec l'image
+        presentation = appeler_claude_avec_image(messages, system_prompt)
+        
+        return jsonify({
+            'presentation': presentation,
+            'success': True
+        })
+    
+    except RuntimeError as e:
+        import traceback
+        error_details = traceback.format_exc()
+        print(f"Erreur RuntimeError dans api_presentation_livre: {error_details}")
+        return jsonify({
+            'error': str(e),
+            'message': f"Oups ! Il y a eu un problème lors de l'analyse de l'image : {str(e)}. Peux-tu réessayer ? 😊"
+        }), 503
+    except Exception as e:
+        import traceback
+        error_details = traceback.format_exc()
+        print(f"Erreur Exception dans api_presentation_livre: {error_details}")
+        return jsonify({
+            'error': str(e),
+            'message': f"Oups ! Il y a eu un problème : {str(e)}. Peux-tu réessayer ? 😊"
+        }), 500
 
 @app.route('/pas-touche')
 def pas_touche():
@@ -837,7 +1114,7 @@ def api_exercice_francais():
 
 def _api_chat_internal(has_adult_keywords=False, _validated_message=None, _validated_history=None):
     """API pour le chatbot Claude avec guard rails de sécurité (fonction interne)"""
-    if not anthropic_client:
+    if not (anthropic_client or os.getenv('ANTHROPIC_API_KEY')):
         return jsonify({
             'error': 'API Claude non configurée. Veuillez définir ANTHROPIC_API_KEY dans les variables d\'environnement.',
             'message': "Désolé, je ne peux pas répondre pour le moment. Contacte un adulte pour configurer l'API."
@@ -912,21 +1189,8 @@ Contexte de l'application :
     })
     
     try:
-        # Appeler l'API Claude
-        response = anthropic_client.messages.create(
-            model="claude-3-opus-20240229",
-            max_tokens=1024,
-            system=system_prompt,
-            messages=messages
-        )
-        
-        # Extraire la réponse
-        assistant_message = ""
-        if response.content:
-            for content_block in response.content:
-                if hasattr(content_block, 'text'):
-                    assistant_message += content_block.text
-        
+        assistant_message = appeler_claude(messages, system_prompt)
+
         # Appliquer les guard rails sur la réponse
         if GUARDRAILS_AVAILABLE:
             assistant_message = sanitize_response(assistant_message)
@@ -936,6 +1200,11 @@ Contexte de l'application :
             'role': 'assistant'
         })
     
+    except RuntimeError as e:
+        return jsonify({
+            'error': str(e),
+            'message': "Oups ! Il y a eu un problème. Peux-tu réessayer ? 😊"
+        }), 503
     except Exception as e:
         return jsonify({
             'error': str(e),
@@ -1752,6 +2021,46 @@ def generer_contenu_lecon_generique(exercice):
             'niveau': 'CE1',
             'description': 'Apprends du vocabulaire anglais',
             'generateur': lambda: generer_contenu_lecon_anglais_vocabulaire()
+        },
+        'lecon_villes_gallo_romaines': {
+            'numero': 42,
+            'titre': 'Villes gallo-romaines',
+            'matiere': 'Français',
+            'niveau': 'CE2-CM1',
+            'description': 'Découvre les villes gallo-romaines en mode interactif',
+            'generateur': lambda: generer_contenu_lecon_villes_gallo_romaines()
+        },
+        'lecon_fractions_equivalentes': {
+            'numero': 51,
+            'titre': 'Fractions équivalentes',
+            'matiere': 'Math',
+            'niveau': 'CE2-CM1',
+            'description': 'Comprendre et construire des fractions équivalentes',
+            'generateur': lambda: generer_contenu_lecon_fractions_equivalentes()
+        },
+        'lecon_nombres_jusqua_10000': {
+            'numero': 52,
+            'titre': 'Les nombres jusqu\'à 10 000',
+            'matiere': 'Math',
+            'niveau': 'CE2-CM1',
+            'description': 'Comprendre les relations entre les unités de numération et les représentations des nombres',
+            'generateur': lambda: generer_contenu_lecon_nombres_jusqua_10000()
+        },
+        'lecon_cm7': {
+            'numero': 53,
+            'titre': 'CM 7 : Ajouter 9, 19, 29 ou 39',
+            'matiere': 'Math',
+            'niveau': 'CE1-CE2',
+            'description': 'Stratégie de calcul mental : ajouter 10/20/30/40 puis soustraire 1',
+            'generateur': lambda: generer_contenu_lecon_cm7()
+        },
+        'lecon_cm8': {
+            'numero': 54,
+            'titre': 'CM 8 : Ajouter 8, 18, 28 ou 38',
+            'matiere': 'Math',
+            'niveau': 'CE1-CE2',
+            'description': 'Stratégie de calcul mental : ajouter 10/20/30/40 puis soustraire 2',
+            'generateur': lambda: generer_contenu_lecon_cm8()
         }
     }
     
@@ -1993,6 +2302,26 @@ def generer_contenu_lecon_pluriel():
         </div>
     </div>
     """
+
+def generer_contenu_lecon_villes_gallo_romaines():
+    """Génère le contenu HTML pour la leçon interactive des villes gallo-romaines"""
+    return render_template('lecon_villes_gallo_romaines.html')
+
+def generer_contenu_lecon_fractions_equivalentes():
+    """Génère le contenu HTML pour la leçon interactive sur les fractions équivalentes"""
+    return render_template('lecon_fractions_equivalentes.html')
+
+def generer_contenu_lecon_nombres_jusqua_10000():
+    """Génère le contenu HTML pour la leçon interactive sur les nombres jusqu'à 10 000"""
+    return render_template('lecon_nombres_jusqua_10000.html')
+
+def generer_contenu_lecon_cm7():
+    """Génère le contenu HTML pour CM 7 : Ajouter 9, 19, 29, 39"""
+    return render_template('lecon_cm7.html')
+
+def generer_contenu_lecon_cm8():
+    """Génère le contenu HTML pour CM 8 : Ajouter 8, 18, 28, 38"""
+    return render_template('lecon_cm8.html')
 
 def generer_contenu_lecon_anglais_poeme():
     """Génère le contenu HTML pour la leçon sur le poème anglais"""

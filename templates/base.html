@@ -51,6 +51,9 @@
                 <a href="{{ url_for('confident') }}" class="nav-link">
                     <i class="fas fa-calendar-day"></i> Quotidien
                 </a>
+                <a href="{{ url_for('presentation_livre') }}" class="nav-link">
+                    <i class="fas fa-book-reader"></i> Présentation Livre
+                </a>
                 {% if session.get('is_admin') %}
                 <a href="{{ url_for('admin_dashboard') }}" class="nav-link">
                     <i class="fas fa-tachometer-alt"></i> Admin

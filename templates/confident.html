@@ -47,6 +47,36 @@
                 </div>
             </a>
         </div>
+        
+        <!-- Leçons Mathématiques -->
+        {% if lecons_math %}
+        <div style="margin-top: 30px;">
+            <h3 class="section-title-confident" style="font-size: 1.4rem; margin-bottom: 20px;">
+                <i class="fas fa-book-open"></i> Leçons Mathématiques
+            </h3>
+            <div class="confident-links">
+                {% for lecon in lecons_math %}
+                <div class="confident-link-card" onclick="ouvrirExercice('{{ lecon.id }}', 'lecon')" style="cursor: pointer;">
+                    <div class="link-icon" style="background: linear-gradient(135deg, {{ lecon.couleur }}, {{ lecon.couleur }}dd);">
+                        <i class="fas fa-{{ lecon.icone }}"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>{{ lecon.nom }}</h3>
+                        <p>{{ lecon.description }}</p>
+                        <div style="margin-top: 8px;">
+                            {% for niveau in lecon.niveau %}
+                            <span style="display: inline-block; background: #e5e7eb; color: #374151; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; margin-right: 4px;">{{ niveau }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
     </div>
 
     <!-- Section Français -->
@@ -236,5 +266,199 @@
     }
 }
 </style>
+
+<!-- Modal pour afficher l'exercice -->
+<div id="exerciceModal" class="modal-exercice" style="display: none;">
+    <div class="modal-content-exercice">
+        <div class="modal-header-exercice">
+            <h3 id="modalTitleExercice">Chargement...</h3>
+            <button class="modal-close-exercice" onclick="fermerModalExercice()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body-exercice" id="modalBodyExercice">
+            <div style="text-align: center; padding: 40px;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--primary-color);"></i>
+                <p style="margin-top: 20px;">Chargement...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Modal Exercice */
+.modal-exercice {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content-exercice {
+    background: var(--white);
+    border-radius: var(--border-radius-xl);
+    max-width: 1200px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header-exercice {
+    padding: 24px 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+
+.modal-header-exercice h3 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.modal-close-exercice {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close-exercice:hover {
+    background: rgba(255,255,255,0.3);
+    transform: rotate(90deg);
+}
+
+.modal-body-exercice {
+    padding: 32px;
+    overflow-y: auto;
+    flex: 1;
+    background: var(--bg-light);
+}
+</style>
+
+<script>
+function ouvrirExercice(exerciceId, type) {
+    // Charger le composant de l'exercice
+    const modal = document.getElementById('exerciceModal');
+    const modalTitle = document.getElementById('modalTitleExercice');
+    const modalBody = document.getElementById('modalBodyExercice');
+    
+    modal.style.display = 'flex';
+    modalTitle.textContent = 'Chargement...';
+    modalBody.innerHTML = `
+        <div style="text-align: center; padding: 40px;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--primary-color);"></i>
+            <p style="margin-top: 20px;">Chargement de l'exercice...</p>
+        </div>
+    `;
+    
+    fetch(`/api/exercice/component/${exerciceId}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Erreur lors du chargement');
+            }
+            return response.text();
+        })
+        .then(html => {
+            modalBody.innerHTML = html;
+            
+            // Récupérer le titre depuis le composant
+            const titreElement = modalBody.querySelector('.component-header h3');
+            if (titreElement) {
+                modalTitle.textContent = titreElement.textContent;
+            }
+            
+            // Exécuter les scripts dans le composant chargé
+            const scripts = modalBody.querySelectorAll('script');
+            scripts.forEach(oldScript => {
+                const newScript = document.createElement('script');
+                if (oldScript.src) {
+                    newScript.src = oldScript.src;
+                } else {
+                    newScript.textContent = oldScript.textContent;
+                }
+                oldScript.parentNode.replaceChild(newScript, oldScript);
+            });
+            
+            // Ajouter le bouton de fermeture dans le composant
+            const completionButton = document.createElement('div');
+            completionButton.style.cssText = 'margin-top: 20px; text-align: center;';
+            completionButton.innerHTML = `
+                <button class="btn btn-primary" onclick="fermerModalExercice()" style="padding: 12px 24px; border-radius: 8px; border: none; background: var(--primary-color); color: white; cursor: pointer; font-weight: 600;">
+                    <i class="fas fa-check"></i> J'ai terminé
+                </button>
+            `;
+            modalBody.appendChild(completionButton);
+        })
+        .catch(error => {
+            modalBody.innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #dc2626; margin-bottom: 20px;"></i>
+                    <p style="color: #dc2626;">Erreur lors du chargement : ${error.message}</p>
+                    <button class="btn btn-primary" onclick="fermerModalExercice()" style="margin-top: 20px; padding: 12px 24px; border-radius: 8px; border: none; background: var(--primary-color); color: white; cursor: pointer;">
+                        Fermer
+                    </button>
+                </div>
+            `;
+        });
+}
+
+function fermerModalExercice() {
+    document.getElementById('exerciceModal').style.display = 'none';
+}
+
+// Fermer le modal en cliquant à l'extérieur
+document.getElementById('exerciceModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        fermerModalExercice();
+    }
+});
+
+// Fermer avec Échap
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        fermerModalExercice();
+    }
+});
+</script>
 {% endblock %}
 

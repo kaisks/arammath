@@ -1,0 +1,268 @@
+<div class="lecon-nombres-10000">
+    <style>
+        .lecon-nombres-10000 .container { max-width: 1000px; margin: 0 auto; padding: 8px 12px; }
+        .lecon-nombres-10000 .header { text-align: center; padding: 16px 12px; background: linear-gradient(135deg, #eff6ff, #dbeafe); border-radius: 12px; border-left: 5px solid #1e40af; margin-bottom: 12px; }
+        .lecon-nombres-10000 .header h1 { margin: 0; color: #1e3a8a; font-size: 24px; }
+        .lecon-nombres-10000 .subtitle { color: #1e40af; margin: 6px 0 0; font-size: 14px; }
+        .lecon-nombres-10000 .section { background: #ffffff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin: 10px 0; padding: 12px; }
+        .lecon-nombres-10000 .section h2 { margin: 0 0 8px; color: #1e40af; font-size: 18px; }
+        .lecon-nombres-10000 p, .lecon-nombres-10000 li { color: #1f2937; line-height: 1.6; font-size: 14px; }
+        .lecon-nombres-10000 .callout { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; margin-top: 8px; }
+        .lecon-nombres-10000 .example { background: #f1f5f9; border-left: 4px solid #1e40af; padding: 10px; border-radius: 8px; margin: 8px 0; }
+        .lecon-nombres-10000 .bubble { display: inline-block; background: linear-gradient(135deg, #fef3c7, #fde68a); border: 2px solid #f59e0b; border-radius: 20px; padding: 8px 14px; margin: 4px; font-weight: 600; color: #92400e; }
+        .lecon-nombres-10000 .bubble-green { background: linear-gradient(135deg, #d1fae5, #a7f3d0); border-color: #10b981; color: #065f46; }
+        .lecon-nombres-10000 .equivalence-box { background: #f3f4f6; border: 2px solid #9ca3af; border-radius: 10px; padding: 12px; margin: 10px 0; }
+        .lecon-nombres-10000 .equivalence-box p { margin: 4px 0; font-weight: 600; color: #374151; }
+        .lecon-nombres-10000 .blocks-container { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+        .lecon-nombres-10000 .block { width: 40px; height: 40px; background: #3b82f6; border: 2px solid #1e40af; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px; }
+        .lecon-nombres-10000 .block-1000 { background: #1e40af; }
+        .lecon-nombres-10000 .block-100 { background: #3b82f6; width: 35px; height: 35px; }
+        .lecon-nombres-10000 .block-10 { background: #60a5fa; width: 30px; height: 8px; }
+        .lecon-nombres-10000 .block-1 { background: #93c5fd; width: 20px; height: 20px; }
+        .lecon-nombres-10000 .representation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+        .lecon-nombres-10000 .quiz-card { background: #ffffff; border-radius: 12px; border: 1px solid #e5e7eb; padding: 12px; }
+        .lecon-nombres-10000 .quiz-card h3 { margin: 0 0 8px; color: #111827; font-size: 16px; }
+        .lecon-nombres-10000 .input { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; outline: none; }
+        .lecon-nombres-10000 .btn { background: #1e3a8a; color: #fff; padding: 10px 14px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; transition: transform .05s ease; }
+        .lecon-nombres-10000 .btn:hover { transform: translateY(-1px); }
+        .lecon-nombres-10000 .btn.secondary { background: #111827; }
+        .lecon-nombres-10000 .result { margin-top: 8px; font-weight: 600; }
+        .lecon-nombres-10000 .ok { color: #059669; }
+        .lecon-nombres-10000 .ko { color: #dc2626; }
+        .lecon-nombres-10000 .mini { font-size: 12px; color: #374151; }
+        .lecon-nombres-10000 .tips { background: #ecfeff; border: 1px solid #bae6fd; border-radius: 10px; padding: 8px 10px; }
+        .lecon-nombres-10000 .retention { background: linear-gradient(135deg, #1e3a8a, #4f46e5); color: white; text-align: center; padding: 12px; border-radius: 12px; }
+        .lecon-nombres-10000 .place-value-box { background: #fef3c7; border: 2px solid #f59e0b; border-radius: 10px; padding: 12px; margin: 10px 0; }
+        .lecon-nombres-10000 .number-display { font-size: 32px; font-weight: bold; color: #1e40af; text-align: center; margin: 10px 0; }
+    </style>
+
+    <div class="container">
+        <div class="header">
+            <h1>🔢 Les nombres jusqu'à 10 000</h1>
+            <p class="subtitle">Comprendre les relations entre les unités de numération et les représentations des nombres</p>
+        </div>
+
+        <div class="section">
+            <h2>📚 Partie 1 : Les relations entre les unités de numération</h2>
+            <p>Un nombre peut être décomposé de plusieurs façons selon les unités de numération utilisées.</p>
+            
+            <div class="equivalence-box">
+                <p><strong>Équivalences importantes :</strong></p>
+                <p>1 millier = 10 centaines</p>
+                <p>1 millier = 100 dizaines</p>
+                <p>1 millier = 1000 unités</p>
+            </div>
+
+            <div class="example">
+                <p><strong>Exemple avec le nombre 6 378 :</strong></p>
+                <div style="margin-top: 10px;">
+                    <div class="bubble">6 378</div>
+                    <p style="margin-top: 8px;"><strong>6 milliers et 378 unités</strong></p>
+                </div>
+                <div style="margin-top: 10px;">
+                    <div class="bubble">6 378</div>
+                    <p style="margin-top: 8px;"><strong>63 centaines et 78 unités</strong></p>
+                </div>
+                <div style="margin-top: 10px;">
+                    <div class="bubble bubble-green">6 378</div>
+                    <p style="margin-top: 8px;"><strong>637 dizaines et 8 unités</strong></p>
+                </div>
+                <div style="margin-top: 10px;">
+                    <div class="bubble bubble-green">6 378</div>
+                    <p style="margin-top: 8px;"><strong>6378 unités</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📚 Partie 2 : Les diverses représentations d'un nombre</h2>
+            <p>Un même nombre peut être représenté de plusieurs façons différentes.</p>
+            
+            <div class="number-display">6 378</div>
+            
+            <div class="representation-grid">
+                <div>
+                    <h3 style="color: #1e40af; margin-bottom: 8px;">Représentation avec les blocs de base 10</h3>
+                    <div class="blocks-container">
+                        <div class="block block-1000" title="1000">M</div>
+                        <div class="block block-1000" title="1000">M</div>
+                        <div class="block block-1000" title="1000">M</div>
+                        <div class="block block-1000" title="1000">M</div>
+                        <div class="block block-1000" title="1000">M</div>
+                        <div class="block block-1000" title="1000">M</div>
+                        <div class="block block-100" title="100">C</div>
+                        <div class="block block-100" title="100">C</div>
+                        <div class="block block-100" title="100">C</div>
+                        <div class="block block-10" title="10">D</div>
+                        <div class="block block-10" title="10">D</div>
+                        <div class="block block-10" title="10">D</div>
+                        <div class="block block-10" title="10">D</div>
+                        <div class="block block-10" title="10">D</div>
+                        <div class="block block-10" title="10">D</div>
+                        <div class="block block-10" title="10">D</div>
+                        <div class="block block-1" title="1">U</div>
+                        <div class="block block-1" title="1">U</div>
+                        <div class="block block-1" title="1">U</div>
+                        <div class="block block-1" title="1">U</div>
+                        <div class="block block-1" title="1">U</div>
+                        <div class="block block-1" title="1">U</div>
+                        <div class="block block-1" title="1">U</div>
+                        <div class="block block-1" title="1">U</div>
+                    </div>
+                    <p class="mini" style="margin-top: 8px;">M = Millier (1000), C = Centaine (100), D = Dizaine (10), U = Unité (1)</p>
+                </div>
+                <div>
+                    <h3 style="color: #1e40af; margin-bottom: 8px;">Écriture en lettres</h3>
+                    <div class="callout">
+                        <p style="font-size: 16px; font-weight: 600; color: #1e40af;">six-mille-trois-cent-soixante-dix-huit</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 12px;">
+                <h3 style="color: #1e40af; margin-bottom: 8px;">Formes développées</h3>
+                <div class="example">
+                    <p><strong>Forme additive :</strong></p>
+                    <p style="font-size: 18px; font-weight: 600; color: #1e40af;">6 378 = 6000 + 300 + 70 + 8</p>
+                </div>
+                <div class="example">
+                    <p><strong>Forme multiplicative :</strong></p>
+                    <p style="font-size: 18px; font-weight: 600; color: #1e40af;">6 378 = (6 × 1000) + (3 × 100) + (7 × 10) + (8 × 1)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📚 Partie 3 : La valeur positionnelle des chiffres</h2>
+            <div class="place-value-box">
+                <p><strong>6 378 est un nombre à 4 chiffres.</strong></p>
+                <p>La valeur des chiffres dépend de leur position dans l'écriture du nombre.</p>
+                <div style="margin-top: 10px;">
+                    <p>• <strong>6</strong> est le chiffre des <strong>milliers</strong> (valeur : 6000)</p>
+                    <p>• <strong>3</strong> est le chiffre des <strong>centaines</strong> (valeur : 300)</p>
+                    <p>• <strong>7</strong> est le chiffre des <strong>dizaines</strong> (valeur : 70)</p>
+                    <p>• <strong>8</strong> est le chiffre des <strong>unités</strong> (valeur : 8)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>4️⃣ Entraîne-toi ! (Quiz interactif)</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px;">
+                <div class="quiz-card" data-quiz="q1">
+                    <h3>Décompose 4 256</h3>
+                    <p class="mini">Combien de milliers et d'unités ?</p>
+                    <input class="input" placeholder="Ex: 4 milliers et 256 unités" />
+                    <div class="result"></div>
+                </div>
+                <div class="quiz-card" data-quiz="q2">
+                    <h3>Décompose 8 934</h3>
+                    <p class="mini">Combien de centaines et d'unités ?</p>
+                    <input class="input" placeholder="Ex: 89 centaines et 34 unités" />
+                    <div class="result"></div>
+                </div>
+                <div class="quiz-card" data-quiz="q3">
+                    <h3>Forme développée de 5 247</h3>
+                    <p class="mini">Écris la forme additive</p>
+                    <input class="input" placeholder="Ex: 5000 + 200 + 40 + 7" />
+                    <div class="result"></div>
+                </div>
+                <div class="quiz-card" data-quiz="q4">
+                    <h3>Valeur du chiffre 7 dans 7 856</h3>
+                    <p class="mini">Quelle est la valeur positionnelle ?</p>
+                    <input class="input" placeholder="Ex: 7000" />
+                    <div class="result"></div>
+                </div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+                <button class="btn" id="btnCheck">Vérifier mes réponses</button>
+                <button class="btn secondary" id="btnShow">Voir les solutions</button>
+            </div>
+            <div id="scoreZone" class="result" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="retention">
+            <p>Aram dit : « Excellent ! Tu maîtrises maintenant les nombres jusqu'à 10 000 ! » 🎉</p>
+        </div>
+    </div>
+
+    <script>
+        (function(){
+            const expected = {
+                q1: ['4 milliers et 256 unités', '4 milliers 256 unités', '4 milliers, 256 unités'],
+                q2: ['89 centaines et 34 unités', '89 centaines 34 unités', '89 centaines, 34 unités'],
+                q3: ['5000 + 200 + 40 + 7', '5000+200+40+7'],
+                q4: ['7000', '7 000']
+            };
+            const container = document.currentScript.closest('.lecon-nombres-10000');
+            const quizCards = container.querySelectorAll('.quiz-card[data-quiz]');
+            const btnCheck = container.querySelector('#btnCheck');
+            const btnShow = container.querySelector('#btnShow');
+            const scoreZone = container.querySelector('#scoreZone');
+
+            function normalizeAnswer(str) {
+                return String(str).toLowerCase().trim().replace(/\s+/g, ' ');
+            }
+
+            function checkAnswer(userAnswer, expectedAnswers) {
+                const normalized = normalizeAnswer(userAnswer);
+                return expectedAnswers.some(exp => normalizeAnswer(exp) === normalized);
+            }
+
+            function checkAll(){
+                let score = 0;
+                let total = 0;
+                quizCards.forEach(card => {
+                    const id = card.getAttribute('data-quiz');
+                    const input = card.querySelector('input');
+                    const result = card.querySelector('.result');
+                    const exp = expected[id];
+                    const val = input.value.trim();
+                    total += 1;
+                    if (!val) {
+                        result.textContent = 'Entre une réponse';
+                        result.className = 'result ko';
+                        return;
+                    }
+                    if (checkAnswer(val, exp)) {
+                        result.textContent = '✅ Correct';
+                        result.className = 'result ok';
+                        score += 1;
+                    } else {
+                        result.textContent = `❌ Incorrect (exemple: ${exp[0]})`;
+                        result.className = 'result ko';
+                    }
+                });
+                scoreZone.textContent = `Score: ${score} / ${total}`;
+                if (score === total) {
+                    scoreZone.className = 'result ok';
+                    scoreZone.textContent += ' 🎉 Bravo !';
+                } else {
+                    scoreZone.className = 'result';
+                }
+            }
+
+            function showSolutions(){
+                const solutions = {
+                    q1: '4 milliers et 256 unités',
+                    q2: '89 centaines et 34 unités',
+                    q3: '5000 + 200 + 40 + 7',
+                    q4: '7000'
+                };
+                quizCards.forEach(card => {
+                    const id = card.getAttribute('data-quiz');
+                    const input = card.querySelector('input');
+                    const result = card.querySelector('.result');
+                    input.value = solutions[id];
+                    result.textContent = '✅ Correct';
+                    result.className = 'result ok';
+                });
+                scoreZone.textContent = 'Solutions affichées. Tu peux réessayer !';
+            }
+
+            btnCheck.addEventListener('click', checkAll);
+            btnShow.addEventListener('click', showSolutions);
+        })();
+    </script>
+</div>
+

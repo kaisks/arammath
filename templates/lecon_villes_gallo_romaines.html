@@ -1,0 +1,824 @@
+<div class="lecon-villes-gallo-romaines">
+    <style>
+    .lecon-villes-gallo-romaines * {
+        box-sizing: border-box;
+    }
+    .lecon-villes-gallo-romaines {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 22px;
+        padding: 2rem 1rem;
+        color: #1f2933;
+    }
+    .lecon-villes-gallo-romaines .container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+    .lecon-villes-gallo-romaines .header,
+    .lecon-villes-gallo-romaines .audio-controls,
+    .lecon-villes-gallo-romaines .section {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+    }
+    .lecon-villes-gallo-romaines h1 {
+        color: #667eea;
+        font-size: 2.3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+    .lecon-villes-gallo-romaines .subtitle {
+        color: #666;
+        font-size: 1.1rem;
+        text-align: center;
+    }
+    .lecon-villes-gallo-romaines .audio-controls {
+        text-align: center;
+    }
+    .lecon-villes-gallo-romaines .audio-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #ffffff;
+        border: none;
+        border-radius: 50px;
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin: 0.5rem;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    .lecon-villes-gallo-romaines .audio-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+    .lecon-villes-gallo-romaines .audio-btn.stop {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+    }
+    .lecon-villes-gallo-romaines h2 {
+        color: #667eea;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .lecon-villes-gallo-romaines h3 {
+        color: #764ba2;
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+    .lecon-villes-gallo-romaines .text-content {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #333;
+        margin-bottom: 1rem;
+    }
+    .lecon-villes-gallo-romaines .text-content strong {
+        color: #667eea;
+        font-weight: 600;
+    }
+    .lecon-villes-gallo-romaines .text-content em {
+        color: #764ba2;
+        font-style: normal;
+        font-weight: 500;
+    }
+    .lecon-villes-gallo-romaines .monuments-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+    }
+    .lecon-villes-gallo-romaines .monument-card {
+        background: #f8f9fa;
+        border-radius: 15px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 3px solid transparent;
+    }
+    .lecon-villes-gallo-romaines .monument-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        border-color: #667eea;
+    }
+    .lecon-villes-gallo-romaines .monument-caption {
+        padding: 1rem;
+        text-align: center;
+        font-weight: 600;
+        color: #333;
+        font-size: 1rem;
+    }
+    .lecon-villes-gallo-romaines .vocab-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .lecon-villes-gallo-romaines .vocab-item {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        border-left: 4px solid #667eea;
+    }
+    .lecon-villes-gallo-romaines .vocab-item:hover {
+        background: #e9ecef;
+        transform: translateX(5px);
+    }
+    .lecon-villes-gallo-romaines .matching-game {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin: 1.5rem 0;
+    }
+    @media (max-width: 768px) {
+        .lecon-villes-gallo-romaines .matching-game {
+            grid-template-columns: 1fr;
+        }
+    }
+    .lecon-villes-gallo-romaines .word-item,
+    .lecon-villes-gallo-romaines .def-item {
+        background: #f8f9fa;
+        border: 2px solid #dee2e6;
+        border-radius: 12px;
+        padding: 1rem;
+        margin: 0.5rem 0;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 1rem;
+    }
+    .lecon-villes-gallo-romaines .word-item:hover,
+    .lecon-villes-gallo-romaines .def-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .lecon-villes-gallo-romaines .word-item.selected {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #ffffff;
+        border-color: #667eea;
+    }
+    .lecon-villes-gallo-romaines .def-item.matched {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: #ffffff;
+        border-color: #4facfe;
+        cursor: default;
+    }
+    .lecon-villes-gallo-romaines .def-item.wrong {
+        background: #f5576c;
+        color: #ffffff;
+        border-color: #f5576c;
+        animation: lecon-villes-shake 0.5s;
+    }
+    @keyframes lecon-villes-shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-10px); }
+        75% { transform: translateX(10px); }
+    }
+    .lecon-villes-gallo-romaines .quiz-option {
+        background: #f8f9fa;
+        border: 2px solid #dee2e6;
+        border-radius: 12px;
+        padding: 1rem;
+        margin: 0.8rem 0;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 1rem;
+    }
+    .lecon-villes-gallo-romaines .quiz-option:hover {
+        background: #e9ecef;
+        transform: translateX(5px);
+    }
+    .lecon-villes-gallo-romaines .quiz-option.correct {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: #ffffff;
+        border-color: #4facfe;
+    }
+    .lecon-villes-gallo-romaines .quiz-option.incorrect {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: #ffffff;
+        border-color: #f5576c;
+    }
+    .lecon-villes-gallo-romaines .btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #ffffff;
+        border: none;
+        border-radius: 50px;
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 1rem;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    .lecon-villes-gallo-romaines .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+    .lecon-villes-gallo-romaines .score {
+        background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        border: none;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-top: 1rem;
+        text-align: center;
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: #333;
+        box-shadow: 0 4px 15px rgba(252, 182, 159, 0.4);
+        display: none;
+    }
+    .lecon-villes-gallo-romaines .question {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+    }
+    .lecon-villes-gallo-romaines .monuments-discovery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin: 1.5rem 0;
+    }
+    .lecon-villes-gallo-romaines .discovery-card {
+        background: #f8f9fa;
+        border: 2px solid #dee2e6;
+        border-radius: 15px;
+        padding: 1.5rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .lecon-villes-gallo-romaines .discovery-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+    .lecon-villes-gallo-romaines .discovery-card.discovered {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: #ffffff;
+        border-color: #4facfe;
+    }
+    .lecon-villes-gallo-romaines .discovery-card strong {
+        display: block;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+    .lecon-villes-gallo-romaines .discovery-card p {
+        font-size: 0.95rem;
+        margin-top: 0.8rem;
+        display: none;
+    }
+    .lecon-villes-gallo-romaines .discovery-card.discovered p {
+        display: block;
+    }
+    </style>
+
+    <div class="container">
+        <div class="header">
+            <h1>🏛️ Les villes gallo-romaines</h1>
+            <p class="subtitle">Découvre l'histoire de la Gaule et de l'Empire romain</p>
+        </div>
+
+        <div class="audio-controls">
+            <p style="margin-bottom: 1rem; font-size: 1.1rem; color: #666;">
+                <strong>🎧 Écoute la leçon complète</strong>
+            </p>
+            <button class="audio-btn" id="playBtn" type="button" onclick="leconVillesToggleReading()">
+                🔊 Lire toute la leçon
+            </button>
+            <button class="audio-btn stop" id="stopBtn" type="button" onclick="leconVillesStopReading()" style="display:none;">
+                ⏹️ Arrêter la lecture
+            </button>
+        </div>
+
+        <div class="section">
+            <h2>📖 L'époque gallo-romaine</h2>
+            <div class="text-content" data-read="true">
+                <p style="margin-bottom: 1rem;">
+                    Durant l'Antiquité, les Romains ont envahi la Gaule et les deux peuples ont appris à vivre ensemble.
+                    Chacun a tiré bénéfice des inventions de l'autre : c'est ce qu'on appelle
+                    <strong>l'époque gallo-romaine</strong>. Elle a duré cinq siècles, jusqu'à la chute de l'Empire romain en 476.
+                </p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🏛️ Les monuments gallo-romains</h2>
+            <p style="margin-bottom: 1.5rem; font-size: 1.1rem; color: #666;">
+                Clique sur chaque monument pour entendre un son !
+            </p>
+            <div class="monuments-gallery">
+                <div class="monument-card" data-sound="amphitheatre" onclick="leconVillesPlaySound(this.dataset.sound)">
+                    <svg width="100%" height="180" viewBox="0 0 300 180" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <ellipse cx="150" cy="140" rx="120" ry="60" fill="#f8f9fa" opacity="0.9"></ellipse>
+                        <ellipse cx="150" cy="120" rx="100" ry="50" fill="#dee2e6"></ellipse>
+                        <ellipse cx="150" cy="100" rx="80" ry="40" fill="#adb5bd"></ellipse>
+                        <text x="150" y="50" font-size="40" text-anchor="middle" fill="white">🏟️</text>
+                    </svg>
+                    <div class="monument-caption">Amphithéâtre</div>
+                </div>
+                
+                <div class="monument-card" data-sound="forum" onclick="leconVillesPlaySound(this.dataset.sound)">
+                    <svg width="100%" height="180" viewBox="0 0 300 180" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <rect x="50" y="80" width="40" height="80" fill="#f8f9fa"></rect>
+                        <rect x="130" y="80" width="40" height="80" fill="#f8f9fa"></rect>
+                        <rect x="210" y="80" width="40" height="80" fill="#f8f9fa"></rect>
+                        <rect x="40" y="70" width="220" height="15" fill="#dee2e6"></rect>
+                        <text x="150" y="50" font-size="40" text-anchor="middle" fill="white">🏛️</text>
+                    </svg>
+                    <div class="monument-caption">Forum</div>
+                </div>
+                
+                <div class="monument-card" data-sound="aqueduc" onclick="leconVillesPlaySound(this.dataset.sound)">
+                    <svg width="100%" height="180" viewBox="0 0 300 180" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <rect x="30" y="100" width="20" height="60" fill="#f8f9fa"></rect>
+                        <rect x="80" y="100" width="20" height="60" fill="#f8f9fa"></rect>
+                        <rect x="130" y="100" width="20" height="60" fill="#f8f9fa"></rect>
+                        <rect x="180" y="100" width="20" height="60" fill="#f8f9fa"></rect>
+                        <rect x="230" y="100" width="20" height="60" fill="#f8f9fa"></rect>
+                        <rect x="20" y="90" width="260" height="15" fill="#dee2e6"></rect>
+                        <text x="150" y="60" font-size="40" text-anchor="middle" fill="white">🌉</text>
+                    </svg>
+                    <div class="monument-caption">Aqueduc</div>
+                </div>
+                
+                <div class="monument-card" data-sound="thermes" onclick="leconVillesPlaySound(this.dataset.sound)">
+                    <svg width="100%" height="180" viewBox="0 0 300 180" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                        <rect x="70" y="80" width="160" height="80" rx="10" fill="#f8f9fa"></rect>
+                        <rect x="90" y="100" width="50" height="50" rx="5" fill="#4facfe" opacity="0.7"></rect>
+                        <rect x="160" y="100" width="50" height="50" rx="5" fill="#4facfe" opacity="0.7"></rect>
+                        <text x="150" y="60" font-size="40" text-anchor="middle" fill="white">🛁</text>
+                    </svg>
+                    <div class="monument-caption">Thermes</div>
+                </div>
+                
+                <div class="monument-card" data-sound="theatre" onclick="leconVillesPlaySound(this.dataset.sound)">
+                    <svg width="100%" height="180" viewBox="0 0 300 180" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                        <path d="M 50 140 Q 150 80 250 140" fill="none" stroke="#f8f9fa" stroke-width="20"></path>
+                        <path d="M 70 130 Q 150 90 230 130" fill="none" stroke="#dee2e6" stroke-width="15"></path>
+                        <path d="M 90 120 Q 150 95 210 120" fill="none" stroke="#adb5bd" stroke-width="10"></path>
+                        <text x="150" y="60" font-size="40" text-anchor="middle" fill="white">🎭</text>
+                    </svg>
+                    <div class="monument-caption">Théâtre</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="text-content" data-read="true">
+                <p style="margin-bottom: 1rem;">
+                    Les villes romaines étaient fortifiées et construites autour d'un <strong>forum</strong>, une grande place
+                    où se réunissaient les hommes pour discuter mais aussi pour faire du commerce.
+                    Tout autour, on construisait des routes pavées, des <strong>théâtres</strong>, des <strong>temples</strong>,
+                    des <strong>thermes</strong> pour se baigner, des <strong>cirques</strong>, des
+                    <strong>amphithéâtres</strong> pour assister à des combats de gladiateurs, et des
+                    <strong>aqueducs</strong> pour amener l'eau.
+                </p>
+                <p>
+                    Les Romains ont profité de nombreuses inventions des Gaulois : parmi les plus célèbres, on retrouve
+                    <em>le tonneau, la moissonneuse, la cotte de mailles</em>.
+                </p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📚 Vocabulaire</h2>
+            <p style="margin-bottom: 1rem; color: #666;">Clique sur chaque mot pour l'entendre !</p>
+            <div class="vocab-list">
+                <div class="vocab-item" data-tts="La Gaule : nom donné par les Romains aux terres occupées par divers peuples, comprenant la France actuelle et d'autres territoires voisins." onclick="leconVillesSpeakWord(this.dataset.tts)">
+                    <strong>La Gaule</strong> : nom donné par les Romains aux terres occupées par divers peuples, comprenant la France actuelle et d'autres territoires voisins. 🔊
+                </div>
+                <div class="vocab-item" data-tts="Forum : grande place au centre de la ville." onclick="leconVillesSpeakWord(this.dataset.tts)">
+                    <strong>Forum</strong> : grande place au centre de la ville. 🔊
+                </div>
+                <div class="vocab-item" data-tts="Amphithéâtre : bâtiment ovale où avaient lieu des spectacles de gladiateurs." onclick="leconVillesSpeakWord(this.dataset.tts)">
+                    <strong>Amphithéâtre</strong> : bâtiment ovale où avaient lieu des spectacles de gladiateurs. 🔊
+                </div>
+                <div class="vocab-item" data-tts="Thermes : bâtiment où l'on vient se baigner." onclick="leconVillesSpeakWord(this.dataset.tts)">
+                    <strong>Thermes</strong> : bâtiment où l'on vient se baigner. 🔊
+                </div>
+                <div class="vocab-item" data-tts="Aqueduc : pont servant à acheminer l'eau d'un endroit à un autre." onclick="leconVillesSpeakWord(this.dataset.tts)">
+                    <strong>Aqueduc</strong> : pont servant à acheminer l'eau d'un endroit à un autre. 🔊
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎮 Exercice 1 : Relie les mots</h2>
+            <p style="margin-bottom: 1rem; color: #666;">Clique sur un mot, puis sur sa définition !</p>
+            
+            <div class="matching-game">
+                <div>
+                    <h3>Mots</h3>
+                    <div id="words"></div>
+                </div>
+                <div>
+                    <h3>Définitions</h3>
+                    <div id="definitions"></div>
+                </div>
+            </div>
+            
+            <div id="match-score" class="score"></div>
+            <button class="btn" type="button" onclick="leconVillesResetMatching()">🔄 Recommencer</button>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Exercice 2 : Quiz</h2>
+            <div id="quiz"></div>
+            <div id="quiz-score" class="score"></div>
+            <button class="btn" type="button" onclick="leconVillesResetQuiz()">🔄 Recommencer le quiz</button>
+        </div>
+
+        <div class="section">
+            <h2>🏆 Exercice 3 : Découvre les monuments</h2>
+            <p style="margin-bottom: 1rem; color: #666;">Clique sur chaque monument pour découvrir son histoire !</p>
+            <div class="monuments-discovery" id="monuments"></div>
+            <div id="monument-score" class="score"></div>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        const scriptEl = document.currentScript;
+        const root = scriptEl ? scriptEl.closest('.lecon-villes-gallo-romaines') : document.querySelector('.lecon-villes-gallo-romaines');
+
+        if (!root) {
+            return;
+        }
+
+        const speech = 'speechSynthesis' in window ? window.speechSynthesis : null;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const audioContext = AudioCtx ? new AudioCtx() : null;
+
+        let currentUtterance = null;
+        let isReading = false;
+        let selectedWord = null;
+        let selectedWordElement = null;
+        let matchedPairs = 0;
+        let currentQuestion = 0;
+        let quizScore = 0;
+        let discoveredMonuments = 0;
+
+        const matchingData = {
+            'Forum': 'Grande place centrale de la ville',
+            'Aqueduc': 'Pont pour transporter l\'eau',
+            'Amphithéâtre': 'Bâtiment ovale où avaient lieu les combats',
+            'Thermes': 'Bâtiment où l\'on se baignait',
+            'La Gaule': 'Nom de la France à l\'époque romaine'
+        };
+
+        const quizQuestions = [
+            {
+                question: 'Combien de siècles a duré l\'époque gallo-romaine ?',
+                options: ['3 siècles', '5 siècles', '7 siècles', '10 siècles'],
+                correct: 1
+            },
+            {
+                question: 'Qu\'est-ce qu\'un forum ?',
+                options: ['Un temple', 'Une grande place centrale', 'Un bâtiment pour se baigner', 'Un pont'],
+                correct: 1
+            },
+            {
+                question: 'Quelle invention vient des Gaulois ?',
+                options: ['L\'aqueduc', 'Le tonneau', 'L\'amphithéâtre', 'Le forum'],
+                correct: 1
+            },
+            {
+                question: 'À quoi servait un aqueduc ?',
+                options: ['À transporter des marchandises', 'À amener l\'eau', 'À défendre la ville', 'À organiser des combats'],
+                correct: 1
+            }
+        ];
+
+        const monuments = [
+            { name: 'Théâtre d\'Arles', info: 'Construit à la fin du premier siècle avant Jésus-Christ.' },
+            { name: 'Arènes de Nîmes', info: 'Amphithéâtre pouvant accueillir 24 000 spectateurs.' },
+            { name: 'Pont du Gard', info: 'Aqueduc romain haut de 49 mètres.' },
+            { name: 'Théâtre d\'Orange', info: 'Un des théâtres romains les mieux conservés.' },
+            { name: 'Thermes de Lyon', info: 'Bains publics de la ville de Lugdunum.' }
+        ];
+
+        function ensureAudioContext() {
+            if (audioContext && audioContext.state === 'suspended') {
+                audioContext.resume().catch(() => {});
+            }
+        }
+
+        function playTone(frequency, duration, gainValue) {
+            if (!audioContext) {
+                return;
+            }
+            ensureAudioContext();
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            osc.frequency.value = frequency;
+            gain.gain.setValueAtTime(gainValue, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+            osc.start();
+            osc.stop(audioContext.currentTime + duration);
+        }
+
+        function speakText(text, rate = 0.9) {
+            if (!speech) {
+                return;
+            }
+            speech.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'fr-FR';
+            utterance.rate = rate;
+            speech.speak(utterance);
+        }
+
+        function getAllText() {
+            const texts = ['Les villes gallo-romaines'];
+            root.querySelectorAll('[data-read="true"]').forEach(el => {
+                texts.push(el.textContent.trim());
+            });
+            texts.push('Vocabulaire');
+            root.querySelectorAll('.vocab-item').forEach(el => {
+                texts.push(el.textContent.replace('🔊', '').trim());
+            });
+            return texts.join('. ');
+        }
+
+        window.leconVillesToggleReading = function() {
+            if (!speech) {
+                alert('Désolé, ton navigateur ne supporte pas la lecture audio.');
+                return;
+            }
+            if (isReading) {
+                window.leconVillesStopReading();
+                return;
+            }
+
+            const fullText = getAllText();
+            currentUtterance = new SpeechSynthesisUtterance(fullText);
+            currentUtterance.lang = 'fr-FR';
+            currentUtterance.rate = 0.9;
+            currentUtterance.pitch = 1;
+            currentUtterance.onstart = () => {
+                isReading = true;
+                const playBtn = root.querySelector('#playBtn');
+                const stopBtn = root.querySelector('#stopBtn');
+                if (playBtn && stopBtn) {
+                    playBtn.style.display = 'none';
+                    stopBtn.style.display = 'inline-flex';
+                }
+            };
+            currentUtterance.onend = () => {
+                window.leconVillesStopReading();
+            };
+            speech.speak(currentUtterance);
+        };
+
+        window.leconVillesStopReading = function() {
+            if (speech) {
+                speech.cancel();
+            }
+            currentUtterance = null;
+            isReading = false;
+            const playBtn = root.querySelector('#playBtn');
+            const stopBtn = root.querySelector('#stopBtn');
+            if (playBtn && stopBtn) {
+                playBtn.style.display = 'inline-flex';
+                stopBtn.style.display = 'none';
+            }
+        };
+
+        window.leconVillesSpeakWord = function(text) {
+            speakText(text, 0.85);
+        };
+
+        window.leconVillesPlaySound = function(type) {
+            const sounds = {
+                amphitheatre: [400, 0.3, 0.2],
+                forum: [350, 0.3, 0.2],
+                aqueduc: [500, 0.2, 0.18],
+                thermes: [450, 0.25, 0.18],
+                theatre: [380, 0.3, 0.2]
+            };
+            const config = sounds[type] || [440, 0.2, 0.15];
+            playTone(config[0], config[1], config[2]);
+        };
+
+        function renderMatching() {
+            const wordsDiv = root.querySelector('#words');
+            const defsDiv = root.querySelector('#definitions');
+            const scoreDiv = root.querySelector('#match-score');
+
+            if (!wordsDiv || !defsDiv || !scoreDiv) {
+                return;
+            }
+
+            wordsDiv.innerHTML = '';
+            defsDiv.innerHTML = '';
+            scoreDiv.style.display = 'none';
+            scoreDiv.textContent = '';
+
+            Object.keys(matchingData).forEach(word => {
+                const el = document.createElement('div');
+                el.className = 'word-item';
+                el.textContent = word;
+                el.addEventListener('click', () => {
+                    selectedWord = word;
+                    selectedWordElement = el;
+                    root.querySelectorAll('.word-item').forEach(item => item.classList.remove('selected'));
+                    el.classList.add('selected');
+                    playTone(600, 0.1, 0.12);
+                    speakText(word, 0.95);
+                });
+                wordsDiv.appendChild(el);
+            });
+
+            const defs = Object.values(matchingData)
+                .map(def => ({ def, sort: Math.random() }))
+                .sort((a, b) => a.sort - b.sort)
+                .map(item => item.def);
+
+            defs.forEach(def => {
+                const el = document.createElement('div');
+                el.className = 'def-item';
+                el.textContent = def;
+                el.addEventListener('click', () => handleDefinition(def, el));
+                defsDiv.appendChild(el);
+            });
+        }
+
+        function handleDefinition(def, element) {
+            if (!selectedWord || element.classList.contains('matched')) {
+                return;
+            }
+            if (matchingData[selectedWord] === def) {
+                element.classList.add('matched');
+                if (selectedWordElement) {
+                    selectedWordElement.style.opacity = '0.5';
+                }
+                matchedPairs += 1;
+                speakText('Bravo ! C\'est correct !', 0.95);
+                playTone(220, 0.2, 0.2);
+
+                if (matchedPairs === Object.keys(matchingData).length) {
+                    const scoreDiv = root.querySelector('#match-score');
+                    if (scoreDiv) {
+                        scoreDiv.textContent = '🎉 Excellent ! Tu as relié tous les mots correctement !';
+                        scoreDiv.style.display = 'block';
+                    }
+                }
+            } else {
+                element.classList.add('wrong');
+                playTone(150, 0.25, 0.2);
+                setTimeout(() => element.classList.remove('wrong'), 500);
+                speakText('Ce n\'est pas la bonne définition.', 0.9);
+            }
+
+            selectedWord = null;
+            selectedWordElement = null;
+            root.querySelectorAll('.word-item').forEach(item => item.classList.remove('selected'));
+        }
+
+        window.leconVillesResetMatching = function() {
+            selectedWord = null;
+            selectedWordElement = null;
+            matchedPairs = 0;
+            renderMatching();
+        };
+
+        function renderQuestion() {
+            const quizDiv = root.querySelector('#quiz');
+            const scoreDiv = root.querySelector('#quiz-score');
+
+            if (!quizDiv || !scoreDiv) {
+                return;
+            }
+
+            quizDiv.innerHTML = '';
+            scoreDiv.style.display = 'none';
+            scoreDiv.textContent = '';
+
+            if (currentQuestion >= quizQuestions.length) {
+                scoreDiv.textContent = '🎯 Score final : ' + quizScore + '/' + quizQuestions.length;
+                scoreDiv.style.display = 'block';
+                speakText('Ton score est ' + quizScore + ' sur ' + quizQuestions.length + '.', 0.95);
+                return;
+            }
+
+            const questionData = quizQuestions[currentQuestion];
+
+            const questionEl = document.createElement('div');
+            questionEl.className = 'question';
+            questionEl.textContent = 'Question ' + (currentQuestion + 1) + ' : ' + questionData.question;
+            quizDiv.appendChild(questionEl);
+
+            questionData.options.forEach((option, index) => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'quiz-option';
+                optionEl.textContent = option;
+                optionEl.addEventListener('click', () => handleAnswer(index));
+                quizDiv.appendChild(optionEl);
+            });
+
+            speakText('Question ' + (currentQuestion + 1) + '. ' + questionData.question, 0.95);
+        }
+
+        function handleAnswer(selected) {
+            const quizDiv = root.querySelector('#quiz');
+            if (!quizDiv) {
+                return;
+            }
+            const options = quizDiv.querySelectorAll('.quiz-option');
+            const questionData = quizQuestions[currentQuestion];
+
+            options.forEach((optionEl, index) => {
+                if (index === questionData.correct) {
+                    optionEl.classList.add('correct');
+                }
+                if (index === selected && index !== questionData.correct) {
+                    optionEl.classList.add('incorrect');
+                }
+                optionEl.style.pointerEvents = 'none';
+            });
+
+            if (selected === questionData.correct) {
+                quizScore += 1;
+                speakText('Bonne réponse !', 0.95);
+                playTone(260, 0.25, 0.2);
+            } else {
+                speakText('Mauvaise réponse. La bonne réponse était ' + questionData.options[questionData.correct] + '.', 0.95);
+                playTone(150, 0.3, 0.2);
+            }
+
+            setTimeout(() => {
+                currentQuestion += 1;
+                renderQuestion();
+            }, 1800);
+        }
+
+        window.leconVillesResetQuiz = function() {
+            currentQuestion = 0;
+            quizScore = 0;
+            renderQuestion();
+        };
+
+        function renderMonuments() {
+            const container = root.querySelector('#monuments');
+            const scoreDiv = root.querySelector('#monument-score');
+            if (!container || !scoreDiv) {
+                return;
+            }
+            container.innerHTML = '';
+            scoreDiv.style.display = 'none';
+            scoreDiv.textContent = '';
+            discoveredMonuments = 0;
+
+            monuments.forEach(data => {
+                const card = document.createElement('div');
+                card.className = 'discovery-card';
+                card.innerHTML = '<strong>' + data.name + '</strong><p>' + data.info + '</p>';
+                card.addEventListener('click', () => handleMonument(card, data));
+                container.appendChild(card);
+            });
+        }
+
+        function handleMonument(card, data) {
+            if (card.classList.contains('discovered')) {
+                return;
+            }
+            card.classList.add('discovered');
+            discoveredMonuments += 1;
+            playTone(340, 0.25, 0.2);
+            speakText(data.name + '. ' + data.info, 0.95);
+
+            if (discoveredMonuments === monuments.length) {
+                const scoreDiv = root.querySelector('#monument-score');
+                if (scoreDiv) {
+                    setTimeout(() => {
+                        scoreDiv.textContent = '🏆 Tu as découvert tous les monuments gallo-romains !';
+                        scoreDiv.style.display = 'block';
+                        speakText('Félicitations ! Tu as découvert tous les monuments gallo-romains !', 0.95);
+                    }, 400);
+                }
+            }
+        }
+
+        renderMatching();
+        renderQuestion();
+        renderMonuments();
+    })();
+    </script>
+</div>
+

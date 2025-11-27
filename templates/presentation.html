@@ -1,127 +1,530 @@
 {% extends "base.html" %}
 
-{% block title %}Présentation d'Aram{% endblock %}
+{% block title %}Guide d'utilisation - Aram{% endblock %}
 
 {% block content %}
-<div class="presentation-section">
-    <div class="container">
-        <div class="aram-intro">
-            <div class="aram-avatar-large">
-                <i class="fas fa-robot"></i>
-            </div>
-            <h1 class="aram-title">Salut ! Je suis Aram !</h1>
-            <p class="aram-subtitle">Ton assistant pour apprendre les additions !</p>
-        </div>
+<div class="presentation-guide">
+    <style>
+        .presentation-guide {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .guide-hero {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            color: white;
+        }
+        
+        .guide-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            font-family: 'Fredoka One', cursive;
+        }
+        
+        .guide-hero .aram-avatar {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .guide-hero p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        
+        .guide-section {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-left: 5px solid #667eea;
+        }
+        
+        .guide-section h2 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Fredoka One', cursive;
+        }
+        
+        .guide-section h3 {
+            color: #374151;
+            font-size: 1.3rem;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+        
+        .guide-section p {
+            color: #6b7280;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        
+        .guide-steps {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .guide-steps li {
+            background: #f9fafb;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            display: flex;
+            align-items: start;
+            gap: 16px;
+        }
+        
+        .guide-steps li .step-number {
+            background: #667eea;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .guide-steps li .step-content {
+            flex: 1;
+        }
+        
+        .guide-steps li .step-content strong {
+            color: #1f2937;
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+            padding: 24px;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+            border-color: #667eea;
+        }
+        
+        .feature-card .feature-icon {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 16px;
+        }
+        
+        .feature-card h4 {
+            color: #1f2937;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        
+        .feature-card p {
+            color: #6b7280;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 5px solid #3b82f6;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .highlight-box strong {
+            color: #1e40af;
+        }
+        
+        .btn-guide {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 8px 8px 8px 0;
+        }
+        
+        .btn-guide:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-guide.secondary {
+            background: #10b981;
+        }
+        
+        .btn-guide.secondary:hover {
+            background: #059669;
+        }
+        
+        .navigation-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+        
+        .badge-math {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .badge-francais {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .badge-anglais {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        @media (max-width: 768px) {
+            .guide-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .guide-section {
+                padding: 20px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 
-        <div class="aram-speech">
-            <div class="speech-bubble">
-                <p>"Les mathématiques sont comme un jeu amusant !" 🎮</p>
-            </div>
+    <div class="guide-hero">
+        <div class="aram-avatar">
+            <i class="fas fa-robot"></i>
         </div>
+        <h1>Bienvenue sur Aram !</h1>
+        <p>Ton assistant intelligent pour apprendre en s'amusant 🎓✨</p>
+    </div>
 
-        <div class="aram-features">
-            <h2 class="section-title">Pourquoi choisir Aram ?</h2>
-            <div class="features-list">
-                <div class="feature-item">
-                    <i class="fas fa-smile"></i>
-                    <div>
-                        <h3>Amusant</h3>
-                        <p>Aram rend l'apprentissage des additions super amusant !</p>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <i class="fas fa-graduation-cap"></i>
-                    <div>
-                        <h3>Éducatif</h3>
-                        <p>4 méthodes d'addition expliquées étape par étape !</p>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <i class="fas fa-heart"></i>
-                    <div>
-                        <h3>Encourageant</h3>
-                        <p>Aram te félicite et t'encourage à chaque étape !</p>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <i class="fas fa-gamepad"></i>
-                    <div>
-                        <h3>Interactif</h3>
-                        <p>Joue avec Aram et deviens un champion des additions !</p>
-                    </div>
-                </div>
+    <!-- Section : Pour commencer -->
+    <div class="guide-section">
+        <h2><i class="fas fa-rocket"></i> Pour commencer</h2>
+        <p>Découvre comment utiliser la plateforme Aram pour accompagner ton enfant dans son apprentissage.</p>
+        
+        <h3>🎯 Deux modes d'utilisation</h3>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-user"></i></div>
+                <h4>Mode Visiteur</h4>
+                <p>Explore librement les leçons, méthodes et jeux sans créer de compte. Parfait pour découvrir la plateforme !</p>
             </div>
-        </div>
-
-        <div class="aram-methods-preview">
-            <h2 class="section-title">Les 4 Méthodes d'Aram</h2>
-            <div class="methods-grid">
-                <div class="method-card" data-method="1">
-                    <div class="method-icon">
-                        <i class="fas fa-magic"></i>
-                    </div>
-                    <h3>Complément à 10</h3>
-                    <p>Aram dit : "Complément à 10 !" ✨</p>
-                    <div class="method-example">7 + 8 = ?</div>
-                </div>
-                <div class="method-card" data-method="2">
-                    <div class="method-icon">
-                        <i class="fas fa-times"></i>
-                    </div>
-                    <h3>Double</h3>
-                    <p>Aram dit : "Double !" 🔄</p>
-                    <div class="method-example">6 + 6 = ?</div>
-                </div>
-                <div class="method-card" data-method="3">
-                    <div class="method-icon">
-                        <i class="fas fa-puzzle-piece"></i>
-                    </div>
-                    <h3>Décomposition</h3>
-                    <p>Aram dit : "Décomposition !" 🧩</p>
-                    <div class="method-example">8 + 7 = ?</div>
-                </div>
-                <div class="method-card" data-method="4">
-                    <div class="method-icon">
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <h3>Double Supérieur</h3>
-                    <p>Aram dit : "Double supérieur !" ⭐</p>
-                    <div class="method-example">9 + 6 = ?</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="cta-section">
-            <h2 class="section-title">Prêt à commencer ?</h2>
-            <p class="section-subtitle">Aram dit : "Je vais t'accompagner !" 🤝</p>
-            <div class="cta-buttons">
-                <a href="{{ url_for('methodes') }}" class="btn btn-primary">
-                    <i class="fas fa-calculator"></i> Voir les Méthodes
-                </a>
-                <a href="{{ url_for('jeu') }}" class="btn btn-game">
-                    <i class="fas fa-gamepad"></i> Jouer avec Aram
-                </a>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-users"></i></div>
+                <h4>Mode Parent</h4>
+                <p>Crée un compte pour suivre la progression de ton enfant, créer des sessions personnalisées et accéder au dashboard.</p>
             </div>
         </div>
     </div>
-</div>
-{% endblock %}
 
-{% block scripts %}
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const methodCards = document.querySelectorAll('.method-card');
-    
-    methodCards.forEach(card => {
-        card.addEventListener('click', function() {
-            const methodId = this.dataset.method;
-            // Animation de clic
-            this.style.transform = 'scale(0.95)';
-            setTimeout(() => {
-                this.style.transform = 'scale(1)';
-            }, 150);
-        });
-    });
-});
-</script>
+    <!-- Section : Mode Visiteur -->
+    <div class="guide-section">
+        <h2><i class="fas fa-globe"></i> Mode Visiteur - Explorer librement</h2>
+        <p>En tant que visiteur, tu peux accéder à tous les contenus pédagogiques sans créer de compte.</p>
+        
+        <h3>📚 Contenus disponibles</h3>
+        <ul class="guide-steps">
+            <li>
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <strong>Page d'accueil</strong>
+                    <p>Découvre toutes les leçons, méthodes et jeux organisés par matière et niveau.</p>
+                    <a href="{{ url_for('index') }}" class="btn-guide">Voir l'accueil</a>
+                </div>
+            </li>
+            <li>
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <strong>Leçons interactives</strong>
+                    <p>Explore les leçons de <span class="badge badge-math">Math</span>, <span class="badge badge-francais">Français</span> et <span class="badge badge-anglais">Anglais</span> avec des quiz et exercices interactifs.</p>
+                    <a href="{{ url_for('index') }}#lecons" class="btn-guide">Voir les leçons</a>
+                </div>
+            </li>
+            <li>
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <strong>Méthodes mathématiques</strong>
+                    <p>Apprends 6 méthodes d'addition : Complément à 10, Double, Décomposition, Double supérieur, Addition à la dizaine, et Méthode des doubles.</p>
+                    <a href="{{ url_for('methodes') }}" class="btn-guide">Voir les méthodes</a>
+                </div>
+            </li>
+            <li>
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <strong>Jeux interactifs</strong>
+                    <p>Joue avec Aram et teste tes connaissances avec des exercices ludiques et des systèmes de score.</p>
+                    <a href="{{ url_for('index') }}#jeux" class="btn-guide">Voir les jeux</a>
+                </div>
+            </li>
+            <li>
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <strong>Chat avec Aram</strong>
+                    <p>Pose tes questions à Aram, ton assistant intelligent disponible 24/7 pour t'aider !</p>
+                    <a href="{{ url_for('chat') }}" class="btn-guide">Chatter avec Aram</a>
+                </div>
+            </li>
+            <li>
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <strong>Page Quotidien</strong>
+                    <p>Accède rapidement à tous les contenus organisés par matière pour un apprentissage quotidien.</p>
+                    <a href="{{ url_for('confident') }}" class="btn-guide">Voir Quotidien</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Section : Mode Parent -->
+    <div class="guide-section">
+        <h2><i class="fas fa-user-tie"></i> Mode Parent - Suivi personnalisé</h2>
+        <p>Crée un compte parent pour suivre la progression de ton enfant et créer des sessions d'apprentissage personnalisées.</p>
+        
+        <h3>📝 Créer un compte</h3>
+        <ul class="guide-steps">
+            <li>
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <strong>Inscription</strong>
+                    <p>Clique sur "Inscription" dans le menu et remplis le formulaire : Nom, Prénom, Email, Mot de passe et Téléphone.</p>
+                    <a href="{{ url_for('register') }}" class="btn-guide">S'inscrire</a>
+                </div>
+            </li>
+            <li>
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <strong>Connexion</strong>
+                    <p>Une fois inscrit, connecte-toi avec ton email et mot de passe pour accéder au dashboard.</p>
+                    <a href="{{ url_for('login') }}" class="btn-guide">Se connecter</a>
+                </div>
+            </li>
+        </ul>
+
+        <h3>👶 Gérer les profils enfants</h3>
+        <ul class="guide-steps">
+            <li>
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <strong>Ajouter un enfant</strong>
+                    <p>Depuis le dashboard, clique sur "Ajouter un enfant" et remplis : Nom, Prénom, Âge (5-12 ans), Niveau scolaire (CP à CM2) et choisis un avatar.</p>
+                </div>
+            </li>
+            <li>
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <strong>Voir les enfants</strong>
+                    <p>Consulte la liste de tous les enfants enregistrés avec leurs informations et statistiques.</p>
+                </div>
+            </li>
+        </ul>
+
+        <h3>📖 Créer des sessions d'apprentissage</h3>
+        <ul class="guide-steps">
+            <li>
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <strong>Nouvelle session</strong>
+                    <p>Clique sur "Créer une session" depuis le dashboard.</p>
+                </div>
+            </li>
+            <li>
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <strong>Configurer la session</strong>
+                    <p>Sélectionne l'enfant, choisis la matière (<span class="badge badge-math">Math</span>, <span class="badge badge-francais">Français</span> ou <span class="badge badge-anglais">Anglais</span>), le nombre d'exercices (1-20) et le niveau de difficulté.</p>
+                </div>
+            </li>
+            <li>
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <strong>Optionnel : Sélectionner une leçon</strong>
+                    <p>Tu peux choisir une leçon spécifique pour que l'enfant la travaille pendant la session.</p>
+                </div>
+            </li>
+            <li>
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <strong>Lancer la session</strong>
+                    <p>Une fois créée, la session peut être lancée. L'enfant pourra alors faire les exercices et tu pourras suivre sa progression.</p>
+                </div>
+            </li>
+        </ul>
+
+        <div class="highlight-box">
+            <strong>💡 Astuce :</strong> Les sessions peuvent être planifiées pour plus tard. Tu peux créer plusieurs sessions à l'avance et les lancer quand tu veux !
+        </div>
+    </div>
+
+    <!-- Section : Fonctionnalités principales -->
+    <div class="guide-section">
+        <h2><i class="fas fa-star"></i> Fonctionnalités principales</h2>
+        
+        <h3>📚 Leçons interactives</h3>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-calculator"></i></div>
+                <h4>Mathématiques</h4>
+                <p>Fractions équivalentes, Nombres jusqu'à 10 000, et bien plus encore avec des quiz interactifs.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-book"></i></div>
+                <h4>Français</h4>
+                <p>Leçons sur les verbes, le présent, l'imparfait, le pluriel, et même des leçons sur les villes gallo-romaines !</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                <h4>Anglais</h4>
+                <p>Poèmes, vocabulaire et leçons d'anglais adaptées aux enfants.</p>
+            </div>
+        </div>
+
+        <h3>🎮 Jeux et exercices</h3>
+        <p>Chaque leçon comprend des exercices interactifs avec :</p>
+        <ul class="guide-steps">
+            <li>
+                <div class="step-number"><i class="fas fa-check"></i></div>
+                <div class="step-content">
+                    <strong>Quiz interactifs</strong>
+                    <p>Réponds aux questions et vérifie tes réponses immédiatement.</p>
+                </div>
+            </li>
+            <li>
+                <div class="step-number"><i class="fas fa-trophy"></i></div>
+                <div class="step-content">
+                    <strong>Système de score</strong>
+                    <p>Gagne des points et vois ta progression au fil des exercices.</p>
+                </div>
+            </li>
+            <li>
+                <div class="step-number"><i class="fas fa-robot"></i></div>
+                <div class="step-content">
+                    <strong>Encouragements d'Aram</strong>
+                    <p>Aram te félicite et t'encourage à chaque étape de ton apprentissage !</p>
+                </div>
+            </li>
+        </ul>
+
+        <h3>🤖 Chat avec Aram</h3>
+        <p>Aram est ton assistant intelligent disponible 24/7 pour t'aider :</p>
+        <ul class="guide-steps">
+            <li>
+                <div class="step-number"><i class="fas fa-comments"></i></div>
+                <div class="step-content">
+                    <strong>Widget flottant</strong>
+                    <p>Le bouton de chat est disponible en bas à droite de toutes les pages. Clique dessus pour ouvrir le chat !</p>
+                </div>
+            </li>
+            <li>
+                <div class="step-number"><i class="fas fa-window-maximize"></i></div>
+                <div class="step-content">
+                    <strong>Page dédiée</strong>
+                    <p>Accède à la page complète de chat pour voir l'historique de tes conversations avec Aram.</p>
+                    <a href="{{ url_for('chat') }}" class="btn-guide">Ouvrir le chat</a>
+                </div>
+            </li>
+            <li>
+                <div class="step-number"><i class="fas fa-brain"></i></div>
+                <div class="step-content">
+                    <strong>Intelligence adaptée</strong>
+                    <p>Aram adapte son langage aux enfants et peut expliquer les concepts de manière simple et amusante.</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Section : Navigation -->
+    <div class="guide-section">
+        <h2><i class="fas fa-compass"></i> Navigation dans la plateforme</h2>
+        <p>Découvre comment naviguer efficacement dans Aram :</p>
+        
+        <h3>🔗 Liens principaux</h3>
+        <div class="navigation-links">
+            <a href="{{ url_for('index') }}" class="btn-guide"><i class="fas fa-home"></i> Accueil</a>
+            <a href="{{ url_for('index') }}#lecons" class="btn-guide"><i class="fas fa-book-open"></i> Leçons</a>
+            <a href="{{ url_for('index') }}#methodes" class="btn-guide"><i class="fas fa-magic"></i> Méthodes</a>
+            <a href="{{ url_for('index') }}#jeux" class="btn-guide"><i class="fas fa-gamepad"></i> Jeux</a>
+            <a href="{{ url_for('confident') }}" class="btn-guide"><i class="fas fa-calendar-day"></i> Quotidien</a>
+            <a href="{{ url_for('methodes') }}" class="btn-guide"><i class="fas fa-calculator"></i> Mathématiques</a>
+            <a href="{{ url_for('francais') }}" class="btn-guide"><i class="fas fa-book"></i> Français</a>
+            <a href="{{ url_for('anglais') }}" class="btn-guide"><i class="fas fa-globe"></i> Anglais</a>
+            <a href="{{ url_for('chat') }}" class="btn-guide"><i class="fas fa-comments"></i> Chat Aram</a>
+        </div>
+    </div>
+
+    <!-- Section : Conseils -->
+    <div class="guide-section">
+        <h2><i class="fas fa-lightbulb"></i> Conseils pour bien utiliser Aram</h2>
+        
+        <div class="highlight-box">
+            <strong>💡 Pour les parents :</strong>
+            <ul style="margin-top: 12px; padding-left: 20px;">
+                <li>Crée des sessions régulières pour maintenir la motivation de ton enfant</li>
+                <li>Varie les matières et les types d'exercices pour un apprentissage équilibré</li>
+                <li>Utilise le dashboard pour suivre la progression et identifier les points à améliorer</li>
+                <li>Encourage ton enfant à utiliser le chat avec Aram s'il a des questions</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-color: #f59e0b;">
+            <strong>🎯 Pour les enfants :</strong>
+            <ul style="margin-top: 12px; padding-left: 20px;">
+                <li>Explore librement les leçons et jeux pour découvrir ce qui te plaît</li>
+                <li>N'hésite pas à poser des questions à Aram si tu ne comprends pas quelque chose</li>
+                <li>Fais les quiz pour vérifier que tu as bien compris</li>
+                <li>Amuse-toi en apprenant ! C'est le meilleur moyen de progresser</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section : CTA -->
+    <div class="guide-section" style="text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+        <h2 style="color: white; margin-bottom: 20px;"><i class="fas fa-rocket"></i> Prêt à commencer ?</h2>
+        <p style="font-size: 1.1rem; margin-bottom: 30px; opacity: 0.95;">Rejoins Aram et commence ton apprentissage dès maintenant !</p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="{{ url_for('index') }}" class="btn-guide" style="background: white; color: #667eea;">Explorer la plateforme</a>
+            <a href="{{ url_for('register') }}" class="btn-guide secondary" style="background: #10b981;">Créer un compte</a>
+        </div>
+    </div>
+</div>
 {% endblock %}

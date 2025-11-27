@@ -24,6 +24,64 @@ EXERCICES_DATA = {
         'couleur': '#667eea',
         'actif': True
     },
+    
+    # ========== LEÇONS MATH ==========
+    'lecon_fractions_equivalentes': {
+        'id': 'lecon_fractions_equivalentes',
+        'type': 'lecon',
+        'categorie': 'lecons',
+        'matiere': 'Math',
+        'nom': 'Fractions équivalentes',
+        'description': 'Comprendre et construire des fractions équivalentes en multipliant ou divisant par le même nombre',
+        'niveau': ['CE2', 'CM1'],
+        'url': '/methodes#lecon-fractions-equivalentes',
+        'icone': 'percentage',
+        'couleur': '#1e40af',
+        'actif': True,
+        'lecon_numero': 51
+    },
+    'lecon_nombres_jusqua_10000': {
+        'id': 'lecon_nombres_jusqua_10000',
+        'type': 'lecon',
+        'categorie': 'lecons',
+        'matiere': 'Math',
+        'nom': 'Les nombres jusqu\'à 10 000',
+        'description': 'Comprendre les relations entre les unités de numération et les représentations des nombres',
+        'niveau': ['CE2', 'CM1'],
+        'url': '/methodes#lecon-nombres-jusqua-10000',
+        'icone': 'hashtag',
+        'couleur': '#1e40af',
+        'actif': True,
+        'lecon_numero': 52
+    },
+    'lecon_cm7': {
+        'id': 'lecon_cm7',
+        'type': 'lecon',
+        'categorie': 'lecons',
+        'matiere': 'Math',
+        'nom': 'CM 7 : Ajouter 9, 19, 29 ou 39',
+        'description': 'Stratégie de calcul mental : ajouter 10/20/30/40 puis soustraire 1',
+        'niveau': ['CE1', 'CE2'],
+        'url': '/methodes#lecon-cm7',
+        'icone': 'plus-circle',
+        'couleur': '#1e40af',
+        'actif': True,
+        'lecon_numero': 53
+    },
+    'lecon_cm8': {
+        'id': 'lecon_cm8',
+        'type': 'lecon',
+        'categorie': 'lecons',
+        'matiere': 'Math',
+        'nom': 'CM 8 : Ajouter 8, 18, 28 ou 38',
+        'description': 'Stratégie de calcul mental : ajouter 10/20/30/40 puis soustraire 2',
+        'niveau': ['CE1', 'CE2'],
+        'url': '/methodes#lecon-cm8',
+        'icone': 'plus-circle',
+        'couleur': '#1e40af',
+        'actif': True,
+        'lecon_numero': 54
+    },
     'methode_double': {
         'id': 'methode_double',
         'type': 'methode',
@@ -286,6 +344,20 @@ EXERCICES_DATA = {
         'couleur': '#064e3b',
         'actif': True,
         'lecon_numero': 25
+    },
+    'lecon_villes_gallo_romaines': {
+        'id': 'lecon_villes_gallo_romaines',
+        'type': 'lecon',
+        'categorie': 'lecons',
+        'matiere': 'Français',
+        'nom': 'Villes gallo-romaines',
+        'description': 'Leçon interactive sur les villes gallo-romaines',
+        'niveau': ['CE2', 'CM1'],
+        'url': '/francais#lecon-villes-gallo-romaines',
+        'icone': 'landmark',
+        'couleur': '#6366F1',
+        'actif': True,
+        'lecon_numero': 42
     },
     
     # ========== LEÇONS ANGLAIS ==========
