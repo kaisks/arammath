@@ -619,6 +619,113 @@
                     </div>
                 </div>
             </div>
+        {% elif exercice.id == 'jeu_chrono_ajouter_9' %}
+            <!-- Jeu Chrono Ajouter 9, 19, 29, 39 -->
+            <div class="jeu-chrono-calc-container">
+                <div class="jeu-chrono-calc-header">
+                    <h2 class="jeu-chrono-calc-title">⏱️ Défi Chrono : Ajouter 9, 19, 29 ou 39</h2>
+                    <p class="jeu-chrono-calc-subtitle">Aram dit : "Résous le maximum de calculs en 60 secondes !" 🏃‍♂️</p>
+                </div>
+                
+                <div class="chrono-game-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-stopwatch"></i>
+                        <span>Temps : <span id="chronoTimerCalc9">60</span>s</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Score : <span id="scoreCalc9">0</span></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-trophy"></i>
+                        <span>Meilleur : <span id="bestScoreCalc9">0</span></span>
+                    </div>
+                </div>
+                
+                <div class="chrono-game-controls">
+                    <button class="btn btn-success" onclick="demarrerChronoCalc9()" id="btnDemarrerCalc9">
+                        <i class="fas fa-play"></i> Démarrer
+                    </button>
+                    <button class="btn btn-danger" onclick="resetChronoCalc9()" id="btnResetCalc9">
+                        <i class="fas fa-redo"></i> Recommencer
+                    </button>
+                </div>
+                
+                <div class="chrono-calc-question" id="questionCalc9">
+                    <div class="calc-display">
+                        <span id="calculCalc9">Prêt à commencer !</span>
+                    </div>
+                    <div class="calc-input-area">
+                        <input type="number" id="reponseCalc9" placeholder="Ta réponse" autocomplete="off" disabled>
+                        <button class="btn btn-primary" onclick="verifierReponseCalc9()" id="btnVerifierCalc9" disabled>
+                            <i class="fas fa-check"></i> Vérifier
+                        </button>
+                    </div>
+                    <div class="calc-feedback" id="feedbackCalc9"></div>
+                </div>
+                
+                <div class="chrono-results-calc" id="resultsCalc9" style="display: none;">
+                    <h3>🏆 Résultats du Défi !</h3>
+                    <div class="result-stats">
+                        <p>Score final : <strong id="scoreFinalCalc9">0</strong> calculs corrects</p>
+                        <p id="messageCalc9">Aram dit : "Bravo !"</p>
+                    </div>
+                </div>
+            </div>
+            
+        {% elif exercice.id == 'jeu_chrono_ajouter_8' %}
+            <!-- Jeu Chrono Ajouter 8, 18, 28, 38 -->
+            <div class="jeu-chrono-calc-container">
+                <div class="jeu-chrono-calc-header">
+                    <h2 class="jeu-chrono-calc-title">⏱️ Défi Chrono : Ajouter 8, 18, 28 ou 38</h2>
+                    <p class="jeu-chrono-calc-subtitle">Aram dit : "Résous le maximum de calculs en 60 secondes !" 🏃‍♂️</p>
+                </div>
+                
+                <div class="chrono-game-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-stopwatch"></i>
+                        <span>Temps : <span id="chronoTimerCalc8">60</span>s</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Score : <span id="scoreCalc8">0</span></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-trophy"></i>
+                        <span>Meilleur : <span id="bestScoreCalc8">0</span></span>
+                    </div>
+                </div>
+                
+                <div class="chrono-game-controls">
+                    <button class="btn btn-success" onclick="demarrerChronoCalc8()" id="btnDemarrerCalc8">
+                        <i class="fas fa-play"></i> Démarrer
+                    </button>
+                    <button class="btn btn-danger" onclick="resetChronoCalc8()" id="btnResetCalc8">
+                        <i class="fas fa-redo"></i> Recommencer
+                    </button>
+                </div>
+                
+                <div class="chrono-calc-question" id="questionCalc8">
+                    <div class="calc-display">
+                        <span id="calculCalc8">Prêt à commencer !</span>
+                    </div>
+                    <div class="calc-input-area">
+                        <input type="number" id="reponseCalc8" placeholder="Ta réponse" autocomplete="off" disabled>
+                        <button class="btn btn-primary" onclick="verifierReponseCalc8()" id="btnVerifierCalc8" disabled>
+                            <i class="fas fa-check"></i> Vérifier
+                        </button>
+                    </div>
+                    <div class="calc-feedback" id="feedbackCalc8"></div>
+                </div>
+                
+                <div class="chrono-results-calc" id="resultsCalc8" style="display: none;">
+                    <h3>🏆 Résultats du Défi !</h3>
+                    <div class="result-stats">
+                        <p>Score final : <strong id="scoreFinalCalc8">0</strong> calculs corrects</p>
+                        <p id="messageCalc8">Aram dit : "Bravo !"</p>
+                    </div>
+                </div>
+            </div>
         {% else %}
             <!-- Autres jeux - Contenu en préparation -->
             <div class="jeu-redirect">
@@ -2690,6 +2797,130 @@ function demanderSensMotDictee() {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+/* Styles pour les jeux chrono calcul */
+.jeu-chrono-calc-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.jeu-chrono-calc-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.jeu-chrono-calc-title {
+    font-size: 1.8rem;
+    color: #1e40af;
+    margin-bottom: 10px;
+}
+
+.jeu-chrono-calc-subtitle {
+    color: #6b7280;
+    font-size: 1rem;
+}
+
+.chrono-game-stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+    padding: 15px;
+    background: #f3f4f6;
+    border-radius: 10px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.stat-item i {
+    color: #1e40af;
+    font-size: 1.2rem;
+}
+
+.chrono-game-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.chrono-calc-question {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin: 20px 0;
+}
+
+.calc-display {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #1e40af;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #eff6ff;
+    border-radius: 10px;
+}
+
+.calc-input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.calc-input-area input {
+    flex: 1;
+    padding: 12px;
+    font-size: 1.2rem;
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.calc-input-area input:focus {
+    outline: none;
+    border-color: #1e40af;
+}
+
+.calc-feedback {
+    text-align: center;
+    font-weight: 600;
+    min-height: 30px;
+}
+
+.calc-feedback.correct {
+    color: #059669;
+}
+
+.calc-feedback.incorrect {
+    color: #dc2626;
+}
+
+.chrono-results-calc {
+    background: linear-gradient(135deg, #1e40af, #4f46e5);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.chrono-results-calc h3 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.result-stats {
+    font-size: 1.2rem;
+}
     gap: 10px;
 }
 
@@ -3109,6 +3340,232 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
+{% elif exercice.id == 'jeu_chrono_ajouter_9' %}
+<script>
+let tempsRestantCalc9 = 60;
+let scoreCalc9 = 0;
+let meilleurScoreCalc9 = parseInt(localStorage.getItem('bestScoreCalc9') || '0');
+let intervalCalc9 = null;
+let calculActuelCalc9 = null;
+
+document.getElementById('bestScoreCalc9').textContent = meilleurScoreCalc9;
+
+function demarrerChronoCalc9() {
+    tempsRestantCalc9 = 60;
+    scoreCalc9 = 0;
+    document.getElementById('scoreCalc9').textContent = scoreCalc9;
+    document.getElementById('btnDemarrerCalc9').disabled = true;
+    document.getElementById('reponseCalc9').disabled = false;
+    document.getElementById('btnVerifierCalc9').disabled = false;
+    document.getElementById('resultsCalc9').style.display = 'none';
+    document.getElementById('reponseCalc9').focus();
+    
+    nouveauCalculCalc9();
+    
+    intervalCalc9 = setInterval(function() {
+        tempsRestantCalc9--;
+        document.getElementById('chronoTimerCalc9').textContent = tempsRestantCalc9;
+        
+        if (tempsRestantCalc9 <= 0) {
+            finirJeuCalc9();
+        }
+    }, 1000);
+}
+
+function nouveauCalculCalc9() {
+    const nombres = [9, 19, 29, 39];
+    const nombreA = Math.floor(Math.random() * 100) + 1;
+    const nombreB = nombres[Math.floor(Math.random() * nombres.length)];
+    calculActuelCalc9 = nombreA + nombreB;
+    
+    document.getElementById('calculCalc9').textContent = `${nombreA} + ${nombreB} = ?`;
+    document.getElementById('reponseCalc9').value = '';
+    document.getElementById('feedbackCalc9').textContent = '';
+    document.getElementById('reponseCalc9').focus();
+}
+
+function verifierReponseCalc9() {
+    const reponse = parseInt(document.getElementById('reponseCalc9').value);
+    
+    if (isNaN(reponse)) {
+        document.getElementById('feedbackCalc9').textContent = 'Entre un nombre !';
+        document.getElementById('feedbackCalc9').className = 'calc-feedback incorrect';
+        return;
+    }
+    
+    if (reponse === calculActuelCalc9) {
+        scoreCalc9++;
+        document.getElementById('scoreCalc9').textContent = scoreCalc9;
+        document.getElementById('feedbackCalc9').textContent = '✅ Correct !';
+        document.getElementById('feedbackCalc9').className = 'calc-feedback correct';
+    } else {
+        document.getElementById('feedbackCalc9').textContent = `❌ Incorrect. La réponse était ${calculActuelCalc9}`;
+        document.getElementById('feedbackCalc9').className = 'calc-feedback incorrect';
+    }
+    
+    setTimeout(() => {
+        nouveauCalculCalc9();
+    }, 1000);
+}
+
+function finirJeuCalc9() {
+    clearInterval(intervalCalc9);
+    document.getElementById('btnDemarrerCalc9').disabled = false;
+    document.getElementById('reponseCalc9').disabled = true;
+    document.getElementById('btnVerifierCalc9').disabled = true;
+    document.getElementById('resultsCalc9').style.display = 'block';
+    document.getElementById('scoreFinalCalc9').textContent = scoreCalc9;
+    
+    if (scoreCalc9 > meilleurScoreCalc9) {
+        meilleurScoreCalc9 = scoreCalc9;
+        localStorage.setItem('bestScoreCalc9', meilleurScoreCalc9);
+        document.getElementById('bestScoreCalc9').textContent = meilleurScoreCalc9;
+        document.getElementById('messageCalc9').textContent = 'Aram dit : "Nouveau record ! 🎉"';
+    } else {
+        const messages = [
+            'Aram dit : "Bravo ! Continue comme ça !"',
+            'Aram dit : "Excellent travail !"',
+            'Aram dit : "Tu progresses bien !"'
+        ];
+        document.getElementById('messageCalc9').textContent = messages[Math.floor(Math.random() * messages.length)];
+    }
+}
+
+function resetChronoCalc9() {
+    clearInterval(intervalCalc9);
+    tempsRestantCalc9 = 60;
+    scoreCalc9 = 0;
+    document.getElementById('chronoTimerCalc9').textContent = '60';
+    document.getElementById('scoreCalc9').textContent = '0';
+    document.getElementById('btnDemarrerCalc9').disabled = false;
+    document.getElementById('reponseCalc9').disabled = true;
+    document.getElementById('btnVerifierCalc9').disabled = true;
+    document.getElementById('calculCalc9').textContent = 'Prêt à commencer !';
+    document.getElementById('reponseCalc9').value = '';
+    document.getElementById('feedbackCalc9').textContent = '';
+    document.getElementById('resultsCalc9').style.display = 'none';
+}
+
+document.getElementById('reponseCalc9').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        verifierReponseCalc9();
+    }
+});
+</script>
+
+{% elif exercice.id == 'jeu_chrono_ajouter_8' %}
+<script>
+let tempsRestantCalc8 = 60;
+let scoreCalc8 = 0;
+let meilleurScoreCalc8 = parseInt(localStorage.getItem('bestScoreCalc8') || '0');
+let intervalCalc8 = null;
+let calculActuelCalc8 = null;
+
+document.getElementById('bestScoreCalc8').textContent = meilleurScoreCalc8;
+
+function demarrerChronoCalc8() {
+    tempsRestantCalc8 = 60;
+    scoreCalc8 = 0;
+    document.getElementById('scoreCalc8').textContent = scoreCalc8;
+    document.getElementById('btnDemarrerCalc8').disabled = true;
+    document.getElementById('reponseCalc8').disabled = false;
+    document.getElementById('btnVerifierCalc8').disabled = false;
+    document.getElementById('resultsCalc8').style.display = 'none';
+    document.getElementById('reponseCalc8').focus();
+    
+    nouveauCalculCalc8();
+    
+    intervalCalc8 = setInterval(function() {
+        tempsRestantCalc8--;
+        document.getElementById('chronoTimerCalc8').textContent = tempsRestantCalc8;
+        
+        if (tempsRestantCalc8 <= 0) {
+            finirJeuCalc8();
+        }
+    }, 1000);
+}
+
+function nouveauCalculCalc8() {
+    const nombres = [8, 18, 28, 38];
+    const nombreA = Math.floor(Math.random() * 100) + 1;
+    const nombreB = nombres[Math.floor(Math.random() * nombres.length)];
+    calculActuelCalc8 = nombreA + nombreB;
+    
+    document.getElementById('calculCalc8').textContent = `${nombreA} + ${nombreB} = ?`;
+    document.getElementById('reponseCalc8').value = '';
+    document.getElementById('feedbackCalc8').textContent = '';
+    document.getElementById('reponseCalc8').focus();
+}
+
+function verifierReponseCalc8() {
+    const reponse = parseInt(document.getElementById('reponseCalc8').value);
+    
+    if (isNaN(reponse)) {
+        document.getElementById('feedbackCalc8').textContent = 'Entre un nombre !';
+        document.getElementById('feedbackCalc8').className = 'calc-feedback incorrect';
+        return;
+    }
+    
+    if (reponse === calculActuelCalc8) {
+        scoreCalc8++;
+        document.getElementById('scoreCalc8').textContent = scoreCalc8;
+        document.getElementById('feedbackCalc8').textContent = '✅ Correct !';
+        document.getElementById('feedbackCalc8').className = 'calc-feedback correct';
+    } else {
+        document.getElementById('feedbackCalc8').textContent = `❌ Incorrect. La réponse était ${calculActuelCalc8}`;
+        document.getElementById('feedbackCalc8').className = 'calc-feedback incorrect';
+    }
+    
+    setTimeout(() => {
+        nouveauCalculCalc8();
+    }, 1000);
+}
+
+function finirJeuCalc8() {
+    clearInterval(intervalCalc8);
+    document.getElementById('btnDemarrerCalc8').disabled = false;
+    document.getElementById('reponseCalc8').disabled = true;
+    document.getElementById('btnVerifierCalc8').disabled = true;
+    document.getElementById('resultsCalc8').style.display = 'block';
+    document.getElementById('scoreFinalCalc8').textContent = scoreCalc8;
+    
+    if (scoreCalc8 > meilleurScoreCalc8) {
+        meilleurScoreCalc8 = scoreCalc8;
+        localStorage.setItem('bestScoreCalc8', meilleurScoreCalc8);
+        document.getElementById('bestScoreCalc8').textContent = meilleurScoreCalc8;
+        document.getElementById('messageCalc8').textContent = 'Aram dit : "Nouveau record ! 🎉"';
+    } else {
+        const messages = [
+            'Aram dit : "Bravo ! Continue comme ça !"',
+            'Aram dit : "Excellent travail !"',
+            'Aram dit : "Tu progresses bien !"'
+        ];
+        document.getElementById('messageCalc8').textContent = messages[Math.floor(Math.random() * messages.length)];
+    }
+}
+
+function resetChronoCalc8() {
+    clearInterval(intervalCalc8);
+    tempsRestantCalc8 = 60;
+    scoreCalc8 = 0;
+    document.getElementById('chronoTimerCalc8').textContent = '60';
+    document.getElementById('scoreCalc8').textContent = '0';
+    document.getElementById('btnDemarrerCalc8').disabled = false;
+    document.getElementById('reponseCalc8').disabled = true;
+    document.getElementById('btnVerifierCalc8').disabled = true;
+    document.getElementById('calculCalc8').textContent = 'Prêt à commencer !';
+    document.getElementById('reponseCalc8').value = '';
+    document.getElementById('feedbackCalc8').textContent = '';
+    document.getElementById('resultsCalc8').style.display = 'none';
+}
+
+document.getElementById('reponseCalc8').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        verifierReponseCalc8();
+    }
+});
+</script>
+
 {% elif exercice.id == 'jeu_chrono_poeme' %}
 <script>
 let chronoIntervalPoeme = null;

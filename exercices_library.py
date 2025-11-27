@@ -232,6 +232,32 @@ EXERCICES_DATA = {
         'couleur': '#30cfd0',
         'actif': True
     },
+    'jeu_chrono_ajouter_9': {
+        'id': 'jeu_chrono_ajouter_9',
+        'type': 'jeu',
+        'categorie': 'jeux',
+        'matiere': 'Math',
+        'nom': 'Chrono : Ajouter 9, 19, 29, 39',
+        'description': 'Résous le maximum de calculs en un temps limité !',
+        'niveau': ['CE1', 'CE2'],
+        'url': '/methodes#jeu-chrono-ajouter-9',
+        'icone': 'stopwatch',
+        'couleur': '#1e40af',
+        'actif': True
+    },
+    'jeu_chrono_ajouter_8': {
+        'id': 'jeu_chrono_ajouter_8',
+        'type': 'jeu',
+        'categorie': 'jeux',
+        'matiere': 'Math',
+        'nom': 'Chrono : Ajouter 8, 18, 28, 38',
+        'description': 'Résous le maximum de calculs en un temps limité !',
+        'niveau': ['CE1', 'CE2'],
+        'url': '/methodes#jeu-chrono-ajouter-8',
+        'icone': 'stopwatch',
+        'couleur': '#1e40af',
+        'actif': True
+    },
     
     # ========== JEUX FRANÇAIS ==========
     'jeu_pas_touche': {
