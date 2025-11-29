@@ -2543,6 +2543,14 @@ def generer_contenu_lecon_generique(exercice):
             'niveau': 'CE1-CE2',
             'description': 'Stratégie de calcul mental : ajouter 10/20/30/40 puis soustraire 2',
             'generateur': lambda: generer_contenu_lecon_cm8()
+        },
+        'lecon_formes_phrases': {
+            'numero': 4,
+            'titre': 'Les formes des phrases',
+            'matiere': 'Français',
+            'niveau': 'CE1-CE2',
+            'description': 'Je connais la forme négative et la forme exclamative',
+            'generateur': lambda: generer_contenu_lecon_formes_phrases()
         }
     }
     
@@ -2804,6 +2812,10 @@ def generer_contenu_lecon_cm7():
 def generer_contenu_lecon_cm8():
     """Génère le contenu HTML pour CM 8 : Ajouter 8, 18, 28, 38"""
     return render_template('lecon_cm8.html')
+
+def generer_contenu_lecon_formes_phrases():
+    """Génère le contenu HTML pour la leçon sur les formes des phrases"""
+    return render_template('lecon_formes_phrases.html')
 
 def generer_contenu_lecon_anglais_poeme():
     """Génère le contenu HTML pour la leçon sur le poème anglais"""

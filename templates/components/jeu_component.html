@@ -726,6 +726,60 @@
                     </div>
                 </div>
             </div>
+        {% elif exercice.id == 'jeu_chrono_formes_phrases' %}
+            <!-- Jeu Chrono Formes des phrases -->
+            <div class="jeu-chrono-calc-container">
+                <div class="jeu-chrono-calc-header">
+                    <h2 class="jeu-chrono-calc-title">⏱️ Défi Chrono : Les formes des phrases</h2>
+                    <p class="jeu-chrono-calc-subtitle">Aram dit : "Transforme les phrases rapidement en 60 secondes !" 🏃‍♂️</p>
+                </div>
+                
+                <div class="chrono-game-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-stopwatch"></i>
+                        <span>Temps : <span id="chronoTimerPhrases">60</span>s</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Score : <span id="scorePhrases">0</span></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-trophy"></i>
+                        <span>Meilleur : <span id="bestScorePhrases">0</span></span>
+                    </div>
+                </div>
+                
+                <div class="chrono-game-controls">
+                    <button class="btn btn-success" onclick="demarrerChronoPhrases()" id="btnDemarrerPhrases">
+                        <i class="fas fa-play"></i> Démarrer
+                    </button>
+                    <button class="btn btn-danger" onclick="resetChronoPhrases()" id="btnResetPhrases">
+                        <i class="fas fa-redo"></i> Recommencer
+                    </button>
+                </div>
+                
+                <div class="chrono-calc-question" id="questionPhrases">
+                    <div class="calc-display" style="font-size: 1.3rem; padding: 20px;">
+                        <p id="phraseQuestion" style="margin-bottom: 15px;">Prêt à commencer !</p>
+                        <p id="instructionPhrase" style="font-size: 1rem; color: #6b7280;"></p>
+                    </div>
+                    <div class="calc-input-area">
+                        <input type="text" id="reponsePhrases" placeholder="Écris ta réponse" autocomplete="off" disabled style="width: 100%; padding: 12px; font-size: 1.1rem;">
+                        <button class="btn btn-primary" onclick="verifierReponsePhrases()" id="btnVerifierPhrases" disabled>
+                            <i class="fas fa-check"></i> Vérifier
+                        </button>
+                    </div>
+                    <div class="calc-feedback" id="feedbackPhrases"></div>
+                </div>
+                
+                <div class="chrono-results-calc" id="resultsPhrases" style="display: none;">
+                    <h3>🏆 Résultats du Défi !</h3>
+                    <div class="result-stats">
+                        <p>Score final : <strong id="scoreFinalPhrases">0</strong> phrases correctes</p>
+                        <p id="messagePhrases">Aram dit : "Bravo !"</p>
+                    </div>
+                </div>
+            </div>
         {% else %}
             <!-- Autres jeux - Contenu en préparation -->
             <div class="jeu-redirect">

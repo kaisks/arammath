@@ -286,6 +286,19 @@ EXERCICES_DATA = {
         'couleur': '#059669',
         'actif': True
     },
+    'jeu_chrono_formes_phrases': {
+        'id': 'jeu_chrono_formes_phrases',
+        'type': 'jeu',
+        'categorie': 'jeux',
+        'matiere': 'Français',
+        'nom': 'Chrono : Les formes des phrases',
+        'description': 'Transforme les phrases rapidement en un temps limité !',
+        'niveau': ['CE1', 'CE2'],
+        'url': '/francais#jeu-chrono-formes-phrases',
+        'icone': 'stopwatch',
+        'couleur': '#10b981',
+        'actif': True
+    },
     'jeu_dictee': {
         'id': 'jeu_dictee',
         'type': 'jeu',
@@ -314,6 +327,20 @@ EXERCICES_DATA = {
         'couleur': '#10b981',
         'actif': True,
         'lecon_numero': 5
+    },
+    'lecon_formes_phrases': {
+        'id': 'lecon_formes_phrases',
+        'type': 'lecon',
+        'categorie': 'lecons',
+        'matiere': 'Français',
+        'nom': 'Les formes des phrases',
+        'description': 'Je connais la forme négative et la forme exclamative',
+        'niveau': ['CE1', 'CE2'],
+        'url': '/francais#lecon-formes-phrases',
+        'icone': 'book',
+        'couleur': '#10b981',
+        'actif': True,
+        'lecon_numero': 4
     },
     'lecon_verbe': {
         'id': 'lecon_verbe',
