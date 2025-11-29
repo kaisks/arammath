@@ -15,7 +15,12 @@
                 <i class="fas fa-robot"></i>
                 <span>Aram</span>
             </div>
-            <div class="nav-menu">
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu" id="navMenu">
                 {% if session.get('parent_id') %}
                 <a href="{{ url_for('dashboard_parent') }}" class="nav-link">
                     <i class="fas fa-chart-line"></i> Dashboard
@@ -76,6 +81,37 @@
             </div>
         </div>
     </nav>
+    <script>
+        // Toggle navigation mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const navToggle = document.getElementById('navToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            if (navToggle && navMenu) {
+                navToggle.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                    navToggle.classList.toggle('active');
+                });
+                
+                // Fermer le menu quand on clique sur un lien
+                const navLinks = navMenu.querySelectorAll('.nav-link');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        navMenu.classList.remove('active');
+                        navToggle.classList.remove('active');
+                    });
+                });
+                
+                // Fermer le menu quand on clique en dehors
+                document.addEventListener('click', function(event) {
+                    if (!navMenu.contains(event.target) && !navToggle.contains(event.target)) {
+                        navMenu.classList.remove('active');
+                        navToggle.classList.remove('active');
+                    }
+                });
+            }
+        });
+    </script>
 
     <main class="main-content">
         {% block content %}{% endblock %}
