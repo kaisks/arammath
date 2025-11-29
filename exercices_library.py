@@ -312,6 +312,19 @@ EXERCICES_DATA = {
         'couleur': '#10b981',
         'actif': True
     },
+    'jeu_chrono_complements': {
+        'id': 'jeu_chrono_complements',
+        'type': 'jeu',
+        'categorie': 'jeux',
+        'matiere': 'Français',
+        'nom': 'Chrono : Les compléments',
+        'description': 'Identifie rapidement les compléments en un temps limité !',
+        'niveau': ['CE2'],
+        'url': '/francais#jeu-chrono-complements',
+        'icone': 'stopwatch',
+        'couleur': '#10b981',
+        'actif': True
+    },
     'jeu_dictee': {
         'id': 'jeu_dictee',
         'type': 'jeu',
@@ -368,6 +381,20 @@ EXERCICES_DATA = {
         'couleur': '#10b981',
         'actif': True,
         'lecon_numero': 5
+    },
+    'lecon_complements': {
+        'id': 'lecon_complements',
+        'type': 'lecon',
+        'categorie': 'lecons',
+        'matiere': 'Français',
+        'nom': 'Les compléments',
+        'description': "J'identifie les compléments",
+        'niveau': ['CE2'],
+        'url': '/francais#lecon-complements',
+        'icone': 'book',
+        'couleur': '#10b981',
+        'actif': True,
+        'lecon_numero': 10
     },
     'lecon_verbe': {
         'id': 'lecon_verbe',

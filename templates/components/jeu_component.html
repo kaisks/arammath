@@ -832,6 +832,57 @@
                     </div>
                 </div>
             </div>
+        {% elif exercice.id == 'jeu_chrono_complements' %}
+            <!-- Jeu Chrono Compléments -->
+            <div class="jeu-chrono-calc-container">
+                <div class="jeu-chrono-calc-header">
+                    <h2 class="jeu-chrono-calc-title">⏱️ Défi Chrono : Les compléments</h2>
+                    <p class="jeu-chrono-calc-subtitle">Aram dit : "Identifie rapidement les compléments en 60 secondes !" 🏃‍♂️</p>
+                </div>
+                
+                <div class="chrono-game-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-stopwatch"></i>
+                        <span>Temps : <span id="chronoTimerComplements">60</span>s</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Score : <span id="scoreComplements">0</span></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-trophy"></i>
+                        <span>Meilleur : <span id="bestScoreComplements">0</span></span>
+                    </div>
+                </div>
+                
+                <div class="chrono-game-controls">
+                    <button class="btn btn-success" onclick="demarrerChronoComplements()" id="btnDemarrerComplements">
+                        <i class="fas fa-play"></i> Démarrer
+                    </button>
+                    <button class="btn btn-danger" onclick="resetChronoComplements()" id="btnResetComplements">
+                        <i class="fas fa-redo"></i> Recommencer
+                    </button>
+                </div>
+                
+                <div class="chrono-calc-question" id="questionComplements">
+                    <div class="calc-display" style="font-size: 1.3rem; padding: 20px;">
+                        <p id="phraseComplements" style="margin-bottom: 15px; font-weight: 600; font-size: 1.2rem;">Prêt à commencer !</p>
+                        <p id="instructionComplements" style="font-size: 1rem; color: #6b7280; margin-bottom: 15px;"></p>
+                    </div>
+                    <div class="calc-input-area" style="display: flex; flex-direction: column; gap: 10px;">
+                        <div id="optionsComplements" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;"></div>
+                    </div>
+                    <div class="calc-feedback" id="feedbackComplements"></div>
+                </div>
+                
+                <div class="chrono-results-calc" id="resultsComplements" style="display: none;">
+                    <h3>🏆 Résultats du Défi !</h3>
+                    <div class="result-stats">
+                        <p>Score final : <strong id="scoreFinalComplements">0</strong> bonnes réponses</p>
+                        <p id="messageComplements">Aram dit : "Bravo !"</p>
+                    </div>
+                </div>
+            </div>
             
             <script>
 let tempsRestantPhrases = 60;

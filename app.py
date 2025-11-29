@@ -2559,6 +2559,14 @@ def generer_contenu_lecon_generique(exercice):
             'niveau': 'CE1-CE2',
             'description': 'Je connais différentes classes de mots',
             'generateur': lambda: generer_contenu_lecon_classe_mots()
+        },
+        'lecon_complements': {
+            'numero': 10,
+            'titre': 'Les compléments',
+            'matiere': 'Français',
+            'niveau': 'CE2',
+            'description': "J'identifie les compléments",
+            'generateur': lambda: generer_contenu_lecon_complements()
         }
     }
     
@@ -2828,6 +2836,10 @@ def generer_contenu_lecon_formes_phrases():
 def generer_contenu_lecon_classe_mots():
     """Génère le contenu HTML pour la leçon sur la classe des mots"""
     return render_template('lecon_classe_mots.html')
+
+def generer_contenu_lecon_complements():
+    """Génère le contenu HTML pour la leçon sur les compléments"""
+    return render_template('lecon_complements.html')
 
 def generer_contenu_lecon_anglais_poeme():
     """Génère le contenu HTML pour la leçon sur le poème anglais"""
