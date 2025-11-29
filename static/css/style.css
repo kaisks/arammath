@@ -1565,6 +1565,13 @@ body::before {
     .nav-link i {
         min-width: 20px;
     }
+    
+    .btn-nav-login,
+    .btn-nav-register {
+        width: 100%;
+        justify-content: center;
+        margin-top: 5px;
+    }
 }
 
 /* Responsive pour les catégories de jeux */
