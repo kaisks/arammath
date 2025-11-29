@@ -29,6 +29,18 @@
 
         </div>
 
+        <!-- Section Poèmes sur la Magie -->
+        <div class="section-header" style="margin-top: 50px; margin-bottom: 30px;">
+            <h2 class="section-title" style="color: #7c3aed;">
+                <i class="fas fa-magic"></i> Poésies sur le thème de la Magie
+            </h2>
+            <p class="section-subtitle">Aram dit : "Découvre tous ces poèmes magiques !" ✨</p>
+        </div>
+
+        <div class="methodes-grid" id="poemesMagieGrid">
+            <!-- Les poèmes seront chargés dynamiquement ici -->
+        </div>
+
         <!-- Section Leçon Détaillée -->
         <div id="leconDetailSection" class="lecon-detail-section" style="display: none;">
             <div class="lecon-detail-header">
@@ -706,8 +718,8 @@ function afficherMethodeFrancais(methodeId) {
                 etapesList.appendChild(etapeDiv);
             });
             
-            // Affichage spécial pour le poème
-            if (methodeId === 5) {
+            // Affichage spécial pour les poèmes (ID 5 pour rentrée, 6-21 pour magie)
+            if (methodeId === 5 || (methodeId >= 6 && methodeId <= 21)) {
                 afficherPoemeFormate(data.resultat);
             } else {
                 document.getElementById('resultatDisplay').textContent = data.resultat;
@@ -1837,7 +1849,47 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
+    
+    // Charger les poèmes sur la magie
+    chargerPoemesMagie();
 });
+
+function chargerPoemesMagie() {
+    fetch('/api/poemes-magie')
+        .then(response => response.json())
+        .then(data => {
+            const grid = document.getElementById('poemesMagieGrid');
+            if (!grid) return;
+            
+            data.poemes.forEach(poeme => {
+                const card = document.createElement('div');
+                card.className = 'methode-card';
+                card.setAttribute('data-method', poeme.id + 5); // ID 6-21 pour les poèmes
+                
+                card.innerHTML = `
+                    <div class="methode-header">
+                        <div class="methode-icon" style="background: linear-gradient(135deg, #7c3aed, #a855f7);">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h2>${poeme.titre}</h2>
+                        <p class="methode-subtitle">Aram dit : "Récite le poème !" 🎭</p>
+                    </div>
+                    <div class="methode-content">
+                        <div class="calcul-exemple">"${poeme.titre}"</div>
+                        <p style="font-size: 0.9rem; color: #6b7280; margin: 5px 0;">Par ${poeme.auteur}</p>
+                        <button class="btn btn-methode" onclick="afficherMethodeFrancais(${poeme.id + 5})">
+                            <i class="fas fa-play"></i> Voir le Poème
+                        </button>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        })
+        .catch(error => {
+            console.error('Erreur lors du chargement des poèmes:', error);
+        });
+}
 
 </script>
 {% endblock %}
