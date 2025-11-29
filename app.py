@@ -363,6 +363,13 @@ Je ferai apparaître un lac
 Puis avec deux ou trois foulards  
 Voici des cygnes et des canards
 
+📚 Richard Seff 📚"""
+            },
+            3: {
+                'titre': 'Le magicien',
+                'auteur': 'Richard Seff',
+                'poeme': """🌟 Le magicien 🌟
+
 À l'intérieur de ce grand cirque  
 D'un coup de baguette magique  
 Je change l'hiver en printemps  
@@ -388,7 +395,7 @@ Approchez Messieurs-Dames
 
 📚 Richard Seff 📚"""
             },
-            3: {
+            4: {
                 'titre': 'Pour être magicien',
                 'auteur': 'Claudine Régnier',
                 'poeme': """🌟 Pour être magicien 🌟
@@ -415,7 +422,7 @@ Pour être magicien
 
 📚 Claudine Régnier 📚"""
             },
-            4: {
+            5: {
                 'titre': 'Le magicien de la vie',
                 'auteur': 'Anne-Marie Ragot',
                 'poeme': """🌟 Le magicien de la vie 🌟
@@ -449,7 +456,7 @@ Le magicien de la vie.
 
 📚 Anne-Marie Ragot 📚"""
             },
-            5: {
+            6: {
                 'titre': 'Les deux sorcières',
                 'auteur': 'Corinne Albaut',
                 'poeme': """🌟 Les deux sorcières 🌟
@@ -473,7 +480,7 @@ Plantées là !
 
 📚 Corinne Albaut 📚"""
             },
-            6: {
+            7: {
                 'titre': 'Le sorcier',
                 'auteur': 'Maurice Carême',
                 'poeme': """🌟 Le sorcier 🌟
@@ -495,7 +502,7 @@ Triste métier d'être sorcier
 
 📚 Maurice Carême 📚"""
             },
-            7: {
+            8: {
                 'titre': 'Par les poils de mon balai',
                 'auteur': 'Marie Litra',
                 'poeme': """🌟 Par les poils de mon balai 🌟
@@ -517,7 +524,7 @@ Un, deux, trois, tu es fait !
 
 📚 Marie Litra 📚"""
             },
-            8: {
+            9: {
                 'titre': 'Points de chute',
                 'auteur': 'Corinne Albaut',
                 'poeme': """🌟 Points de chute 🌟
@@ -537,7 +544,7 @@ Qu'il vaut mieux rester en l'air !
 
 📚 Corinne Albaut 📚"""
             },
-            9: {
+            10: {
                 'titre': 'Sortilège',
                 'auteur': 'Carl Norac',
                 'poeme': """🌟 Sortilège 🌟
@@ -554,7 +561,7 @@ De son appartement
 
 📚 Carl Norac 📚"""
             },
-            10: {
+            11: {
                 'titre': 'Conseils donnés par une sorcière',
                 'auteur': 'Jean Tardieu',
                 'poeme': """🌟 Conseils donnés par une sorcière 🌟
@@ -581,7 +588,7 @@ On ne sait pas ce qui peut arriver.
 
 📚 Jean Tardieu 📚"""
             },
-            11: {
+            12: {
                 'titre': 'Pour devenir une sorcière',
                 'auteur': 'Jacqueline Moreau',
                 'poeme': """🌟 Pour devenir une sorcière 🌟
@@ -609,7 +616,7 @@ Et là il faut que l'on s'applique
 
 📚 Jacqueline Moreau 📚"""
             },
-            12: {
+            13: {
                 'titre': 'Délices d\'Halloween',
                 'auteur': 'Françoise Bobe',
                 'poeme': """🌟 Délices d'Halloween 🌟
@@ -632,7 +639,7 @@ Adorent les bonbons ratatouille
 
 📚 Françoise Bobe 📚"""
             },
-            13: {
+            14: {
                 'titre': 'C\'est Halloween',
                 'auteur': 'Pascal Genneret',
                 'poeme': """🌟 C'est Halloween 🌟
@@ -659,7 +666,7 @@ Tous les copains !
 
 📚 Pascal Genneret 📚"""
             },
-            14: {
+            15: {
                 'titre': 'Drôles de monstres',
                 'auteur': 'Régis Pontfort',
                 'poeme': """🌟 Drôles de monstres 🌟
@@ -679,7 +686,7 @@ Ma drôle de mémé
 
 📚 Régis Pontfort 📚"""
             },
-            15: {
+            16: {
                 'titre': 'L\'ogre',
                 'auteur': 'Maurice Carême',
                 'poeme': """🌟 L'ogre 🌟
@@ -705,7 +712,7 @@ Le ventre bien plein
 
 📚 Maurice Carême 📚"""
             },
-            16: {
+            17: {
                 'titre': 'L\'heure du crime',
                 'auteur': 'Maurice Carême',
                 'poeme': """🌟 L'heure du crime 🌟
@@ -755,20 +762,21 @@ Ouvre le cœur d'un artichaut
         return [
             {'id': 1, 'titre': 'En rêve', 'auteur': 'Madeleine Ley'},
             {'id': 2, 'titre': 'Le magicien', 'auteur': 'Richard Seff'},
-            {'id': 3, 'titre': 'Pour être magicien', 'auteur': 'Claudine Régnier'},
-            {'id': 4, 'titre': 'Le magicien de la vie', 'auteur': 'Anne-Marie Ragot'},
-            {'id': 5, 'titre': 'Les deux sorcières', 'auteur': 'Corinne Albaut'},
-            {'id': 6, 'titre': 'Le sorcier', 'auteur': 'Maurice Carême'},
-            {'id': 7, 'titre': 'Par les poils de mon balai', 'auteur': 'Marie Litra'},
-            {'id': 8, 'titre': 'Points de chute', 'auteur': 'Corinne Albaut'},
-            {'id': 9, 'titre': 'Sortilège', 'auteur': 'Carl Norac'},
-            {'id': 10, 'titre': 'Conseils donnés par une sorcière', 'auteur': 'Jean Tardieu'},
-            {'id': 11, 'titre': 'Pour devenir une sorcière', 'auteur': 'Jacqueline Moreau'},
-            {'id': 12, 'titre': 'Délices d\'Halloween', 'auteur': 'Françoise Bobe'},
-            {'id': 13, 'titre': 'C\'est Halloween', 'auteur': 'Pascal Genneret'},
-            {'id': 14, 'titre': 'Drôles de monstres', 'auteur': 'Régis Pontfort'},
-            {'id': 15, 'titre': 'L\'ogre', 'auteur': 'Maurice Carême'},
-            {'id': 16, 'titre': 'L\'heure du crime', 'auteur': 'Maurice Carême'}
+            {'id': 3, 'titre': 'Le magicien', 'auteur': 'Richard Seff'},
+            {'id': 4, 'titre': 'Pour être magicien', 'auteur': 'Claudine Régnier'},
+            {'id': 5, 'titre': 'Le magicien de la vie', 'auteur': 'Anne-Marie Ragot'},
+            {'id': 6, 'titre': 'Les deux sorcières', 'auteur': 'Corinne Albaut'},
+            {'id': 7, 'titre': 'Le sorcier', 'auteur': 'Maurice Carême'},
+            {'id': 8, 'titre': 'Par les poils de mon balai', 'auteur': 'Marie Litra'},
+            {'id': 9, 'titre': 'Points de chute', 'auteur': 'Corinne Albaut'},
+            {'id': 10, 'titre': 'Sortilège', 'auteur': 'Carl Norac'},
+            {'id': 11, 'titre': 'Conseils donnés par une sorcière', 'auteur': 'Jean Tardieu'},
+            {'id': 12, 'titre': 'Pour devenir une sorcière', 'auteur': 'Jacqueline Moreau'},
+            {'id': 13, 'titre': 'Délices d\'Halloween', 'auteur': 'Françoise Bobe'},
+            {'id': 14, 'titre': 'C\'est Halloween', 'auteur': 'Pascal Genneret'},
+            {'id': 15, 'titre': 'Drôles de monstres', 'auteur': 'Régis Pontfort'},
+            {'id': 16, 'titre': 'L\'ogre', 'auteur': 'Maurice Carême'},
+            {'id': 17, 'titre': 'L\'heure du crime', 'auteur': 'Maurice Carême'}
         ]
     
     def complement_a_10(self, a, b):
@@ -1554,8 +1562,8 @@ def api_methode_francais(methode_id):
     if methode_id == 5:
         # Poème de rentrée
         result = aram_francais.poeme_rentree()
-    elif methode_id >= 6 and methode_id <= 21:
-        # Poèmes sur la magie (ID 6-21 correspondent aux poèmes 1-16)
+    elif methode_id >= 6 and methode_id <= 22:
+        # Poèmes sur la magie (ID 6-22 correspondent aux poèmes 1-17)
         poeme_id = methode_id - 5
         result = aram_francais.poeme_magie(poeme_id)
         if not result:
