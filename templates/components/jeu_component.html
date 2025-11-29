@@ -978,6 +978,153 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
+            <script>
+let tempsRestantClasseMots = 60;
+let scoreClasseMots = 0;
+let meilleurScoreClasseMots = parseInt(localStorage.getItem('bestScoreClasseMots') || '0');
+let intervalClasseMots = null;
+let questionActuelleClasseMots = null;
+
+const questionsClasseMots = [
+    { mot: "jardin", phrase: "Le jardin est beau.", classe: "Nom commun", options: ["Nom commun", "Nom propre", "Déterminant", "Adjectif"] },
+    { mot: "Paris", phrase: "Paris est une belle ville.", classe: "Nom propre", options: ["Nom commun", "Nom propre", "Déterminant", "Verbe"] },
+    { mot: "le", phrase: "Le chat dort.", classe: "Déterminant", options: ["Nom", "Déterminant", "Adjectif", "Verbe"] },
+    { mot: "joli", phrase: "Un joli chat.", classe: "Adjectif", options: ["Nom", "Déterminant", "Adjectif", "Verbe"] },
+    { mot: "jouer", phrase: "Je veux jouer.", classe: "Verbe à l'infinitif", options: ["Verbe à l'infinitif", "Verbe conjugué", "Nom", "Adjectif"] },
+    { mot: "mange", phrase: "Il mange une pomme.", classe: "Verbe conjugué", options: ["Verbe à l'infinitif", "Verbe conjugué", "Nom", "Adjectif"] },
+    { mot: "je", phrase: "Je suis content.", classe: "Pronom personnel", options: ["Nom", "Déterminant", "Pronom personnel", "Verbe"] },
+    { mot: "avec", phrase: "Je vais avec toi.", classe: "Mot invariable", options: ["Nom", "Verbe", "Mot invariable", "Adjectif"] },
+    { mot: "chat", phrase: "Le chat miaule.", classe: "Nom commun", options: ["Nom commun", "Nom propre", "Déterminant", "Adjectif"] },
+    { mot: "Marie", phrase: "Marie lit un livre.", classe: "Nom propre", options: ["Nom commun", "Nom propre", "Déterminant", "Verbe"] },
+    { mot: "la", phrase: "La pomme est rouge.", classe: "Déterminant", options: ["Nom", "Déterminant", "Adjectif", "Verbe"] },
+    { mot: "grande", phrase: "Une grande maison.", classe: "Adjectif", options: ["Nom", "Déterminant", "Adjectif", "Verbe"] },
+    { mot: "courir", phrase: "Je veux courir.", classe: "Verbe à l'infinitif", options: ["Verbe à l'infinitif", "Verbe conjugué", "Nom", "Adjectif"] },
+    { mot: "tu", phrase: "Tu es gentil.", classe: "Pronom personnel", options: ["Nom", "Déterminant", "Pronom personnel", "Verbe"] },
+    { mot: "demain", phrase: "Je viens demain.", classe: "Mot invariable", options: ["Nom", "Verbe", "Mot invariable", "Adjectif"] }
+];
+
+if (document.getElementById('bestScoreClasseMots')) {
+    document.getElementById('bestScoreClasseMots').textContent = meilleurScoreClasseMots;
+}
+
+function demarrerChronoClasseMots() {
+    tempsRestantClasseMots = 60;
+    scoreClasseMots = 0;
+    document.getElementById('scoreClasseMots').textContent = scoreClasseMots;
+    document.getElementById('btnDemarrerClasseMots').disabled = true;
+    document.getElementById('resultsClasseMots').style.display = 'none';
+    
+    nouvelleQuestionClasseMots();
+    
+    intervalClasseMots = setInterval(function() {
+        tempsRestantClasseMots--;
+        document.getElementById('chronoTimerClasseMots').textContent = tempsRestantClasseMots;
+        
+        if (tempsRestantClasseMots <= 0) {
+            finirJeuClasseMots();
+        }
+    }, 1000);
+}
+
+function nouvelleQuestionClasseMots() {
+    questionActuelleClasseMots = questionsClasseMots[Math.floor(Math.random() * questionsClasseMots.length)];
+    
+    document.getElementById('motQuestion').textContent = `Quelle est la classe du mot "${questionActuelleClasseMots.mot}" ?`;
+    document.getElementById('phraseExemple').textContent = `Exemple : "${questionActuelleClasseMots.phrase}"`;
+    document.getElementById('instructionClasseMots').textContent = "Choisis la bonne réponse :";
+    
+    const optionsContainer = document.getElementById('optionsClasseMots');
+    optionsContainer.innerHTML = '';
+    
+    // Mélanger les options
+    const optionsMelangees = [...questionActuelleClasseMots.options].sort(() => Math.random() - 0.5);
+    
+    optionsMelangees.forEach((option, index) => {
+        const button = document.createElement('button');
+        button.textContent = option;
+        button.style.cssText = 'padding: 15px 20px; background: white; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; cursor: pointer; transition: all 0.3s;';
+        button.onmouseover = function() { this.style.background = '#f1f5f9'; this.style.borderColor = '#0369a1'; };
+        button.onmouseout = function() { 
+            if (!button.disabled) {
+                this.style.background = 'white'; 
+                this.style.borderColor = '#cbd5e1'; 
+            }
+        };
+        button.onclick = () => verifierReponseClasseMots(option);
+        optionsContainer.appendChild(button);
+    });
+    
+    document.getElementById('feedbackClasseMots').innerHTML = '';
+}
+
+function verifierReponseClasseMots(reponse) {
+    const buttons = document.querySelectorAll('#optionsClasseMots button');
+    const feedbackDiv = document.getElementById('feedbackClasseMots');
+    
+    buttons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === questionActuelleClasseMots.classe) {
+            btn.style.background = '#10b981';
+            btn.style.color = 'white';
+            btn.style.borderColor = '#10b981';
+        } else if (btn.textContent === reponse && reponse !== questionActuelleClasseMots.classe) {
+            btn.style.background = '#ef4444';
+            btn.style.color = 'white';
+            btn.style.borderColor = '#ef4444';
+        }
+    });
+    
+    if (reponse === questionActuelleClasseMots.classe) {
+        scoreClasseMots++;
+        document.getElementById('scoreClasseMots').textContent = scoreClasseMots;
+        feedbackDiv.innerHTML = '<div style="color: #10b981; font-weight: 600; padding: 10px; background: #f0fdf4; border-radius: 8px;">✅ Excellent ! Bonne réponse !</div>';
+        
+        setTimeout(() => {
+            nouvelleQuestionClasseMots();
+        }, 1000);
+    } else {
+        feedbackDiv.innerHTML = `<div style="color: #ef4444; padding: 10px; background: #fef2f2; border-radius: 8px;">❌ Ce n'est pas la bonne réponse. La bonne réponse était : <strong>"${questionActuelleClasseMots.classe}"</strong></div>`;
+        
+        setTimeout(() => {
+            nouvelleQuestionClasseMots();
+        }, 2000);
+    }
+}
+
+function finirJeuClasseMots() {
+    clearInterval(intervalClasseMots);
+    document.getElementById('btnDemarrerClasseMots').disabled = false;
+    document.getElementById('questionClasseMots').style.display = 'none';
+    document.getElementById('resultsClasseMots').style.display = 'block';
+    document.getElementById('scoreFinalClasseMots').textContent = scoreClasseMots;
+    
+    if (scoreClasseMots > meilleurScoreClasseMots) {
+        meilleurScoreClasseMots = scoreClasseMots;
+        localStorage.setItem('bestScoreClasseMots', scoreClasseMots);
+        document.getElementById('bestScoreClasseMots').textContent = meilleurScoreClasseMots;
+        document.getElementById('messageClasseMots').textContent = `Aram dit : "🎉 Nouveau record ! Tu as obtenu ${scoreClasseMots} bonnes réponses !"`;
+    } else {
+        document.getElementById('messageClasseMots').textContent = `Aram dit : "Bravo ! Tu as obtenu ${scoreClasseMots} bonnes réponses ! Continue comme ça ! 💪"`;
+    }
+}
+
+function resetChronoClasseMots() {
+    clearInterval(intervalClasseMots);
+    tempsRestantClasseMots = 60;
+    scoreClasseMots = 0;
+    document.getElementById('chronoTimerClasseMots').textContent = tempsRestantClasseMots;
+    document.getElementById('scoreClasseMots').textContent = scoreClasseMots;
+    document.getElementById('btnDemarrerClasseMots').disabled = false;
+    document.getElementById('resultsClasseMots').style.display = 'none';
+    document.getElementById('questionClasseMots').style.display = 'block';
+    document.getElementById('motQuestion').textContent = 'Prêt à commencer !';
+    document.getElementById('phraseExemple').textContent = '';
+    document.getElementById('instructionClasseMots').textContent = '';
+    document.getElementById('optionsClasseMots').innerHTML = '';
+    document.getElementById('feedbackClasseMots').innerHTML = '';
+}
+</script>
+
         {% else %}
             <!-- Autres jeux - Contenu en préparation -->
             <div class="jeu-redirect">
