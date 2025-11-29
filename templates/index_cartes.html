@@ -84,6 +84,132 @@
         </div>
     </div>
 
+    <!-- Section Nouveautés d'aujourd'hui -->
+    <div class="section-cartes" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 20px; padding: 40px 20px; margin-bottom: 40px; border: 2px solid #fbbf24;">
+        <div class="section-header-cartes" style="text-align: center; margin-bottom: 30px;">
+            <div style="display: inline-flex; align-items: center; gap: 10px; background: #fbbf24; color: white; padding: 8px 20px; border-radius: 20px; margin-bottom: 15px; font-weight: 600;">
+                <i class="fas fa-sparkles"></i> Nouveau
+            </div>
+            <h2 class="section-title-cartes" style="color: #92400e; margin-bottom: 10px;">
+                <i class="fas fa-star"></i> Nouveautés d'aujourd'hui
+            </h2>
+            <p class="section-description-cartes" style="color: #78350f; font-size: 1.1rem; max-width: 700px; margin: 0 auto;">
+                Découvre les nouvelles leçons de français avec leurs exercices et jeux chrono ! 🎉
+            </p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto;">
+            <!-- Leçon 4 : Les formes des phrases -->
+            {% for lecon in lecons_fr %}
+                {% if lecon.id == 'lecon_formes_phrases' %}
+                <div class="carte-lecon" onclick="ouvrirExercice('{{ lecon.id }}', 'lecon')" style="cursor: pointer; transform: scale(1); transition: transform 0.3s;">
+                    <div class="carte-header-lecon" style="background: linear-gradient(135deg, #10b981, #059669); position: relative;">
+                        <div style="position: absolute; top: -8px; right: -8px; background: #fbbf24; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; box-shadow: 0 2px 8px rgba(251, 191, 36, 0.4);">
+                            NOUVEAU
+                        </div>
+                        <div class="carte-icon-lecon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="carte-numero-lecon">Leçon {{ lecon.lecon_numero }}</div>
+                    </div>
+                    <div class="carte-body-lecon">
+                        <h3 class="carte-titre-lecon">{{ lecon.nom }}</h3>
+                        <p class="carte-description-lecon">{{ lecon.description }}</p>
+                        <div class="carte-meta-lecon">
+                            {% for niveau in lecon.niveau %}
+                            <span class="badge-niveau badge-{{ niveau|lower }}">{{ niveau }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+            
+            <!-- Leçon 5 : La classe des mots -->
+            {% for lecon in lecons_fr %}
+                {% if lecon.id == 'lecon_classe_mots' %}
+                <div class="carte-lecon" onclick="ouvrirExercice('{{ lecon.id }}', 'lecon')" style="cursor: pointer; transform: scale(1); transition: transform 0.3s;">
+                    <div class="carte-header-lecon" style="background: linear-gradient(135deg, #10b981, #059669); position: relative;">
+                        <div style="position: absolute; top: -8px; right: -8px; background: #fbbf24; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; box-shadow: 0 2px 8px rgba(251, 191, 36, 0.4);">
+                            NOUVEAU
+                        </div>
+                        <div class="carte-icon-lecon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="carte-numero-lecon">Leçon {{ lecon.lecon_numero }}</div>
+                    </div>
+                    <div class="carte-body-lecon">
+                        <h3 class="carte-titre-lecon">{{ lecon.nom }}</h3>
+                        <p class="carte-description-lecon">{{ lecon.description }}</p>
+                        <div class="carte-meta-lecon">
+                            {% for niveau in lecon.niveau %}
+                            <span class="badge-niveau badge-{{ niveau|lower }}">{{ niveau }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+            
+            <!-- Leçon 10 : Les compléments -->
+            {% for lecon in lecons_fr %}
+                {% if lecon.id == 'lecon_complements' %}
+                <div class="carte-lecon" onclick="ouvrirExercice('{{ lecon.id }}', 'lecon')" style="cursor: pointer; transform: scale(1); transition: transform 0.3s;">
+                    <div class="carte-header-lecon" style="background: linear-gradient(135deg, #10b981, #059669); position: relative;">
+                        <div style="position: absolute; top: -8px; right: -8px; background: #fbbf24; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; box-shadow: 0 2px 8px rgba(251, 191, 36, 0.4);">
+                            NOUVEAU
+                        </div>
+                        <div class="carte-icon-lecon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="carte-numero-lecon">Leçon {{ lecon.lecon_numero }}</div>
+                    </div>
+                    <div class="carte-body-lecon">
+                        <h3 class="carte-titre-lecon">{{ lecon.nom }}</h3>
+                        <p class="carte-description-lecon">{{ lecon.description }}</p>
+                        <div class="carte-meta-lecon">
+                            {% for niveau in lecon.niveau %}
+                            <span class="badge-niveau badge-{{ niveau|lower }}">{{ niveau }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        
+        <!-- Jeux chrono associés -->
+        <div style="margin-top: 30px; padding-top: 30px; border-top: 2px dashed #fbbf24;">
+            <h3 style="color: #92400e; text-align: center; margin-bottom: 20px; font-size: 1.3rem;">
+                <i class="fas fa-stopwatch"></i> Jeux chrono associés
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; max-width: 1000px; margin: 0 auto;">
+                {% for jeu in jeux_francais %}
+                    {% if jeu.id == 'jeu_chrono_formes_phrases' or jeu.id == 'jeu_chrono_classe_mots' or jeu.id == 'jeu_chrono_complements' %}
+                    <div class="carte-jeu" onclick="ouvrirExercice('{{ jeu.id }}', 'jeu')" style="cursor: pointer; transform: scale(1); transition: transform 0.3s;">
+                        <div class="carte-header-jeu" style="background: linear-gradient(135deg, {{ jeu.couleur }}, {{ jeu.couleur }}dd); position: relative;">
+                            <div style="position: absolute; top: -6px; right: -6px; background: #fbbf24; color: white; padding: 3px 10px; border-radius: 10px; font-size: 0.7rem; font-weight: 600;">
+                                NOUVEAU
+                            </div>
+                            <div class="carte-icon-jeu">
+                                <i class="fas fa-{{ jeu.icone }}"></i>
+                            </div>
+                        </div>
+                        <div class="carte-body-jeu">
+                            <h3 class="carte-titre-jeu">{{ jeu.nom }}</h3>
+                            <p class="carte-description-jeu">{{ jeu.description }}</p>
+                            <div class="carte-meta-jeu">
+                                {% for niveau in jeu.niveau %}
+                                <span class="badge-niveau badge-{{ niveau|lower }}">{{ niveau }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
     <!-- Section Parcours Actifs (si connecté) -->
     {% if parent_id and sessions_actives %}
     <div class="section-cartes">
@@ -677,6 +803,11 @@
     border-color: var(--primary-color);
 }
 
+.carte-lecon:hover[style*="cursor: pointer"] {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(251, 191, 36, 0.3);
+}
+
 .carte-header-lecon {
     padding: 35px;
     color: white;
@@ -825,6 +956,11 @@
     transform: translateY(-4px);
     box-shadow: var(--shadow-lg);
     border-color: var(--success-color);
+}
+
+.carte-jeu:hover[style*="cursor: pointer"] {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(251, 191, 36, 0.3);
 }
 
 .carte-header-jeu {
