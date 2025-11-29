@@ -299,6 +299,19 @@ EXERCICES_DATA = {
         'couleur': '#10b981',
         'actif': True
     },
+    'jeu_chrono_classe_mots': {
+        'id': 'jeu_chrono_classe_mots',
+        'type': 'jeu',
+        'categorie': 'jeux',
+        'matiere': 'Français',
+        'nom': 'Chrono : La classe des mots',
+        'description': 'Identifie rapidement la classe des mots en un temps limité !',
+        'niveau': ['CE1', 'CE2'],
+        'url': '/francais#jeu-chrono-classe-mots',
+        'icone': 'stopwatch',
+        'couleur': '#10b981',
+        'actif': True
+    },
     'jeu_dictee': {
         'id': 'jeu_dictee',
         'type': 'jeu',
@@ -341,6 +354,20 @@ EXERCICES_DATA = {
         'couleur': '#10b981',
         'actif': True,
         'lecon_numero': 4
+    },
+    'lecon_classe_mots': {
+        'id': 'lecon_classe_mots',
+        'type': 'lecon',
+        'categorie': 'lecons',
+        'matiere': 'Français',
+        'nom': 'La classe des mots',
+        'description': 'Je connais différentes classes de mots',
+        'niveau': ['CE1', 'CE2'],
+        'url': '/francais#lecon-classe-mots',
+        'icone': 'book',
+        'couleur': '#10b981',
+        'actif': True,
+        'lecon_numero': 5
     },
     'lecon_verbe': {
         'id': 'lecon_verbe',

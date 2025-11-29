@@ -2551,6 +2551,14 @@ def generer_contenu_lecon_generique(exercice):
             'niveau': 'CE1-CE2',
             'description': 'Je connais la forme négative et la forme exclamative',
             'generateur': lambda: generer_contenu_lecon_formes_phrases()
+        },
+        'lecon_classe_mots': {
+            'numero': 5,
+            'titre': 'La classe des mots',
+            'matiere': 'Français',
+            'niveau': 'CE1-CE2',
+            'description': 'Je connais différentes classes de mots',
+            'generateur': lambda: generer_contenu_lecon_classe_mots()
         }
     }
     
@@ -2816,6 +2824,10 @@ def generer_contenu_lecon_cm8():
 def generer_contenu_lecon_formes_phrases():
     """Génère le contenu HTML pour la leçon sur les formes des phrases"""
     return render_template('lecon_formes_phrases.html')
+
+def generer_contenu_lecon_classe_mots():
+    """Génère le contenu HTML pour la leçon sur la classe des mots"""
+    return render_template('lecon_classe_mots.html')
 
 def generer_contenu_lecon_anglais_poeme():
     """Génère le contenu HTML pour la leçon sur le poème anglais"""
