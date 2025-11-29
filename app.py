@@ -325,7 +325,7 @@ La clochette enchantée
 Qui dit la vérité.
 
 En rêve, j'ai trouvé  
-Etait-ce bien un rêve ?  
+Était-ce bien un rêve ?  
 En rêve, j'ai trouvé  
 Les miettes semées  
 par le petit Poucet !
@@ -334,7 +334,7 @@ En rêve, j'ai trouvé
 L'étrange, étrange rêve !  
 En rêve, j'ai trouvé  
 La citrouille si grosse  
-qui se change en carrosse!
+qui se change en carrosse !
 
 Dans mon plus joli rêve,  
 Au pied d'un blanc perron,  
@@ -356,14 +356,14 @@ Découvrez un monde nouveau
 Vous pourrez voir la voie lactée  
 Tomber doucement à vos pieds,  
 Et tous les soleils de l'Afrique  
-Sortir d'une boite magique
+Sortir d'une boîte magique
 
 Avec les revers de ma cape  
-Je ferais apparaître un lac  
+Je ferai apparaître un lac  
 Puis avec deux ou trois foulards  
 Voici des cygnes et des canards
 
-A l'intérieur de ce grand cirque  
+À l'intérieur de ce grand cirque  
 D'un coup de baguette magique  
 Je change l'hiver en printemps  
 Je fais la pluie et le beau temps
@@ -379,7 +379,7 @@ Pousser un baobab géant
 En trois secondes seulement
 
 Enfin, le plus extraordinaire,  
-Ca personne ne sait le faire  
+Ça personne ne sait le faire  
 J'invente une couleur nouvelle  
 Et je l'ajoute à l'arc-en-ciel
 
@@ -400,8 +400,8 @@ et de turban indien.
 
 Pour être magicien  
 pas besoin de bricoles  
-de feu de fumerolles  
-et de perliimpinpin.
+de feu de fumerolle  
+et de perlimpinpin.
 
 Pour être magicien  
 il suffit d'une main  
@@ -628,7 +628,7 @@ Et deux limaçons.
 
 Les cousines de la sorcière Augustine  
 Adorent les bonbons ratatouille  
-A la sauce citrouille !
+À la sauce citrouille !
 
 📚 Françoise Bobe 📚"""
             },
