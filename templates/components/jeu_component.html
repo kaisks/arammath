@@ -780,6 +780,152 @@
                     </div>
                 </div>
             </div>
+            
+            <script>
+let tempsRestantPhrases = 60;
+let scorePhrases = 0;
+let meilleurScorePhrases = parseInt(localStorage.getItem('bestScorePhrases') || '0');
+let intervalPhrases = null;
+let questionActuellePhrases = null;
+
+const questionsPhrases = [
+    { phrase: "Léa ira au zoo.", type: "negative", reponse: "Léa n'ira pas au zoo." },
+    { phrase: "Les élèves viennent ici.", type: "negative", reponse: "Les élèves ne viennent pas ici." },
+    { phrase: "Je vais à l'école.", type: "negative", reponse: "Je ne vais pas à l'école." },
+    { phrase: "Il mange une pomme.", type: "negative", reponse: "Il ne mange pas une pomme." },
+    { phrase: "Nous jouons dans le jardin.", type: "negative", reponse: "Nous ne jouons pas dans le jardin." },
+    { phrase: "Tu aimes les bonbons.", type: "negative", reponse: "Tu n'aimes pas les bonbons." },
+    { phrase: "Ils regardent la télévision.", type: "negative", reponse: "Ils ne regardent pas la télévision." },
+    { phrase: "Elle chante une chanson.", type: "negative", reponse: "Elle ne chante pas une chanson." },
+    { phrase: "J'ai perdu mes clés", type: "exclamative", reponse: "J'ai perdu mes clés !" },
+    { phrase: "Comme c'est beau", type: "exclamative", reponse: "Comme c'est beau !" },
+    { phrase: "Quelle belle journée", type: "exclamative", reponse: "Quelle belle journée !" },
+    { phrase: "C'est magnifique", type: "exclamative", reponse: "C'est magnifique !" },
+    { phrase: "Léa n'ira pas au zoo.", type: "positive", reponse: "Léa ira au zoo." },
+    { phrase: "Les élèves ne viennent pas ici.", type: "positive", reponse: "Les élèves viennent ici." },
+    { phrase: "Je ne vais pas à l'école.", type: "positive", reponse: "Je vais à l'école." }
+];
+
+if (document.getElementById('bestScorePhrases')) {
+    document.getElementById('bestScorePhrases').textContent = meilleurScorePhrases;
+}
+
+function demarrerChronoPhrases() {
+    tempsRestantPhrases = 60;
+    scorePhrases = 0;
+    document.getElementById('scorePhrases').textContent = scorePhrases;
+    document.getElementById('btnDemarrerPhrases').disabled = true;
+    document.getElementById('reponsePhrases').disabled = false;
+    document.getElementById('btnVerifierPhrases').disabled = false;
+    document.getElementById('resultsPhrases').style.display = 'none';
+    document.getElementById('reponsePhrases').focus();
+    
+    nouvelleQuestionPhrases();
+    
+    intervalPhrases = setInterval(function() {
+        tempsRestantPhrases--;
+        document.getElementById('chronoTimerPhrases').textContent = tempsRestantPhrases;
+        
+        if (tempsRestantPhrases <= 0) {
+            finirJeuPhrases();
+        }
+    }, 1000);
+}
+
+function nouvelleQuestionPhrases() {
+    questionActuellePhrases = questionsPhrases[Math.floor(Math.random() * questionsPhrases.length)];
+    
+    let instruction = "";
+    if (questionActuellePhrases.type === "negative") {
+        instruction = "Transforme cette phrase positive en phrase négative :";
+    } else if (questionActuellePhrases.type === "exclamative") {
+        instruction = "Transforme cette phrase en phrase exclamative :";
+    } else if (questionActuellePhrases.type === "positive") {
+        instruction = "Transforme cette phrase négative en phrase positive :";
+    }
+    
+    document.getElementById('phraseQuestion').textContent = questionActuellePhrases.phrase;
+    document.getElementById('instructionPhrase').textContent = instruction;
+    document.getElementById('reponsePhrases').value = '';
+    document.getElementById('feedbackPhrases').innerHTML = '';
+    document.getElementById('reponsePhrases').focus();
+}
+
+function verifierReponsePhrases() {
+    const reponse = document.getElementById('reponsePhrases').value.trim();
+    const reponseCorrecte = questionActuellePhrases.reponse.trim();
+    
+    // Normaliser les réponses (enlever les espaces multiples, ignorer la casse pour certains mots)
+    const reponseNormalisee = reponse.toLowerCase().replace(/\s+/g, ' ');
+    const correcteNormalisee = reponseCorrecte.toLowerCase().replace(/\s+/g, ' ');
+    
+    const feedbackDiv = document.getElementById('feedbackPhrases');
+    
+    if (reponseNormalisee === correcteNormalisee) {
+        scorePhrases++;
+        document.getElementById('scorePhrases').textContent = scorePhrases;
+        feedbackDiv.innerHTML = '<div style="color: #10b981; font-weight: 600; padding: 10px; background: #f0fdf4; border-radius: 8px;">✅ Excellent ! Bonne réponse !</div>';
+        
+        setTimeout(() => {
+            nouvelleQuestionPhrases();
+        }, 1000);
+    } else {
+        feedbackDiv.innerHTML = `<div style="color: #ef4444; padding: 10px; background: #fef2f2; border-radius: 8px;">❌ Ce n'est pas la bonne réponse. La bonne réponse était : <strong>"${reponseCorrecte}"</strong></div>`;
+        
+        setTimeout(() => {
+            nouvelleQuestionPhrases();
+        }, 2000);
+    }
+}
+
+function finirJeuPhrases() {
+    clearInterval(intervalPhrases);
+    document.getElementById('btnDemarrerPhrases').disabled = false;
+    document.getElementById('reponsePhrases').disabled = true;
+    document.getElementById('btnVerifierPhrases').disabled = true;
+    document.getElementById('questionPhrases').style.display = 'none';
+    document.getElementById('resultsPhrases').style.display = 'block';
+    document.getElementById('scoreFinalPhrases').textContent = scorePhrases;
+    
+    if (scorePhrases > meilleurScorePhrases) {
+        meilleurScorePhrases = scorePhrases;
+        localStorage.setItem('bestScorePhrases', scorePhrases);
+        document.getElementById('bestScorePhrases').textContent = meilleurScorePhrases;
+        document.getElementById('messagePhrases').textContent = `Aram dit : "🎉 Nouveau record ! Tu as obtenu ${scorePhrases} bonnes réponses !"`;
+    } else {
+        document.getElementById('messagePhrases').textContent = `Aram dit : "Bravo ! Tu as obtenu ${scorePhrases} bonnes réponses ! Continue comme ça ! 💪"`;
+    }
+}
+
+function resetChronoPhrases() {
+    clearInterval(intervalPhrases);
+    tempsRestantPhrases = 60;
+    scorePhrases = 0;
+    document.getElementById('chronoTimerPhrases').textContent = tempsRestantPhrases;
+    document.getElementById('scorePhrases').textContent = scorePhrases;
+    document.getElementById('btnDemarrerPhrases').disabled = false;
+    document.getElementById('reponsePhrases').disabled = true;
+    document.getElementById('btnVerifierPhrases').disabled = true;
+    document.getElementById('reponsePhrases').value = '';
+    document.getElementById('feedbackPhrases').innerHTML = '';
+    document.getElementById('resultsPhrases').style.display = 'none';
+    document.getElementById('questionPhrases').style.display = 'block';
+    document.getElementById('phraseQuestion').textContent = 'Prêt à commencer !';
+    document.getElementById('instructionPhrase').textContent = '';
+}
+
+// Permettre de valider avec Entrée
+document.addEventListener('DOMContentLoaded', function() {
+    const reponseInput = document.getElementById('reponsePhrases');
+    if (reponseInput) {
+        reponseInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !reponseInput.disabled) {
+                verifierReponsePhrases();
+            }
+        });
+    }
+});
+</script>
         {% else %}
             <!-- Autres jeux - Contenu en préparation -->
             <div class="jeu-redirect">
