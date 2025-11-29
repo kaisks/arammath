@@ -1178,6 +1178,160 @@ function resetChronoClasseMots() {
             </div>
             
             <script>
+let tempsRestantComplements = 60;
+let scoreComplements = 0;
+let meilleurScoreComplements = parseInt(localStorage.getItem('bestScoreComplements') || '0');
+let intervalComplements = null;
+let questionActuelleComplements = null;
+
+const questionsComplements = [
+    { phrase: "Les enfants jouent au ballon.", question: "Quel est le complément dans cette phrase ?", reponse: "au ballon", options: ["Les enfants", "jouent", "au ballon", "Il n'y a pas de complément"] },
+    { phrase: "En ce moment, les enfants jouent au ballon.", question: "Quel est le complément de phrase ?", reponse: "En ce moment", options: ["En ce moment", "les enfants", "jouent", "au ballon"] },
+    { phrase: "Marie lit un livre dans sa chambre.", question: "'dans sa chambre' est :", reponse: "Un complément de phrase", options: ["Un complément du verbe", "Un complément de phrase", "Le sujet", "Le verbe"] },
+    { phrase: "Lucas mange une pomme.", question: "'une pomme' est :", reponse: "Un complément du verbe", options: ["Un complément du verbe", "Un complément de phrase", "Le sujet", "Le verbe"] },
+    { phrase: "Hier, les élèves ont travaillé.", question: "'Hier' est :", reponse: "Un complément de phrase", options: ["Un complément du verbe", "Un complément de phrase", "Le sujet", "Le verbe"] },
+    { phrase: "Les enfants jouent au ballon.", question: "'au ballon' est :", reponse: "Un complément du verbe", options: ["Un complément du verbe", "Un complément de phrase", "Le sujet", "Le verbe"] },
+    { phrase: "Aujourd'hui, nous allons au parc.", question: "'Aujourd'hui' est :", reponse: "Un complément de phrase", options: ["Un complément du verbe", "Un complément de phrase", "Le sujet", "Le verbe"] },
+    { phrase: "Il regarde la télévision.", question: "'la télévision' est :", reponse: "Un complément du verbe", options: ["Un complément du verbe", "Un complément de phrase", "Le sujet", "Le verbe"] },
+    { phrase: "Le matin, je vais à l'école.", question: "'Le matin' est :", reponse: "Un complément de phrase", options: ["Un complément du verbe", "Un complément de phrase", "Le sujet", "Le verbe"] },
+    { phrase: "Elle écrit une lettre.", question: "'une lettre' est :", reponse: "Un complément du verbe", options: ["Un complément du verbe", "Un complément de phrase", "Le sujet", "Le verbe"] },
+    { phrase: "Dans le jardin, les oiseaux chantent.", question: "'Dans le jardin' est :", reponse: "Un complément de phrase", options: ["Un complément du verbe", "Un complément de phrase", "Le sujet", "Le verbe"] },
+    { phrase: "Je mange du pain.", question: "'du pain' est :", reponse: "Un complément du verbe", options: ["Un complément du verbe", "Un complément de phrase", "Le sujet", "Le verbe"] },
+    { phrase: "Demain, nous partirons en vacances.", question: "'Demain' est :", reponse: "Un complément de phrase", options: ["Un complément du verbe", "Un complément de phrase", "Le sujet", "Le verbe"] },
+    { phrase: "Tu donnes un cadeau à ton ami.", question: "'à ton ami' est :", reponse: "Un complément du verbe", options: ["Un complément du verbe", "Un complément de phrase", "Le sujet", "Le verbe"] },
+    { phrase: "Lentement, le chat s'approche.", question: "'Lentement' est :", reponse: "Un complément de phrase", options: ["Un complément du verbe", "Un complément de phrase", "Le sujet", "Le verbe"] }
+];
+
+if (document.getElementById('bestScoreComplements')) {
+    document.getElementById('bestScoreComplements').textContent = meilleurScoreComplements;
+}
+
+function demarrerChronoComplements() {
+    tempsRestantComplements = 60;
+    scoreComplements = 0;
+    document.getElementById('scoreComplements').textContent = scoreComplements;
+    document.getElementById('btnDemarrerComplements').disabled = true;
+    document.getElementById('resultsComplements').style.display = 'none';
+    
+    nouvelleQuestionComplements();
+    
+    intervalComplements = setInterval(function() {
+        tempsRestantComplements--;
+        document.getElementById('chronoTimerComplements').textContent = tempsRestantComplements;
+        
+        if (tempsRestantComplements <= 0) {
+            finirJeuComplements();
+        }
+    }, 1000);
+}
+
+function nouvelleQuestionComplements() {
+    questionActuelleComplements = questionsComplements[Math.floor(Math.random() * questionsComplements.length)];
+    
+    document.getElementById('phraseComplements').textContent = questionActuelleComplements.phrase;
+    document.getElementById('instructionComplements').textContent = questionActuelleComplements.question;
+    
+    const optionsContainer = document.getElementById('optionsComplements');
+    optionsContainer.innerHTML = '';
+    
+    // Mélanger les options
+    const optionsMelangees = [...questionActuelleComplements.options].sort(() => Math.random() - 0.5);
+    
+    optionsMelangees.forEach((option, index) => {
+        const button = document.createElement('button');
+        button.textContent = option;
+        button.style.cssText = 'padding: 15px 20px; background: white; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; cursor: pointer; transition: all 0.3s;';
+        button.onmouseover = function() { this.style.background = '#f1f5f9'; this.style.borderColor = '#0369a1'; };
+        button.onmouseout = function() { 
+            if (!button.disabled) {
+                this.style.background = 'white'; 
+                this.style.borderColor = '#cbd5e1'; 
+            }
+        };
+        button.onclick = () => verifierReponseComplements(option);
+        optionsContainer.appendChild(button);
+    });
+    
+    document.getElementById('feedbackComplements').innerHTML = '';
+}
+
+function verifierReponseComplements(reponse) {
+    const buttons = document.querySelectorAll('#optionsComplements button');
+    const feedbackDiv = document.getElementById('feedbackComplements');
+    
+    buttons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === questionActuelleComplements.reponse) {
+            btn.style.background = '#10b981';
+            btn.style.color = 'white';
+            btn.style.borderColor = '#10b981';
+        } else if (btn.textContent === reponse && reponse !== questionActuelleComplements.reponse) {
+            btn.style.background = '#ef4444';
+            btn.style.color = 'white';
+            btn.style.borderColor = '#ef4444';
+        }
+    });
+    
+    if (reponse === questionActuelleComplements.reponse) {
+        scoreComplements++;
+        document.getElementById('scoreComplements').textContent = scoreComplements;
+        feedbackDiv.innerHTML = '<div style="color: #10b981; font-weight: 600; padding: 10px; background: #f0fdf4; border-radius: 8px;">✅ Excellent ! Bonne réponse !</div>';
+        
+        setTimeout(() => {
+            nouvelleQuestionComplements();
+        }, 1000);
+    } else {
+        feedbackDiv.innerHTML = `<div style="color: #ef4444; padding: 10px; background: #fef2f2; border-radius: 8px;">❌ Ce n'est pas la bonne réponse. La bonne réponse était : <strong>"${questionActuelleComplements.reponse}"</strong></div>`;
+        
+        setTimeout(() => {
+            nouvelleQuestionComplements();
+        }, 2000);
+    }
+}
+
+function finirJeuComplements() {
+    clearInterval(intervalComplements);
+    document.getElementById('btnDemarrerComplements').disabled = false;
+    document.getElementById('questionComplements').style.display = 'none';
+    document.getElementById('resultsComplements').style.display = 'block';
+    document.getElementById('scoreFinalComplements').textContent = scoreComplements;
+    
+    if (scoreComplements > meilleurScoreComplements) {
+        meilleurScoreComplements = scoreComplements;
+        localStorage.setItem('bestScoreComplements', scoreComplements);
+        document.getElementById('bestScoreComplements').textContent = meilleurScoreComplements;
+        document.getElementById('messageComplements').textContent = `Aram dit : "🎉 Nouveau record ! Tu as obtenu ${scoreComplements} bonnes réponses !"`;
+    } else {
+        document.getElementById('messageComplements').textContent = `Aram dit : "Bravo ! Tu as obtenu ${scoreComplements} bonnes réponses ! Continue comme ça ! 💪"`;
+    }
+}
+
+function resetChronoComplements() {
+    clearInterval(intervalComplements);
+    tempsRestantComplements = 60;
+    scoreComplements = 0;
+    document.getElementById('chronoTimerComplements').textContent = tempsRestantComplements;
+    document.getElementById('scoreComplements').textContent = scoreComplements;
+    document.getElementById('btnDemarrerComplements').disabled = false;
+    document.getElementById('resultsComplements').style.display = 'none';
+    document.getElementById('questionComplements').style.display = 'block';
+    document.getElementById('phraseComplements').textContent = 'Prêt à commencer !';
+    document.getElementById('instructionComplements').textContent = '';
+    document.getElementById('optionsComplements').innerHTML = '';
+    document.getElementById('feedbackComplements').innerHTML = '';
+}
+</script>
+        {% else %}
+            <!-- Autres jeux - Contenu en préparation -->
+            <div class="jeu-redirect">
+                <p>Aram dit : "Ce jeu est en préparation ! Reviens bientôt ! 🚧"</p>
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+
+<script>
+// Scripts pour les jeux chrono (chargés uniquement si nécessaire)
 let tempsRestantPhrases = 60;
 let scorePhrases = 0;
 let meilleurScorePhrases = parseInt(localStorage.getItem('bestScorePhrases') || '0');
