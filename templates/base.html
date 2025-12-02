@@ -21,6 +21,7 @@
                 <span></span>
             </button>
             <div class="nav-menu" id="navMenu">
+                <div class="nav-menu-wrapper">
                 {% if session.get('parent_id') %}
                 <a href="{{ url_for('dashboard_parent') }}" class="nav-link">
                     <i class="fas fa-chart-line"></i> Dashboard
@@ -75,6 +76,7 @@
                     <i class="fas fa-user-plus"></i> Inscription
                 </a>
                 {% endif %}
+                </div>
             </div>
         </div>
     </nav>
