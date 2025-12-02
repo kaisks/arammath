@@ -234,7 +234,7 @@ function choisirMethode(methodeId) {
                 // Formater mieux l'affichage des moitiés
                 etapeDiv.innerHTML = etape.replace(/(Moitié de \d+ = \d+)/g, '<strong>$1</strong>');
             } else {
-                etapeDiv.textContent = etape;
+            etapeDiv.textContent = etape;
             }
             
             etapesList.appendChild(etapeDiv);
@@ -439,10 +439,10 @@ document.addEventListener('DOMContentLoaded', function() {
         if (input && !input.dataset.listenerAdded) {
             input.dataset.listenerAdded = 'true';
             input.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
+        if (e.key === 'Enter') {
                     e.preventDefault();
-                    verifierReponse();
-                }
+            verifierReponse();
+        }
             });
         }
     });
