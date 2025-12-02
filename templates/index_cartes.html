@@ -1282,15 +1282,24 @@ function ouvrirLecon(leconId, numero) {
     `;
     
     fetch(`/api/lecons/${numero}`)
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) {
+                return response.json().then(err => {
+                    throw new Error(err.error || `Erreur ${response.status}`);
+                });
+            }
+            return response.json();
+        })
         .then(data => {
             if (data.error) {
+                modalTitle.textContent = 'Erreur';
                 modalBody.innerHTML = `
                     <div style="text-align: center; padding: 40px;">
-                        <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #dc2626;"></i>
-                        <p style="margin-top: 20px; color: #dc2626;">${data.error}</p>
+                        <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #dc2626; margin-bottom: 20px;"></i>
+                        <h3 style="color: #dc2626; margin-bottom: 15px;">Erreur</h3>
+                        <p style="color: #6b7280; margin-bottom: 20px;">${data.error}</p>
                         <button class="btn-carte btn-primary-carte" onclick="fermerModalExercice()" style="margin-top: 20px;">
-                            Fermer
+                            <i class="fas fa-times"></i> Fermer
                         </button>
                     </div>
                 `;
@@ -1312,13 +1321,16 @@ function ouvrirLecon(leconId, numero) {
             `;
         })
         .catch(error => {
-            console.error('Erreur:', error);
+            console.error('Erreur lors du chargement de la leçon:', error);
+            modalTitle.textContent = 'Erreur';
             modalBody.innerHTML = `
                 <div style="text-align: center; padding: 40px;">
-                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #dc2626;"></i>
-                    <p style="margin-top: 20px; color: #dc2626;">Erreur lors du chargement de la leçon.</p>
+                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #dc2626; margin-bottom: 20px;"></i>
+                    <h3 style="color: #dc2626; margin-bottom: 15px;">Erreur lors du chargement</h3>
+                    <p style="color: #6b7280; margin-bottom: 20px;">${error.message || 'Une erreur est survenue lors du chargement de la leçon.'}</p>
+                    <p style="color: #9ca3af; font-size: 0.9rem; margin-bottom: 30px;">Numéro de leçon: ${numero}</p>
                     <button class="btn-carte btn-primary-carte" onclick="fermerModalExercice()" style="margin-top: 20px;">
-                        Fermer
+                        <i class="fas fa-times"></i> Fermer
                     </button>
                 </div>
             `;
