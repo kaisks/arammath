@@ -1343,17 +1343,29 @@ function ouvrirExercice(exerciceId, type) {
     fetch(`/api/exercice/component/${exerciceId}`)
         .then(response => {
             if (!response.ok) {
-                throw new Error('Erreur lors du chargement');
+                // Essayer de récupérer le message d'erreur depuis la réponse JSON
+                return response.json().then(err => {
+                    throw new Error(err.error || 'Erreur lors du chargement');
+                }).catch(() => {
+                    throw new Error(`Erreur ${response.status}: ${response.statusText}`);
+                });
             }
             return response.text();
         })
         .then(html => {
+            if (!html || html.trim() === '') {
+                throw new Error('Le contenu de l\'exercice est vide');
+            }
+            
             modalBody.innerHTML = html;
             
             // Récupérer le titre depuis le composant
-            const titreElement = modalBody.querySelector('.component-header h3');
+            const titreElement = modalBody.querySelector('.component-header h3, h2, h1, .jeu-chrono-calc-title, .lecon-header h1');
             if (titreElement) {
-                modalTitle.textContent = titreElement.textContent;
+                modalTitle.textContent = titreElement.textContent.trim();
+            } else {
+                // Essayer de récupérer le nom de l'exercice depuis les données
+                modalTitle.textContent = 'Exercice';
             }
             
             // Exécuter les scripts dans le composant chargé
@@ -1365,27 +1377,35 @@ function ouvrirExercice(exerciceId, type) {
                 } else {
                     newScript.textContent = oldScript.textContent;
                 }
-                oldScript.parentNode.replaceChild(newScript, oldScript);
+                // Ajouter le script au body pour qu'il s'exécute
+                document.body.appendChild(newScript);
+                oldScript.remove();
             });
             
-            // Ajouter le bouton de fermeture dans le composant
-            const completionButton = document.createElement('div');
-            completionButton.style.cssText = 'margin-top: 20px; text-align: center;';
-            completionButton.innerHTML = `
-                <button class="btn-carte btn-primary-carte" onclick="fermerModalExercice()">
-                    <i class="fas fa-check"></i> J'ai terminé
-                </button>
-            `;
-            modalBody.appendChild(completionButton);
+            // Ajouter le bouton de fermeture dans le composant (seulement s'il n'existe pas déjà)
+            if (!modalBody.querySelector('.btn-fermer-exercice')) {
+                const completionButton = document.createElement('div');
+                completionButton.className = 'btn-fermer-exercice';
+                completionButton.style.cssText = 'margin-top: 20px; text-align: center;';
+                completionButton.innerHTML = `
+                    <button class="btn-carte btn-primary-carte" onclick="fermerModalExercice()">
+                        <i class="fas fa-check"></i> J'ai terminé
+                    </button>
+                `;
+                modalBody.appendChild(completionButton);
+            }
         })
         .catch(error => {
-            console.error('Erreur:', error);
+            console.error('Erreur lors du chargement de l\'exercice:', error);
+            modalTitle.textContent = 'Erreur';
             modalBody.innerHTML = `
                 <div style="text-align: center; padding: 40px;">
-                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #dc2626;"></i>
-                    <p style="margin-top: 20px; color: #dc2626;">Erreur lors du chargement de l'exercice.</p>
+                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #dc2626; margin-bottom: 20px;"></i>
+                    <h3 style="color: #dc2626; margin-bottom: 15px;">Erreur lors du chargement</h3>
+                    <p style="color: #6b7280; margin-bottom: 20px;">${error.message || 'Une erreur est survenue lors du chargement de l\'exercice.'}</p>
+                    <p style="color: #9ca3af; font-size: 0.9rem; margin-bottom: 30px;">ID de l'exercice: ${exerciceId}</p>
                     <button class="btn-carte btn-primary-carte" onclick="fermerModalExercice()" style="margin-top: 20px;">
-                        Fermer
+                        <i class="fas fa-times"></i> Fermer
                     </button>
                 </div>
             `;
