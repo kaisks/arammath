@@ -2962,6 +2962,9 @@ def telecharger_pdf_entrainement(lecon_id):
     elif lecon_id == 'lecon_cm8':
         pdf_buffer = generer_pdf_entrainement_cm9()
         filename = 'entrainement_cm9.pdf'
+    elif lecon_id == 'lecon_cm9':
+        pdf_buffer = generer_pdf_entrainement_cm9()
+        filename = 'entrainement_cm9.pdf'
     else:
         return jsonify({'error': 'Leçon non trouvée'}), 404
     
