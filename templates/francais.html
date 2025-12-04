@@ -305,6 +305,17 @@
                         <i class="fas fa-wand-magic-sparkles"></i> Commencer la Dictée
                     </button>
                 </div>
+
+                <div class="jeu-card dictee-card" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: 2px solid #047857;">
+                    <div class="jeu-icon" style="background: rgba(255, 255, 255, 0.2);">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <h3>🎉 Dictée à Thème - Fêter</h3>
+                    <p>Apprends à écrire les mots liés aux fêtes et célébrations avec Aram !</p>
+                    <button class="btn btn-jeu dictee-btn" onclick="commencerDicteeFeter()" style="background: rgba(255, 255, 255, 0.9); color: #059669;">
+                        <i class="fas fa-gift"></i> Commencer la Dictée
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -1687,10 +1698,26 @@ function commencerDicteeMagique() {
     dicteeCategorieCourante = 'mots';
     
     document.getElementById('dicteeMagiqueSection').style.display = 'block';
+    document.getElementById('dicteeTitle').textContent = '✨ Dictée à Thème - Magique';
+    document.getElementById('dicteeSubtitle').textContent = 'Aram dit : "Apprends à écrire les mots de la magie !" 🪄';
     document.getElementById('scoreDictee').textContent = '0';
     document.getElementById('motsReussis').textContent = '0';
     document.getElementById('totalMots').textContent = '0';
     document.getElementById('categorieDictee').value = 'mots';
+    nouvelleQuestionDictee();
+}
+
+function commencerDicteeFeter() {
+    dicteeScore = 0;
+    dicteeMotsReussis = 0;
+    dicteeTotalMots = 0;
+    dicteeCategorieCourante = 'feter';
+    
+    document.getElementById('dicteeMagiqueSection').style.display = 'block';
+    document.getElementById('scoreDictee').textContent = '0';
+    document.getElementById('motsReussis').textContent = '0';
+    document.getElementById('totalMots').textContent = '0';
+    document.getElementById('categorieDictee').value = 'feter';
     document.getElementById('reponseDictee').value = '';
     document.getElementById('feedbackDictee').style.display = 'none';
     document.getElementById('celebrationDictee').style.display = 'none';
