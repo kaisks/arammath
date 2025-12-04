@@ -2739,8 +2739,8 @@ def generer_contenu_lecon_cm9():
     """Génère le contenu HTML pour CM 9 : Ajouter 8, 18, 28, 38"""
     return render_template('lecon_cm9.html')
 
-def generer_pdf_entrainement_cm8():
-    """Génère un PDF d'entraînement professionnel pour CM 8"""
+def generer_pdf_entrainement_cm9():
+    """Génère un PDF d'entraînement professionnel pour CM 9"""
     if not REPORTLAB_AVAILABLE:
         return None
     
@@ -2843,8 +2843,8 @@ def generer_pdf_entrainement_cm8():
     buffer.seek(0)
     return buffer
 
-def generer_pdf_entrainement_cm8():
-    """Génère un PDF d'entraînement professionnel pour CM 8"""
+def generer_pdf_entrainement_cm9():
+    """Génère un PDF d'entraînement professionnel pour CM 9"""
     if not REPORTLAB_AVAILABLE:
         return None
     
