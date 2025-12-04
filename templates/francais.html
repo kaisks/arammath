@@ -1714,6 +1714,8 @@ function commencerDicteeFeter() {
     dicteeCategorieCourante = 'feter';
     
     document.getElementById('dicteeMagiqueSection').style.display = 'block';
+    document.getElementById('dicteeTitle').textContent = '🎉 Dictée à Thème - Fêter';
+    document.getElementById('dicteeSubtitle').textContent = 'Aram dit : "Apprends à écrire les mots des fêtes et célébrations !" 🎊';
     document.getElementById('scoreDictee').textContent = '0';
     document.getElementById('motsReussis').textContent = '0';
     document.getElementById('totalMots').textContent = '0';
@@ -1723,6 +1725,12 @@ function commencerDicteeFeter() {
     document.getElementById('celebrationDictee').style.display = 'none';
     
     nouvelleQuestionDictee();
+    
+    // Scroll vers la section
+    document.getElementById('dicteeMagiqueSection').scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'start' 
+    });
     
     // Scroll vers la section
     document.getElementById('dicteeMagiqueSection').scrollIntoView({ 
