@@ -2950,6 +2950,12 @@ def generer_pdf_entrainement_cm8():
 @app.route('/api/pdf-entrainement/<lecon_id>')
 def telecharger_pdf_entrainement(lecon_id):
     """Route pour télécharger le PDF d'entraînement"""
+    if not REPORTLAB_AVAILABLE:
+        return jsonify({
+            'error': 'Génération de PDF non disponible',
+            'message': 'La bibliothèque reportlab n\'est pas installée. Veuillez installer reportlab avec: pip install reportlab'
+        }), 500
+    
     if lecon_id == 'lecon_cm7':
         pdf_buffer = generer_pdf_entrainement_cm7()
         filename = 'entrainement_cm7.pdf'
@@ -2960,7 +2966,10 @@ def telecharger_pdf_entrainement(lecon_id):
         return jsonify({'error': 'Leçon non trouvée'}), 404
     
     if pdf_buffer is None:
-        return jsonify({'error': 'Génération de PDF non disponible'}), 500
+        return jsonify({
+            'error': 'Erreur lors de la génération du PDF',
+            'message': 'Impossible de générer le PDF. Veuillez réessayer.'
+        }), 500
     
     response = make_response(pdf_buffer.getvalue())
     response.headers['Content-Type'] = 'application/pdf'
