@@ -2440,19 +2440,19 @@ def generer_contenu_lecon_generique(exercice):
         },
         'lecon_cm7': {
             'numero': 53,
-            'titre': 'CM 7 : Ajouter 9, 19, 29 ou 39',
+            'titre': 'CM 8 : Ajouter 9, 19, 29 ou 39',
             'matiere': 'Math',
             'niveau': 'CE1-CE2',
             'description': 'Stratégie de calcul mental : ajouter 10/20/30/40 puis soustraire 1',
-            'generateur': lambda: generer_contenu_lecon_cm7()
+            'generateur': lambda: generer_contenu_lecon_cm8()
         },
         'lecon_cm8': {
             'numero': 54,
-            'titre': 'CM 8 : Ajouter 8, 18, 28 ou 38',
+            'titre': 'CM 9 : Ajouter 8, 18, 28 ou 38',
             'matiere': 'Math',
             'niveau': 'CE1-CE2',
             'description': 'Stratégie de calcul mental : ajouter 10/20/30/40 puis soustraire 2',
-            'generateur': lambda: generer_contenu_lecon_cm8()
+            'generateur': lambda: generer_contenu_lecon_cm9()
         },
         'lecon_formes_phrases': {
             'numero': 4,
@@ -2731,16 +2731,16 @@ def generer_contenu_lecon_nombres_jusqua_10000():
     """Génère le contenu HTML pour la leçon interactive sur les nombres jusqu'à 10 000"""
     return render_template('lecon_nombres_jusqua_10000.html')
 
-def generer_contenu_lecon_cm7():
-    """Génère le contenu HTML pour CM 7 : Ajouter 9, 19, 29, 39"""
-    return render_template('lecon_cm7.html')
-
 def generer_contenu_lecon_cm8():
-    """Génère le contenu HTML pour CM 8 : Ajouter 8, 18, 28, 38"""
+    """Génère le contenu HTML pour CM 8 : Ajouter 9, 19, 29, 39"""
     return render_template('lecon_cm8.html')
 
-def generer_pdf_entrainement_cm7():
-    """Génère un PDF d'entraînement professionnel pour CM 7"""
+def generer_contenu_lecon_cm9():
+    """Génère le contenu HTML pour CM 9 : Ajouter 8, 18, 28, 38"""
+    return render_template('lecon_cm9.html')
+
+def generer_pdf_entrainement_cm8():
+    """Génère un PDF d'entraînement professionnel pour CM 8"""
     if not REPORTLAB_AVAILABLE:
         return None
     
@@ -2775,7 +2775,7 @@ def generer_pdf_entrainement_cm7():
     story = []
     
     # En-tête
-    story.append(Paragraph("CM 7 : Ajouter 9, 19, 29 ou 39", title_style))
+    story.append(Paragraph("CM 8 : Ajouter 9, 19, 29 ou 39", title_style))
     story.append(Paragraph("Stratégie de calcul mental : ajouter 10/20/30/40 puis soustraire 1", 
                            ParagraphStyle('Subtitle', parent=normal_style, fontSize=14, 
                                         textColor=colors.HexColor('#1e40af'), alignment=1)))
@@ -2879,7 +2879,7 @@ def generer_pdf_entrainement_cm8():
     story = []
     
     # En-tête
-    story.append(Paragraph("CM 8 : Ajouter 8, 18, 28 ou 38", title_style))
+    story.append(Paragraph("CM 9 : Ajouter 8, 18, 28 ou 38", title_style))
     story.append(Paragraph("Stratégie de calcul mental : ajouter 10/20/30/40 puis soustraire 2", 
                            ParagraphStyle('Subtitle', parent=normal_style, fontSize=14, 
                                         textColor=colors.HexColor('#1e40af'), alignment=1)))
@@ -2957,11 +2957,11 @@ def telecharger_pdf_entrainement(lecon_id):
         }), 500
     
     if lecon_id == 'lecon_cm7':
-        pdf_buffer = generer_pdf_entrainement_cm7()
-        filename = 'entrainement_cm7.pdf'
-    elif lecon_id == 'lecon_cm8':
         pdf_buffer = generer_pdf_entrainement_cm8()
         filename = 'entrainement_cm8.pdf'
+    elif lecon_id == 'lecon_cm8':
+        pdf_buffer = generer_pdf_entrainement_cm9()
+        filename = 'entrainement_cm9.pdf'
     else:
         return jsonify({'error': 'Leçon non trouvée'}), 404
     
