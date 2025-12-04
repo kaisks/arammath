@@ -2965,16 +2965,22 @@ def telecharger_pdf_entrainement(lecon_id):
     else:
         return jsonify({'error': 'Leçon non trouvée'}), 404
     
-    if pdf_buffer is None:
+    try:
+        if pdf_buffer is None:
+            return jsonify({
+                'error': 'Erreur lors de la génération du PDF',
+                'message': 'Impossible de générer le PDF. Veuillez réessayer.'
+            }), 500
+        
+        response = make_response(pdf_buffer.getvalue())
+        response.headers['Content-Type'] = 'application/pdf'
+        response.headers['Content-Disposition'] = f'attachment; filename={filename}'
+        return response
+    except Exception as e:
         return jsonify({
             'error': 'Erreur lors de la génération du PDF',
-            'message': 'Impossible de générer le PDF. Veuillez réessayer.'
+            'message': f'Une erreur est survenue: {str(e)}'
         }), 500
-    
-    response = make_response(pdf_buffer.getvalue())
-    response.headers['Content-Type'] = 'application/pdf'
-    response.headers['Content-Disposition'] = f'attachment; filename={filename}'
-    return response
 
 def generer_contenu_lecon_formes_phrases():
     """Génère le contenu HTML pour la leçon sur les formes des phrases"""
