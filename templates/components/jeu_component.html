@@ -2363,7 +2363,13 @@ function nouvelleQuestionDictee() {
     dicteeMotCourant = categorie[index];
     
     document.getElementById('questionDictee').textContent = `Écris le mot :`;
-    document.getElementById('indiceDictee').textContent = `Indice : ${dicteeMotCourant.indice}`;
+    // Afficher le mot avec mise en forme si nécessaire (mots en gras)
+    const motAvecGras = dicteeMotCourant.mot.includes('<strong>') ? dicteeMotCourant.mot : dicteeMotCourant.mot;
+    const motAvecGrasElement = document.getElementById('motAvecGras');
+    if (motAvecGrasElement) {
+        motAvecGrasElement.innerHTML = motAvecGras;
+    }
+    document.getElementById('indiceDictee').innerHTML = `Indice : ${dicteeMotCourant.indice}`;
     document.getElementById('reponseDictee').value = '';
     document.getElementById('feedbackDictee').style.display = 'none';
     document.getElementById('celebrationDictee').style.display = 'none';
