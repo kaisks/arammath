@@ -4,7 +4,7 @@
 Application Web Aram - Méthodes d'Addition
 """
 
-from flask import Flask, render_template, request, jsonify, session as flask_session, redirect, url_for, flash
+from flask import Flask, render_template, request, jsonify, session as flask_session, redirect, url_for, flash, make_response
 from flask_pymongo import PyMongo
 from bson import ObjectId
 import random
@@ -15,6 +15,20 @@ from datetime import datetime
 from functools import wraps
 from urllib import request as urllib_request, error as urllib_error
 import ssl
+from io import BytesIO
+
+# Import reportlab pour génération de PDF
+try:
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+    from reportlab.lib.units import cm
+    from reportlab.lib import colors
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    REPORTLAB_AVAILABLE = True
+except ImportError:
+    REPORTLAB_AVAILABLE = False
 
 # Charger les variables d'environnement depuis .env
 try:
@@ -2724,6 +2738,234 @@ def generer_contenu_lecon_cm7():
 def generer_contenu_lecon_cm8():
     """Génère le contenu HTML pour CM 8 : Ajouter 8, 18, 28, 38"""
     return render_template('lecon_cm8.html')
+
+def generer_pdf_entrainement_cm7():
+    """Génère un PDF d'entraînement professionnel pour CM 7"""
+    if not REPORTLAB_AVAILABLE:
+        return None
+    
+    buffer = BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=A4,
+                            rightMargin=2*cm, leftMargin=2*cm,
+                            topMargin=2*cm, bottomMargin=2*cm)
+    
+    # Styles
+    styles = getSampleStyleSheet()
+    title_style = ParagraphStyle(
+        'CustomTitle',
+        parent=styles['Heading1'],
+        fontSize=24,
+        textColor=colors.HexColor('#1e3a8a'),
+        spaceAfter=30,
+        alignment=1  # Centré
+    )
+    heading_style = ParagraphStyle(
+        'CustomHeading',
+        parent=styles['Heading2'],
+        fontSize=16,
+        textColor=colors.HexColor('#1e40af'),
+        spaceAfter=12,
+        spaceBefore=20
+    )
+    normal_style = styles['Normal']
+    normal_style.fontSize = 12
+    normal_style.leading = 16
+    
+    # Contenu
+    story = []
+    
+    # En-tête
+    story.append(Paragraph("CM 7 : Ajouter 9, 19, 29 ou 39", title_style))
+    story.append(Paragraph("Stratégie de calcul mental : ajouter 10/20/30/40 puis soustraire 1", 
+                           ParagraphStyle('Subtitle', parent=normal_style, fontSize=14, 
+                                        textColor=colors.HexColor('#1e40af'), alignment=1)))
+    story.append(Spacer(1, 0.5*cm))
+    
+    # Section stratégie
+    story.append(Paragraph("📚 La stratégie", heading_style))
+    story.append(Paragraph("Pour ajouter un nombre qui se termine par <b>9</b> (9, 19, 29, 39...), "
+                           "on peut utiliser une astuce : <b>ajouter le multiple de 10 suivant puis soustraire 1</b> !", 
+                           normal_style))
+    story.append(Spacer(1, 0.3*cm))
+    
+    # Exercices d'entraînement
+    story.append(Paragraph("📝 Exercices d'entraînement", heading_style))
+    
+    # Générer 20 exercices variés
+    exercices = []
+    types_exercices = [
+        (9, "+10 -1"),
+        (19, "+20 -1"),
+        (29, "+30 -1"),
+        (39, "+40 -1")
+    ]
+    
+    for i in range(20):
+        nombre_a_ajouter, methode = random.choice(types_exercices)
+        nombre_base = random.randint(10, 200)
+        resultat = nombre_base + nombre_a_ajouter
+        
+        exercices.append([
+            f"{i+1}. {nombre_base} + {nombre_a_ajouter} = _____",
+            f"Indice : {methode}",
+            f"Réponse : {resultat}"
+        ])
+    
+    # Tableau des exercices
+    data = [["Exercice", "Indice", "Réponse"]]
+    for ex in exercices:
+        data.append(ex)
+    
+    table = Table(data, colWidths=[8*cm, 4*cm, 3*cm])
+    table.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#1e40af')),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
+        ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
+        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+        ('FONTSIZE', (0, 0), (-1, 0), 12),
+        ('BOTTOMPADDING', (0, 0), (-1, 0), 12),
+        ('BACKGROUND', (0, 1), (-1, -1), colors.beige),
+        ('GRID', (0, 0), (-1, -1), 1, colors.black),
+        ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#f8fafc')]),
+    ]))
+    
+    story.append(table)
+    story.append(Spacer(1, 0.5*cm))
+    
+    # Note
+    story.append(Paragraph("<i>Note : Les réponses sont fournies pour vérification. "
+                          "Essaie de résoudre les exercices avant de regarder les réponses !</i>", 
+                          ParagraphStyle('Note', parent=normal_style, fontSize=10, 
+                                        textColor=colors.grey, fontName='Helvetica-Oblique')))
+    
+    # Construire le PDF
+    doc.build(story)
+    buffer.seek(0)
+    return buffer
+
+def generer_pdf_entrainement_cm8():
+    """Génère un PDF d'entraînement professionnel pour CM 8"""
+    if not REPORTLAB_AVAILABLE:
+        return None
+    
+    buffer = BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=A4,
+                            rightMargin=2*cm, leftMargin=2*cm,
+                            topMargin=2*cm, bottomMargin=2*cm)
+    
+    # Styles
+    styles = getSampleStyleSheet()
+    title_style = ParagraphStyle(
+        'CustomTitle',
+        parent=styles['Heading1'],
+        fontSize=24,
+        textColor=colors.HexColor('#1e3a8a'),
+        spaceAfter=30,
+        alignment=1
+    )
+    heading_style = ParagraphStyle(
+        'CustomHeading',
+        parent=styles['Heading2'],
+        fontSize=16,
+        textColor=colors.HexColor('#1e40af'),
+        spaceAfter=12,
+        spaceBefore=20
+    )
+    normal_style = styles['Normal']
+    normal_style.fontSize = 12
+    normal_style.leading = 16
+    
+    # Contenu
+    story = []
+    
+    # En-tête
+    story.append(Paragraph("CM 8 : Ajouter 8, 18, 28 ou 38", title_style))
+    story.append(Paragraph("Stratégie de calcul mental : ajouter 10/20/30/40 puis soustraire 2", 
+                           ParagraphStyle('Subtitle', parent=normal_style, fontSize=14, 
+                                        textColor=colors.HexColor('#1e40af'), alignment=1)))
+    story.append(Spacer(1, 0.5*cm))
+    
+    # Section stratégie
+    story.append(Paragraph("📚 La stratégie", heading_style))
+    story.append(Paragraph("Pour ajouter un nombre qui se termine par <b>8</b> (8, 18, 28, 38...), "
+                           "on peut utiliser une astuce : <b>ajouter le multiple de 10 suivant puis soustraire 2</b> !", 
+                           normal_style))
+    story.append(Spacer(1, 0.3*cm))
+    
+    # Exercices d'entraînement
+    story.append(Paragraph("📝 Exercices d'entraînement", heading_style))
+    
+    # Générer 20 exercices variés
+    exercices = []
+    types_exercices = [
+        (8, "+10 -2"),
+        (18, "+20 -2"),
+        (28, "+30 -2"),
+        (38, "+40 -2")
+    ]
+    
+    for i in range(20):
+        nombre_a_ajouter, methode = random.choice(types_exercices)
+        nombre_base = random.randint(10, 200)
+        resultat = nombre_base + nombre_a_ajouter
+        
+        exercices.append([
+            f"{i+1}. {nombre_base} + {nombre_a_ajouter} = _____",
+            f"Indice : {methode}",
+            f"Réponse : {resultat}"
+        ])
+    
+    # Tableau des exercices
+    data = [["Exercice", "Indice", "Réponse"]]
+    for ex in exercices:
+        data.append(ex)
+    
+    table = Table(data, colWidths=[8*cm, 4*cm, 3*cm])
+    table.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#1e40af')),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
+        ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
+        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+        ('FONTSIZE', (0, 0), (-1, 0), 12),
+        ('BOTTOMPADDING', (0, 0), (-1, 0), 12),
+        ('BACKGROUND', (0, 1), (-1, -1), colors.beige),
+        ('GRID', (0, 0), (-1, -1), 1, colors.black),
+        ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#f8fafc')]),
+    ]))
+    
+    story.append(table)
+    story.append(Spacer(1, 0.5*cm))
+    
+    # Note
+    story.append(Paragraph("<i>Note : Les réponses sont fournies pour vérification. "
+                          "Essaie de résoudre les exercices avant de regarder les réponses !</i>", 
+                          ParagraphStyle('Note', parent=normal_style, fontSize=10, 
+                                        textColor=colors.grey, fontName='Helvetica-Oblique')))
+    
+    # Construire le PDF
+    doc.build(story)
+    buffer.seek(0)
+    return buffer
+
+@app.route('/api/pdf-entrainement/<lecon_id>')
+def telecharger_pdf_entrainement(lecon_id):
+    """Route pour télécharger le PDF d'entraînement"""
+    if lecon_id == 'lecon_cm7':
+        pdf_buffer = generer_pdf_entrainement_cm7()
+        filename = 'entrainement_cm7.pdf'
+    elif lecon_id == 'lecon_cm8':
+        pdf_buffer = generer_pdf_entrainement_cm8()
+        filename = 'entrainement_cm8.pdf'
+    else:
+        return jsonify({'error': 'Leçon non trouvée'}), 404
+    
+    if pdf_buffer is None:
+        return jsonify({'error': 'Génération de PDF non disponible'}), 500
+    
+    response = make_response(pdf_buffer.getvalue())
+    response.headers['Content-Type'] = 'application/pdf'
+    response.headers['Content-Disposition'] = f'attachment; filename={filename}'
+    return response
 
 def generer_contenu_lecon_formes_phrases():
     """Génère le contenu HTML pour la leçon sur les formes des phrases"""
