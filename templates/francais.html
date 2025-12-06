@@ -461,12 +461,18 @@
                         <div class="categorie-selector">
                             <label>Choisis une catégorie :</label>
                             <select id="categorieDictee" class="select-categorie" onchange="changerCategorieDictee()">
-                                <option value="mots">Mots liés au thème</option>
-                                <option value="famille">Mots de la même famille</option>
-                                <option value="verbes">Verbes liés au thème</option>
-                                <option value="autres">Autres mots magiques</option>
-                                <option value="synonymes">Mots de même sens</option>
-                                <option value="contraires">Mots de sens contraire</option>
+                                <option value="mots">Mots magiques</option>
+                                <option value="famille">Famille de mots</option>
+                                <option value="verbes">Verbes</option>
+                                <option value="autres">Autres</option>
+                                <option value="synonymes">Synonymes</option>
+                                <option value="contraires">Contraires</option>
+                                <option value="feter">Fêter - Célébrations</option>
+                                <option value="feter_famille">Fêter - Mots de la même famille</option>
+                                <option value="feter_verbes">Fêter - Verbes</option>
+                                <option value="feter_adjectifs">Fêter - Adjectifs</option>
+                                <option value="feter_objets">Fêter - Objets et décorations</option>
+                                <option value="feter_synonymes">Fêter - Synonymes</option>
                             </select>
                         </div>
 
@@ -1682,6 +1688,65 @@ let dicteeMagiqueData = {
         { mot: "vrai", indice: "Qui existe vraiment" },
         { mot: "réel", indice: "Qui existe en réalité" },
         { mot: "naturel", indice: "Qui vient de la nature" }
+    ],
+    feter: [
+        { mot: "<strong>Noël</strong>", indice: "La fête du 25 décembre avec le Père Noël" },
+        { mot: "fête nationale : 14 juillet", indice: "La fête nationale française" },
+        { mot: "un anniversaire", indice: "Le jour où on fête sa naissance" },
+        { mot: "fête des mères, fête des pères", indice: "Les fêtes pour honorer les parents" },
+        { mot: "Pâques", indice: "La fête religieuse avec les œufs de Pâques" },
+        { mot: "La fête des voisins", indice: "La fête pour rencontrer ses voisins" },
+        { mot: "Halloween", indice: "La fête où on se déguise et on demande des bonbons" },
+        { mot: "Carnaval", indice: "La fête avec des déguisements et des défilés" },
+        { mot: "Le réveillon", indice: "La soirée du 31 décembre ou du 24 décembre" },
+        { mot: "Le nouvel an", indice: "Le premier jour de l'année" }
+    ],
+    feter_famille: [
+        { mot: "fête", indice: "Une célébration, une réunion joyeuse" },
+        { mot: "fêtard, fêtarde (familier)", indice: "Une personne qui aime faire la fête" },
+        { mot: "festivités", indice: "Les célébrations et réjouissances" },
+        { mot: "festival", indice: "Un grand événement avec des spectacles" },
+        { mot: "festoyer", indice: "Faire un grand repas de fête" },
+        { mot: "<strong>festin</strong>", indice: "Un grand repas de fête" },
+        { mot: "festif", indice: "Qui concerne la fête" },
+        { mot: "festive", indice: "Qui concerne la fête (féminin)" }
+    ],
+    feter_verbes: [
+        { mot: "sauter", indice: "Faire des bonds de joie" },
+        { mot: "danser", indice: "Bouger en rythme sur de la musique" },
+        { mot: "embrasser", indice: "Donner un baiser ou un câlin" },
+        { mot: "fêter", indice: "Célébrer une occasion spéciale" },
+        { mot: "célébrer", indice: "Fêter, honorer une occasion" }
+    ],
+    feter_adjectifs: [
+        { mot: "<strong>brillant</strong>", indice: "Qui brille, qui étincelle" },
+        { mot: "étincelant", indice: "Qui produit des étincelles" },
+        { mot: "scintillant", indice: "Qui brille par petites lueurs" }
+    ],
+    feter_objets: [
+        { mot: "<strong>des cadeaux</strong>", indice: "Les présents qu'on offre" },
+        { mot: "des gâteaux", indice: "Les desserts sucrés de la fête" },
+        { mot: "<strong>des confettis</strong>", indice: "Les petits morceaux de papier colorés qu'on lance" },
+        { mot: "un déguisement", indice: "Les vêtements pour se transformer" },
+        { mot: "les lumières", indice: "Les ampoules qui éclairent" },
+        { mot: "des bonbons", indice: "Les sucreries" },
+        { mot: "un sapin", indice: "L'arbre de Noël" },
+        { mot: "une photographie", indice: "Une photo pour souvenir" },
+        { mot: "un feu d'artifice, des pétards", indice: "Les explosions colorées dans le ciel" },
+        { mot: "des ballons", indice: "Les objets gonflables colorés" },
+        { mot: "du ruban, du papier cadeau", indice: "La bande de tissu et le papier pour décorer et emballer" },
+        { mot: "<strong>des guirlandes</strong> (électriques)", indice: "Les décorations lumineuses en forme de chaîne" },
+        { mot: "des boules, <strong>des étoiles</strong>", indice: "Les décorations du sapin" },
+        { mot: "<strong>une hotte, un traîneau</strong>", indice: "Les objets du Père Noël" },
+        { mot: "un lutin", indice: "Le petit être magique qui aide le Père Noël" },
+        { mot: "un renne", indice: "L'animal qui tire le traîneau" },
+        { mot: "<strong>le houx, le gui</strong>", indice: "Les plantes décoratives de Noël" },
+        { mot: "des bougies, <strong>des paillettes</strong>", indice: "Les bougies qui éclairent et les petites particules brillantes" }
+    ],
+    feter_synonymes: [
+        { mot: "célébrer", indice: "Fêter, honorer une occasion" },
+        { mot: "commémorer", indice: "Se souvenir et fêter un événement important" },
+        { mot: "festoyer", indice: "Faire un grand repas de fête" }
     ]
 };
 
@@ -1825,10 +1890,29 @@ function changerCategorieDictee() {
 }
 
 function nouvelleQuestionDictee() {
+    // Toujours lire la catégorie depuis le select pour être sûr
+    const selectElement = document.getElementById('categorieDictee');
+    if (selectElement && selectElement.value) {
+        dicteeCategorieCourante = selectElement.value;
+    } else if (!dicteeCategorieCourante) {
+        dicteeCategorieCourante = 'mots';
+    }
+    
     const categorie = dicteeMagiqueData[dicteeCategorieCourante];
     if (!categorie || categorie.length === 0) {
-        document.getElementById('questionDictee').textContent = 'Aucun mot disponible';
-        document.getElementById('indiceDictee').textContent = '';
+        const questionElement = document.getElementById('questionDictee');
+        const motElement = document.getElementById('motAvecGras');
+        const indiceElement = document.getElementById('indiceDictee');
+        
+        if (questionElement) {
+            questionElement.textContent = 'Aucun mot disponible';
+        }
+        if (motElement) {
+            motElement.textContent = '';
+        }
+        if (indiceElement) {
+            indiceElement.textContent = '';
+        }
         return;
     }
     
@@ -1836,11 +1920,37 @@ function nouvelleQuestionDictee() {
     const index = Math.floor(Math.random() * categorie.length);
     dicteeMotCourant = categorie[index];
     
-    document.getElementById('questionDictee').textContent = `Écris le mot :`;
-    document.getElementById('indiceDictee').textContent = `Indice : ${dicteeMotCourant.indice}`;
-    document.getElementById('reponseDictee').value = '';
-    document.getElementById('feedbackDictee').style.display = 'none';
-    document.getElementById('celebrationDictee').style.display = 'none';
+    const questionElement = document.getElementById('questionDictee');
+    const motElement = document.getElementById('motAvecGras');
+    const indiceElement = document.getElementById('indiceDictee');
+    const reponseElement = document.getElementById('reponseDictee');
+    
+    if (questionElement) {
+        questionElement.textContent = `Écris le mot :`;
+    }
+    
+    // Afficher le mot avec mise en forme si nécessaire (mots en gras)
+    if (motElement && dicteeMotCourant) {
+        motElement.innerHTML = dicteeMotCourant.mot;
+    }
+    
+    if (indiceElement && dicteeMotCourant) {
+        indiceElement.innerHTML = `Indice : ${dicteeMotCourant.indice}`;
+    }
+    
+    if (reponseElement) {
+        reponseElement.value = '';
+    }
+    
+    const feedbackElement = document.getElementById('feedbackDictee');
+    const celebrationElement = document.getElementById('celebrationDictee');
+    
+    if (feedbackElement) {
+        feedbackElement.style.display = 'none';
+    }
+    if (celebrationElement) {
+        celebrationElement.style.display = 'none';
+    }
     
     // Messages d'encouragement d'Aram
     const messages = [
