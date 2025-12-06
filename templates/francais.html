@@ -1746,6 +1746,20 @@ function commencerDicteeFeter() {
     const categorieSelect = document.getElementById('categorieDictee');
     if (categorieSelect) {
         categorieSelect.value = 'feter';
+        // Forcer la mise à jour de la variable globale
+        dicteeCategorieCourante = 'feter';
+        // Déclencher l'événement change pour s'assurer que tout est synchronisé
+        categorieSelect.dispatchEvent(new Event('change'));
+    } else {
+        // Si le select n'existe pas encore, réessayer après un délai
+        setTimeout(() => {
+            const select = document.getElementById('categorieDictee');
+            if (select) {
+                select.value = 'feter';
+                dicteeCategorieCourante = 'feter';
+                select.dispatchEvent(new Event('change'));
+            }
+        }, 200);
     }
     
     const reponseDictee = document.getElementById('reponseDictee');
@@ -1765,10 +1779,18 @@ function commencerDicteeFeter() {
     
     // Attendre un peu pour s'assurer que tous les éléments sont prêts
     setTimeout(() => {
+        // S'assurer que la catégorie est bien définie
+        if (!dicteeCategorieCourante || dicteeCategorieCourante !== 'feter') {
+            dicteeCategorieCourante = 'feter';
+            const select = document.getElementById('categorieDictee');
+            if (select) {
+                select.value = 'feter';
+            }
+        }
         if (typeof nouvelleQuestionDictee === 'function') {
             nouvelleQuestionDictee();
         }
-    }, 100);
+    }, 150);
     
     // Scroll vers la section
     if (dicteeSection) {

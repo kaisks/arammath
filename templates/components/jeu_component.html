@@ -2366,18 +2366,24 @@ function changerCategorieDictee() {
 }
 
 function nouvelleQuestionDictee() {
-    // S'assurer que la catégorie courante est bien définie
-    if (!dicteeCategorieCourante) {
-        const selectElement = document.getElementById('categorieDictee');
-        if (selectElement) {
-            dicteeCategorieCourante = selectElement.value || 'mots';
-        } else {
-            dicteeCategorieCourante = 'mots';
-        }
+    // Toujours lire la catégorie depuis le select pour être sûr
+    const selectElement = document.getElementById('categorieDictee');
+    if (selectElement && selectElement.value) {
+        dicteeCategorieCourante = selectElement.value;
+    } else if (!dicteeCategorieCourante) {
+        dicteeCategorieCourante = 'mots';
+    }
+    
+    // Debug: vérifier que la catégorie existe dans les données
+    if (!dicteeMagiqueData.hasOwnProperty(dicteeCategorieCourante)) {
+        console.error('Catégorie non trouvée:', dicteeCategorieCourante);
+        console.log('Catégories disponibles:', Object.keys(dicteeMagiqueData));
+        dicteeCategorieCourante = 'mots'; // Fallback vers 'mots'
     }
     
     const categorie = dicteeMagiqueData[dicteeCategorieCourante];
     if (!categorie || categorie.length === 0) {
+        console.error('Catégorie vide ou non trouvée:', dicteeCategorieCourante, categorie);
         const questionElement = document.getElementById('questionDictee');
         const motElement = document.getElementById('motAvecGras');
         const indiceElement = document.getElementById('indiceDictee');
