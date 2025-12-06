@@ -2304,7 +2304,7 @@ const dicteeMagiqueData = {
     ],
     feter_objets: [
         { mot: "<strong>des cadeaux</strong>", indice: "Les présents qu'on offre" },
-        { mot: "<strong>des gâteaux</strong>", indice: "Les desserts sucrés de la fête" },
+        { mot: "des gâteaux", indice: "Les desserts sucrés de la fête" },
         { mot: "<strong>des confettis</strong>", indice: "Les petits morceaux de papier colorés qu'on lance" },
         { mot: "un déguisement", indice: "Les vêtements pour se transformer" },
         { mot: "les lumières", indice: "Les ampoules qui éclairent" },
@@ -2313,15 +2313,14 @@ const dicteeMagiqueData = {
         { mot: "une photographie", indice: "Une photo pour souvenir" },
         { mot: "un feu d'artifice, des pétards", indice: "Les explosions colorées dans le ciel" },
         { mot: "des ballons", indice: "Les objets gonflables colorés" },
-        { mot: "du ruban", indice: "La bande de tissu pour décorer" },
-        { mot: "du papier cadeau", indice: "Le papier pour emballer les cadeaux" },
+        { mot: "du ruban, du papier cadeau", indice: "La bande de tissu et le papier pour décorer et emballer" },
         { mot: "<strong>des guirlandes</strong> (électriques)", indice: "Les décorations lumineuses en forme de chaîne" },
-        { mot: "<strong>des boules, des étoiles</strong>", indice: "Les décorations du sapin" },
+        { mot: "des boules, <strong>des étoiles</strong>", indice: "Les décorations du sapin" },
         { mot: "<strong>une hotte, un traîneau</strong>", indice: "Les objets du Père Noël" },
         { mot: "un lutin", indice: "Le petit être magique qui aide le Père Noël" },
         { mot: "un renne", indice: "L'animal qui tire le traîneau" },
         { mot: "<strong>le houx, le gui</strong>", indice: "Les plantes décoratives de Noël" },
-        { mot: "<strong>des bougies, des paillettes</strong>", indice: "Les bougies qui éclairent et les petites particules brillantes" }
+        { mot: "des bougies, <strong>des paillettes</strong>", indice: "Les bougies qui éclairent et les petites particules brillantes" }
     ],
     feter_synonymes: [
         { mot: "célébrer", indice: "Fêter, honorer une occasion" },
@@ -3749,8 +3748,6 @@ function demanderSensMotDictee() {
 
 .result-stats {
     font-size: 1.2rem;
-}
-    gap: 10px;
 }
 
 .aram-message-chrono-poeme {
