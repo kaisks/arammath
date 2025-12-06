@@ -1713,24 +1713,70 @@ function commencerDicteeFeter() {
     dicteeTotalMots = 0;
     dicteeCategorieCourante = 'feter';
     
-    document.getElementById('dicteeMagiqueSection').style.display = 'block';
-    document.getElementById('dicteeTitle').textContent = '🎉 Dictée à Thème - Fêter';
-    document.getElementById('dicteeSubtitle').textContent = 'Aram dit : "Apprends à écrire les mots des fêtes et célébrations !" 🎊';
-    document.getElementById('scoreDictee').textContent = '0';
-    document.getElementById('motsReussis').textContent = '0';
-    document.getElementById('totalMots').textContent = '0';
-    document.getElementById('categorieDictee').value = 'feter';
-    document.getElementById('reponseDictee').value = '';
-    document.getElementById('feedbackDictee').style.display = 'none';
-    document.getElementById('celebrationDictee').style.display = 'none';
+    const dicteeSection = document.getElementById('dicteeMagiqueSection');
+    if (dicteeSection) {
+        dicteeSection.style.display = 'block';
+    }
     
-    nouvelleQuestionDictee();
+    const dicteeTitle = document.getElementById('dicteeTitle');
+    if (dicteeTitle) {
+        dicteeTitle.textContent = '🎉 Dictée à Thème - Fêter';
+    }
+    
+    const dicteeSubtitle = document.getElementById('dicteeSubtitle');
+    if (dicteeSubtitle) {
+        dicteeSubtitle.textContent = 'Aram dit : "Apprends à écrire les mots des fêtes et célébrations !" 🎊';
+    }
+    
+    const scoreDictee = document.getElementById('scoreDictee');
+    if (scoreDictee) {
+        scoreDictee.textContent = '0';
+    }
+    
+    const motsReussis = document.getElementById('motsReussis');
+    if (motsReussis) {
+        motsReussis.textContent = '0';
+    }
+    
+    const totalMots = document.getElementById('totalMots');
+    if (totalMots) {
+        totalMots.textContent = '0';
+    }
+    
+    const categorieSelect = document.getElementById('categorieDictee');
+    if (categorieSelect) {
+        categorieSelect.value = 'feter';
+    }
+    
+    const reponseDictee = document.getElementById('reponseDictee');
+    if (reponseDictee) {
+        reponseDictee.value = '';
+    }
+    
+    const feedbackDictee = document.getElementById('feedbackDictee');
+    if (feedbackDictee) {
+        feedbackDictee.style.display = 'none';
+    }
+    
+    const celebrationDictee = document.getElementById('celebrationDictee');
+    if (celebrationDictee) {
+        celebrationDictee.style.display = 'none';
+    }
+    
+    // Attendre un peu pour s'assurer que tous les éléments sont prêts
+    setTimeout(() => {
+        if (typeof nouvelleQuestionDictee === 'function') {
+            nouvelleQuestionDictee();
+        }
+    }, 100);
     
     // Scroll vers la section
-    document.getElementById('dicteeMagiqueSection').scrollIntoView({ 
-        behavior: 'smooth', 
-        block: 'start' 
-    });
+    if (dicteeSection) {
+        dicteeSection.scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'start' 
+        });
+    }
     
     // Scroll vers la section
     document.getElementById('dicteeMagiqueSection').scrollIntoView({ 
