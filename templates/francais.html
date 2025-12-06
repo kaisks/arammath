@@ -1854,7 +1854,7 @@ function commencerDicteeFeter() {
             }
         }
         if (typeof nouvelleQuestionDictee === 'function') {
-            nouvelleQuestionDictee();
+    nouvelleQuestionDictee();
         }
     }, 150);
     
@@ -1972,7 +1972,9 @@ function nouvelleQuestionDictee() {
 
 function verifierDictee() {
     const reponse = document.getElementById('reponseDictee').value.trim().toLowerCase();
-    const motCorrect = dicteeMotCourant.mot.toLowerCase();
+    // Extraire le texte sans les balises HTML pour la comparaison
+    const motCorrectBrut = dicteeMotCourant.mot.replace(/<[^>]*>/g, '').toLowerCase();
+    const motCorrect = motCorrectBrut;
     
     if (!reponse) {
         alert('Écris un mot avant de vérifier !');
@@ -2016,10 +2018,13 @@ function verifierDictee() {
     } else {
         // Mauvaise réponse
         document.getElementById('feedbackDictee').style.display = 'block';
-        document.getElementById('feedbackIcon').className = 'fas fa-times-circle';
-        document.getElementById('feedbackIcon').style.color = '#e74c3c';
-        document.getElementById('feedbackText').innerHTML = `
-            Pas tout à fait. Le mot correct est : <strong>${dicteeMotCourant.mot}</strong>
+        // Afficher le mot avec les balises HTML si présentes
+        const motAffiche = dicteeMotCourant.mot.includes('<strong>') ? dicteeMotCourant.mot : `<strong>${dicteeMotCourant.mot}</strong>`;
+        document.getElementById('feedbackDictee').innerHTML = `
+            <div class="feedback-content">
+                <i class="fas fa-times-circle" style="color: #e74c3c;"></i>
+                <p>Aram dit : "Pas tout à fait ! Le mot était : ${motAffiche}. Réessaie ! 💪"</p>
+            </div>
         `;
         document.getElementById('celebrationDictee').style.display = 'none';
         
