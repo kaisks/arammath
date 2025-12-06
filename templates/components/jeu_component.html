@@ -2336,7 +2336,16 @@ let dicteeMotCourant = null;
 let dicteeCategorieCourante = 'mots';
 
 document.addEventListener('DOMContentLoaded', function() {
-    nouvelleQuestionDictee();
+    // Initialiser la catégorie courante depuis le select
+    const selectCategorie = document.getElementById('categorieDictee');
+    if (selectCategorie) {
+        dicteeCategorieCourante = selectCategorie.value || 'mots';
+    }
+    
+    // Attendre un peu pour s'assurer que tous les éléments sont chargés
+    setTimeout(function() {
+        nouvelleQuestionDictee();
+    }, 100);
     
     const reponseInput = document.getElementById('reponseDictee');
     if (reponseInput) {
@@ -2349,32 +2358,76 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function changerCategorieDictee() {
-    dicteeCategorieCourante = document.getElementById('categorieDictee').value;
+    const selectCategorie = document.getElementById('categorieDictee');
+    if (selectCategorie) {
+        dicteeCategorieCourante = selectCategorie.value || 'mots';
+    }
     nouvelleQuestionDictee();
 }
 
 function nouvelleQuestionDictee() {
+    // S'assurer que la catégorie courante est bien définie
+    if (!dicteeCategorieCourante) {
+        const selectElement = document.getElementById('categorieDictee');
+        if (selectElement) {
+            dicteeCategorieCourante = selectElement.value || 'mots';
+        } else {
+            dicteeCategorieCourante = 'mots';
+        }
+    }
+    
     const categorie = dicteeMagiqueData[dicteeCategorieCourante];
     if (!categorie || categorie.length === 0) {
-        document.getElementById('questionDictee').textContent = 'Aucun mot disponible';
-        document.getElementById('indiceDictee').textContent = '';
+        const questionElement = document.getElementById('questionDictee');
+        const motElement = document.getElementById('motAvecGras');
+        const indiceElement = document.getElementById('indiceDictee');
+        
+        if (questionElement) {
+            questionElement.textContent = 'Aucun mot disponible';
+        }
+        if (motElement) {
+            motElement.textContent = '';
+        }
+        if (indiceElement) {
+            indiceElement.textContent = '';
+        }
         return;
     }
     
     const index = Math.floor(Math.random() * categorie.length);
     dicteeMotCourant = categorie[index];
     
-    document.getElementById('questionDictee').textContent = `Écris le mot :`;
-    // Afficher le mot avec mise en forme si nécessaire (mots en gras)
-    const motAvecGras = dicteeMotCourant.mot.includes('<strong>') ? dicteeMotCourant.mot : dicteeMotCourant.mot;
-    const motAvecGrasElement = document.getElementById('motAvecGras');
-    if (motAvecGrasElement) {
-        motAvecGrasElement.innerHTML = motAvecGras;
+    const questionElement = document.getElementById('questionDictee');
+    const motElement = document.getElementById('motAvecGras');
+    const indiceElement = document.getElementById('indiceDictee');
+    const reponseElement = document.getElementById('reponseDictee');
+    
+    if (questionElement) {
+        questionElement.textContent = `Écris le mot :`;
     }
-    document.getElementById('indiceDictee').innerHTML = `Indice : ${dicteeMotCourant.indice}`;
-    document.getElementById('reponseDictee').value = '';
-    document.getElementById('feedbackDictee').style.display = 'none';
-    document.getElementById('celebrationDictee').style.display = 'none';
+    
+    // Afficher le mot avec mise en forme si nécessaire (mots en gras)
+    if (motElement && dicteeMotCourant) {
+        motElement.innerHTML = dicteeMotCourant.mot;
+    }
+    
+    if (indiceElement && dicteeMotCourant) {
+        indiceElement.innerHTML = `Indice : ${dicteeMotCourant.indice}`;
+    }
+    
+    if (reponseElement) {
+        reponseElement.value = '';
+    }
+    
+    const feedbackElement = document.getElementById('feedbackDictee');
+    const celebrationElement = document.getElementById('celebrationDictee');
+    
+    if (feedbackElement) {
+        feedbackElement.style.display = 'none';
+    }
+    if (celebrationElement) {
+        celebrationElement.style.display = 'none';
+    }
     
     const messages = [
         "Tu peux y arriver ! ✨",
