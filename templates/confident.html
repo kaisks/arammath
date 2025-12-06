@@ -575,6 +575,10 @@ function ouvrirDictée(categorie) {
     setTimeout(() => {
         const selectCategorie = document.getElementById('categorieDictee');
         if (selectCategorie) {
+            // Définir la catégorie courante globalement
+            if (typeof dicteeCategorieCourante !== 'undefined') {
+                dicteeCategorieCourante = categorie;
+            }
             selectCategorie.value = categorie;
             // Déclencher le changement de catégorie
             if (typeof changerCategorieDictee === 'function') {
@@ -582,7 +586,16 @@ function ouvrirDictée(categorie) {
             } else {
                 // Si la fonction n'est pas encore disponible, déclencher l'événement
                 selectCategorie.dispatchEvent(new Event('change'));
+                // Essayer d'appeler nouvelleQuestionDictee directement
+                setTimeout(() => {
+                    if (typeof nouvelleQuestionDictee === 'function') {
+                        nouvelleQuestionDictee();
+                    }
+                }, 200);
             }
+        } else {
+            // Si le select n'est pas encore disponible, réessayer
+            setTimeout(() => ouvrirDictée(categorie), 300);
         }
     }, 500);
 }
