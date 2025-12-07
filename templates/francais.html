@@ -511,70 +511,8 @@
 
                     <div class="mots-liste">
                         <h4 id="listeMotsTitre">📚 Liste des mots du thème "Magique"</h4>
-                        <div class="mots-categories">
-                            <div class="categorie-mots">
-                                <h5>Mots liés au thème</h5>
-                                <div class="mots-tags">
-                                    <span class="mot-tag">un conte de fée</span>
-                                    <span class="mot-tag">une baguette</span>
-                                    <span class="mot-tag">le chapeau</span>
-                                    <span class="mot-tag">des cartes</span>
-                                    <span class="mot-tag">le grimoire</span>
-                                    <span class="mot-tag">la potion</span>
-                                    <span class="mot-tag">un lapin</span>
-                                    <span class="mot-tag">la colombe</span>
-                                    <span class="mot-tag">des tours de magie</span>
-                                    <span class="mot-tag">une école de magie</span>
-                                </div>
-                            </div>
-                            <div class="categorie-mots">
-                                <h5>Mots de la même famille</h5>
-                                <div class="mots-tags">
-                                    <span class="mot-tag">un magicien</span>
-                                    <span class="mot-tag">une magicienne</span>
-                                    <span class="mot-tag">un mage</span>
-                                    <span class="mot-tag">la magie</span>
-                                    <span class="mot-tag">magiquement</span>
-                                </div>
-                            </div>
-                            <div class="categorie-mots">
-                                <h5>Verbes liés au thème</h5>
-                                <div class="mots-tags">
-                                    <span class="mot-tag">disparaître</span>
-                                    <span class="mot-tag">apparaître</span>
-                                    <span class="mot-tag">imaginer</span>
-                                    <span class="mot-tag">émerveiller</span>
-                                    <span class="mot-tag">rêver</span>
-                                </div>
-                            </div>
-                            <div class="categorie-mots">
-                                <h5>Autres mots magiques</h5>
-                                <div class="mots-tags">
-                                    <span class="mot-tag">le rêve</span>
-                                    <span class="mot-tag">les paillettes</span>
-                                    <span class="mot-tag">les étoiles</span>
-                                </div>
-                            </div>
-                            <div class="categorie-mots">
-                                <h5>Mots de même sens</h5>
-                                <div class="mots-tags">
-                                    <span class="mot-tag">imaginaire</span>
-                                    <span class="mot-tag">inventé</span>
-                                    <span class="mot-tag">merveilleux</span>
-                                    <span class="mot-tag">imaginé</span>
-                                    <span class="mot-tag">extraordinaire</span>
-                                    <span class="mot-tag">fantastique</span>
-                                </div>
-                            </div>
-                            <div class="categorie-mots">
-                                <h5>Mots de sens contraire</h5>
-                                <div class="mots-tags">
-                                    <span class="mot-tag">normal</span>
-                                    <span class="mot-tag">vrai</span>
-                                    <span class="mot-tag">réel</span>
-                                    <span class="mot-tag">naturel</span>
-                                </div>
-                            </div>
+                        <div class="mots-categories" id="motsCategoriesListe">
+                            <!-- La liste sera générée dynamiquement par JavaScript -->
                         </div>
                     </div>
                 </div>
@@ -1810,6 +1748,9 @@ function commencerDicteeMagique() {
     if (listeMotsTitre) {
         listeMotsTitre.textContent = '📚 Liste des mots du thème "Magique"';
     }
+    
+    // Afficher la liste des mots du thème Magique
+    afficherListeMots('magique');
     document.getElementById('scoreDictee').textContent = '0';
     document.getElementById('motsReussis').textContent = '0';
     document.getElementById('totalMots').textContent = '0';
@@ -1842,6 +1783,9 @@ function commencerDicteeFeter() {
     if (listeMotsTitre) {
         listeMotsTitre.textContent = '📚 Liste des mots du thème "Fêter"';
     }
+    
+    // Afficher la liste des mots du thème Fêter
+    afficherListeMots('feter');
     
     const scoreDictee = document.getElementById('scoreDictee');
     if (scoreDictee) {
@@ -1925,6 +1869,109 @@ function commencerDicteeFeter() {
     setTimeout(() => {
         document.getElementById('reponseDictee').focus();
     }, 300);
+}
+
+function afficherListeMots(theme) {
+    const container = document.getElementById('motsCategoriesListe');
+    if (!container) return;
+    
+    let html = '';
+    
+    if (theme === 'feter') {
+        // Célébrations (10 premiers mots)
+        const celebrations = dicteeMagiqueData.feter.slice(0, 10);
+        html += '<div class="categorie-mots"><h5>Célébrations</h5><div class="mots-tags">';
+        celebrations.forEach(m => {
+            const motTexte = m.mot.replace(/<[^>]*>/g, '');
+            html += `<span class="mot-tag">${motTexte}</span>`;
+        });
+        html += '</div></div>';
+        
+        // Verbes (mots 11-13)
+        const verbes = dicteeMagiqueData.feter.slice(10, 13);
+        html += '<div class="categorie-mots"><h5>Verbes</h5><div class="mots-tags">';
+        verbes.forEach(m => {
+            const motTexte = m.mot.replace(/<[^>]*>/g, '');
+            html += `<span class="mot-tag">${motTexte}</span>`;
+        });
+        html += '</div></div>';
+        
+        // Adjectifs (mots 14-16)
+        const adjectifs = dicteeMagiqueData.feter.slice(13, 16);
+        html += '<div class="categorie-mots"><h5>Adjectifs</h5><div class="mots-tags">';
+        adjectifs.forEach(m => {
+            const motTexte = m.mot.replace(/<[^>]*>/g, '');
+            html += `<span class="mot-tag">${motTexte}</span>`;
+        });
+        html += '</div></div>';
+        
+        // Mots de la même famille
+        html += '<div class="categorie-mots"><h5>Mots de la même famille</h5><div class="mots-tags">';
+        if (dicteeMagiqueData.feter_famille) {
+            dicteeMagiqueData.feter_famille.forEach(m => {
+                const motTexte = m.mot.replace(/<[^>]*>/g, '');
+                html += `<span class="mot-tag">${motTexte}</span>`;
+            });
+        }
+        html += '</div></div>';
+        
+        // Mots de même sens (mots 17-18 de feter)
+        const synonymes = dicteeMagiqueData.feter.slice(16, 18);
+        html += '<div class="categorie-mots"><h5>Mots de même sens</h5><div class="mots-tags">';
+        synonymes.forEach(m => {
+            const motTexte = m.mot.replace(/<[^>]*>/g, '');
+            html += `<span class="mot-tag">${motTexte}</span>`;
+        });
+        html += '</div></div>';
+        
+        // Objets et décorations (reste de feter)
+        const objets = dicteeMagiqueData.feter.slice(18);
+        html += '<div class="categorie-mots"><h5>Objets et décorations</h5><div class="mots-tags">';
+        objets.forEach(m => {
+            const motTexte = m.mot.replace(/<[^>]*>/g, '');
+            html += `<span class="mot-tag">${motTexte}</span>`;
+        });
+        html += '</div></div>';
+    } else {
+        // Thème Magique - liste originale
+        html += '<div class="categorie-mots"><h5>Mots liés au thème</h5><div class="mots-tags">';
+        ['un conte de fée', 'une baguette', 'le chapeau', 'des cartes', 'le grimoire', 'la potion', 'un lapin', 'la colombe', 'des tours de magie', 'une école de magie'].forEach(mot => {
+            html += `<span class="mot-tag">${mot}</span>`;
+        });
+        html += '</div></div>';
+        
+        html += '<div class="categorie-mots"><h5>Mots de la même famille</h5><div class="mots-tags">';
+        ['un magicien', 'une magicienne', 'un mage', 'la magie', 'magiquement'].forEach(mot => {
+            html += `<span class="mot-tag">${mot}</span>`;
+        });
+        html += '</div></div>';
+        
+        html += '<div class="categorie-mots"><h5>Verbes liés au thème</h5><div class="mots-tags">';
+        ['disparaître', 'apparaître', 'imaginer', 'émerveiller', 'rêver'].forEach(mot => {
+            html += `<span class="mot-tag">${mot}</span>`;
+        });
+        html += '</div></div>';
+        
+        html += '<div class="categorie-mots"><h5>Autres mots magiques</h5><div class="mots-tags">';
+        ['le rêve', 'les paillettes', 'les étoiles'].forEach(mot => {
+            html += `<span class="mot-tag">${mot}</span>`;
+        });
+        html += '</div></div>';
+        
+        html += '<div class="categorie-mots"><h5>Mots de même sens</h5><div class="mots-tags">';
+        ['imaginaire', 'inventé', 'merveilleux', 'imaginé', 'extraordinaire', 'fantastique'].forEach(mot => {
+            html += `<span class="mot-tag">${mot}</span>`;
+        });
+        html += '</div></div>';
+        
+        html += '<div class="categorie-mots"><h5>Mots de sens contraire</h5><div class="mots-tags">';
+        ['normal', 'vrai', 'réel', 'naturel'].forEach(mot => {
+            html += `<span class="mot-tag">${mot}</span>`;
+        });
+        html += '</div></div>';
+    }
+    
+    container.innerHTML = html;
 }
 
 function fermerDicteeMagique() {
