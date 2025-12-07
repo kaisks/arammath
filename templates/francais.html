@@ -1891,34 +1891,34 @@ function afficherListeMots(theme) {
     let html = '';
     
     if (theme === 'feter') {
-        // Célébrations (10 premiers mots)
-        const celebrations = dicteeMagiqueData.feter.slice(0, 10);
+        // Célébrations (10 premiers mots : indices 0-9)
         html += '<div class="categorie-mots"><h5>Célébrations</h5><div class="mots-tags">';
-        celebrations.forEach(m => {
+        for (let i = 0; i < 10 && i < dicteeMagiqueData.feter.length; i++) {
+            const m = dicteeMagiqueData.feter[i];
             const motTexte = m.mot.replace(/<[^>]*>/g, '');
             html += `<span class="mot-tag">${motTexte}</span>`;
-        });
+        }
         html += '</div></div>';
         
-        // Verbes (mots 11-13)
-        const verbes = dicteeMagiqueData.feter.slice(10, 13);
+        // Verbes (indices 10-12)
         html += '<div class="categorie-mots"><h5>Verbes</h5><div class="mots-tags">';
-        verbes.forEach(m => {
+        for (let i = 10; i < 13 && i < dicteeMagiqueData.feter.length; i++) {
+            const m = dicteeMagiqueData.feter[i];
             const motTexte = m.mot.replace(/<[^>]*>/g, '');
             html += `<span class="mot-tag">${motTexte}</span>`;
-        });
+        }
         html += '</div></div>';
         
-        // Adjectifs (mots 14-16)
-        const adjectifs = dicteeMagiqueData.feter.slice(13, 16);
+        // Adjectifs (indices 13-15)
         html += '<div class="categorie-mots"><h5>Adjectifs</h5><div class="mots-tags">';
-        adjectifs.forEach(m => {
+        for (let i = 13; i < 16 && i < dicteeMagiqueData.feter.length; i++) {
+            const m = dicteeMagiqueData.feter[i];
             const motTexte = m.mot.replace(/<[^>]*>/g, '');
             html += `<span class="mot-tag">${motTexte}</span>`;
-        });
+        }
         html += '</div></div>';
         
-        // Mots de la même famille
+        // Mots de la même famille (depuis feter_famille)
         html += '<div class="categorie-mots"><h5>Mots de la même famille</h5><div class="mots-tags">';
         if (dicteeMagiqueData.feter_famille) {
             dicteeMagiqueData.feter_famille.forEach(m => {
@@ -1928,22 +1928,24 @@ function afficherListeMots(theme) {
         }
         html += '</div></div>';
         
-        // Mots de même sens (mots 17-18 de feter)
-        const synonymes = dicteeMagiqueData.feter.slice(16, 18);
+        // Mots de même sens (depuis feter_synonymes)
         html += '<div class="categorie-mots"><h5>Mots de même sens</h5><div class="mots-tags">';
-        synonymes.forEach(m => {
-            const motTexte = m.mot.replace(/<[^>]*>/g, '');
-            html += `<span class="mot-tag">${motTexte}</span>`;
-        });
+        if (dicteeMagiqueData.feter_synonymes) {
+            dicteeMagiqueData.feter_synonymes.forEach(m => {
+                const motTexte = m.mot.replace(/<[^>]*>/g, '');
+                html += `<span class="mot-tag">${motTexte}</span>`;
+            });
+        }
         html += '</div></div>';
         
-        // Objets et décorations (reste de feter)
-        const objets = dicteeMagiqueData.feter.slice(18);
+        // Objets et décorations (depuis feter_objets)
         html += '<div class="categorie-mots"><h5>Objets et décorations</h5><div class="mots-tags">';
-        objets.forEach(m => {
-            const motTexte = m.mot.replace(/<[^>]*>/g, '');
-            html += `<span class="mot-tag">${motTexte}</span>`;
-        });
+        if (dicteeMagiqueData.feter_objets) {
+            dicteeMagiqueData.feter_objets.forEach(m => {
+                const motTexte = m.mot.replace(/<[^>]*>/g, '');
+                html += `<span class="mot-tag">${motTexte}</span>`;
+            });
+        }
         html += '</div></div>';
     } else {
         // Thème Magique - liste originale
