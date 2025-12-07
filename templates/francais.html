@@ -510,7 +510,7 @@
                     </div>
 
                     <div class="mots-liste">
-                        <h4>📚 Liste des mots du thème "Magique"</h4>
+                        <h4 id="listeMotsTitre">📚 Liste des mots du thème "Magique"</h4>
                         <div class="mots-categories">
                             <div class="categorie-mots">
                                 <h5>Mots liés au thème</h5>
@@ -1806,6 +1806,10 @@ function commencerDicteeMagique() {
     document.getElementById('dicteeMagiqueSection').style.display = 'block';
     document.getElementById('dicteeTitle').textContent = '✨ Dictée à Thème - Magique';
     document.getElementById('dicteeSubtitle').textContent = 'Aram dit : "Apprends à écrire les mots de la magie !" 🪄';
+    const listeMotsTitre = document.getElementById('listeMotsTitre');
+    if (listeMotsTitre) {
+        listeMotsTitre.textContent = '📚 Liste des mots du thème "Magique"';
+    }
     document.getElementById('scoreDictee').textContent = '0';
     document.getElementById('motsReussis').textContent = '0';
     document.getElementById('totalMots').textContent = '0';
@@ -1832,6 +1836,11 @@ function commencerDicteeFeter() {
     const dicteeSubtitle = document.getElementById('dicteeSubtitle');
     if (dicteeSubtitle) {
         dicteeSubtitle.textContent = 'Aram dit : "Apprends à écrire les mots des fêtes et célébrations !" 🎊';
+    }
+    
+    const listeMotsTitre = document.getElementById('listeMotsTitre');
+    if (listeMotsTitre) {
+        listeMotsTitre.textContent = '📚 Liste des mots du thème "Fêter"';
     }
     
     const scoreDictee = document.getElementById('scoreDictee');
