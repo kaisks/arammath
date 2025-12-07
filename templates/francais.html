@@ -515,6 +515,13 @@
                             <!-- La liste sera générée dynamiquement par JavaScript -->
                         </div>
                     </div>
+
+                    <div class="phrases-liste" style="margin-top: 30px; padding: 20px; background: white; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                        <h4 id="phrasesTitre">📝 Phrases avec les mots de la dictée</h4>
+                        <div class="phrases-exemples" id="phrasesExemples">
+                            <!-- Les phrases seront générées dynamiquement par JavaScript -->
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1751,6 +1758,9 @@ function commencerDicteeMagique() {
     
     // Afficher la liste des mots du thème Magique
     afficherListeMots('magique');
+    
+    // Afficher les phrases d'exemple
+    afficherPhrasesExemples('magique');
     document.getElementById('scoreDictee').textContent = '0';
     document.getElementById('motsReussis').textContent = '0';
     document.getElementById('totalMots').textContent = '0';
@@ -1786,6 +1796,9 @@ function commencerDicteeFeter() {
     
     // Afficher la liste des mots du thème Fêter
     afficherListeMots('feter');
+    
+    // Afficher les phrases d'exemple
+    afficherPhrasesExemples('feter');
     
     const scoreDictee = document.getElementById('scoreDictee');
     if (scoreDictee) {
@@ -1970,6 +1983,70 @@ function afficherListeMots(theme) {
         });
         html += '</div></div>';
     }
+    
+    container.innerHTML = html;
+    
+    // Afficher aussi les phrases d'exemple
+    afficherPhrasesExemples(theme);
+}
+
+function afficherPhrasesExemples(theme) {
+    const container = document.getElementById('phrasesExemples');
+    const titre = document.getElementById('phrasesTitre');
+    if (!container) return;
+    
+    let html = '';
+    let phrases = [];
+    
+    if (theme === 'feter') {
+        if (titre) {
+            titre.textContent = '📝 Phrases avec les mots de la dictée - Fêter';
+        }
+        phrases = [
+            "À <strong>Noël</strong>, nous recevons de beaux <strong>cadeaux</strong> sous le sapin.",
+            "Pour mon <strong>anniversaire</strong>, j'ai reçu un gâteau avec des <strong>bougies</strong>.",
+            "Le 14 juillet, c'est la <strong>fête nationale</strong> française avec des <strong>feux d'artifice</strong>.",
+            "À <strong>Halloween</strong>, les enfants portent un <strong>déguisement</strong> et demandent des <strong>bonbons</strong>.",
+            "Pour <strong>Pâques</strong>, nous cherchons des œufs dans le jardin.",
+            "Le <strong>réveillon</strong> du <strong>nouvel an</strong> est une soirée très joyeuse.",
+            "Nous avons lancé des <strong>confettis</strong> et des <strong>paillettes</strong> pour célébrer.",
+            "Les <strong>guirlandes</strong> électriques brillent dans la nuit.",
+            "Le <strong>Père Noël</strong> arrive avec sa <strong>hotte</strong> et son <strong>traîneau</strong>.",
+            "Nous avons décoré le <strong>sapin</strong> avec des <strong>boules</strong> et des <strong>étoiles</strong>.",
+            "Le <strong>festin</strong> de <strong>Noël</strong> est toujours délicieux.",
+            "Les <strong>festivités</strong> du <strong>Carnaval</strong> sont très animées.",
+            "Nous avons dansé et sauté de joie pendant la <strong>fête</strong>.",
+            "Les <strong>ballons</strong> colorés décorent la salle de <strong>fête</strong>.",
+            "Le <strong>houx</strong> et le <strong>gui</strong> sont des plantes de <strong>Noël</strong>."
+        ];
+    } else {
+        if (titre) {
+            titre.textContent = '📝 Phrases avec les mots de la dictée - Magique';
+        }
+        phrases = [
+            "Le <strong>magicien</strong> sortit un <strong>lapin</strong> de son <strong>chapeau</strong>.",
+            "Avec sa <strong>baguette</strong> magique, elle fit <strong>disparaître</strong> la <strong>colombe</strong>.",
+            "Le <strong>mage</strong> ouvrit son <strong>grimoire</strong> et lut une formule magique.",
+            "La <strong>potion</strong> magique brilla d'une lumière <strong>étincelante</strong>.",
+            "Il fit un <strong>tour de magie</strong> avec des <strong>cartes</strong>.",
+            "Dans ce <strong>conte de fée</strong>, tout est <strong>merveilleux</strong> et <strong>fantastique</strong>.",
+            "L'<strong>école de magie</strong> enseigne la <strong>magie</strong> aux jeunes sorciers.",
+            "Elle <strong>imagina</strong> un monde <strong>imaginaire</strong> plein de <strong>rêves</strong>.",
+            "Les <strong>paillettes</strong> et les <strong>étoiles</strong> scintillaient dans le ciel.",
+            "C'était un moment <strong>extraordinaire</strong> et <strong>émerveillant</strong>.",
+            "Le <strong>magicien</strong> fit <strong>apparaître</strong> des fleurs de nulle part.",
+            "Cette histoire est <strong>inventée</strong> mais elle semble <strong>réelle</strong>.",
+            "La <strong>magie</strong> opère <strong>magiquement</strong> sous nos yeux ébahis.",
+            "Il <strong>rêva</strong> d'un monde où tout serait <strong>merveilleux</strong>.",
+            "Ce spectacle était vraiment <strong>fantastique</strong> et <strong>extraordinaire</strong>."
+        ];
+    }
+    
+    html = '<div style="display: grid; gap: 15px;">';
+    phrases.forEach(phrase => {
+        html += `<div style="padding: 15px; background: #f8f9fa; border-left: 4px solid #6c5ce7; border-radius: 8px; font-size: 16px; line-height: 1.6;">${phrase}</div>`;
+    });
+    html += '</div>';
     
     container.innerHTML = html;
 }
