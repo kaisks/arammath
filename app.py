@@ -1582,7 +1582,7 @@ Contexte de l'application :
     
     try:
         assistant_message = appeler_claude(messages, system_prompt)
-
+        
         # Appliquer les guard rails sur la réponse
         if GUARDRAILS_AVAILABLE:
             assistant_message = sanitize_response(assistant_message)
@@ -3261,4 +3261,13 @@ def api_lecon(numero):
 
 if __name__ == '__main__':
     port = int(os.getenv('PORT', 80))
-    app.run(debug=True, host='0.0.0.0', port=port)
+    # Ne jamais forcer debug=True en production (risque majeur: debugger exposé)
+    flask_env = (os.getenv('FLASK_ENV') or os.getenv('ENV') or '').lower()
+    debug_flag = (os.getenv('FLASK_DEBUG') or os.getenv('DEBUG') or '').strip()
+    debug = False
+    if debug_flag in ('1', 'true', 'yes', 'on'):
+        debug = True
+    elif flask_env and flask_env != 'production':
+        debug = True
+
+    app.run(debug=debug, host='0.0.0.0', port=port)

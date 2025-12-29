@@ -31,8 +31,9 @@ ENV FLASK_ENV=production
 ENV FLASK_RUN_HOST=0.0.0.0
 ENV PORT=80
 
-# Note: MONGO_URI et ANTHROPIC_API_KEY doivent être définis dans la task definition ECS
-ENV MONGO_URI=${MONGO_URI:-mongodb://localhost:27017/aram_ma}
+# Note: MONGO_URI et ANTHROPIC_API_KEY sont injectés au runtime (docker compose).
+# Garder un défaut simple (sans expansion shell) pour éviter les warnings de build.
+ENV MONGO_URI=mongodb://localhost:27017/aram_ma
 
 # Commande pour démarrer l'application
 CMD ["python", "app.py"]

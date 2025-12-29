@@ -513,15 +513,15 @@
                         <h4 id="listeMotsTitre">📚 Liste des mots du thème "Magique"</h4>
                         <div class="mots-categories" id="motsCategoriesListe">
                             <!-- La liste sera générée dynamiquement par JavaScript -->
-                        </div>
-                    </div>
+                                </div>
+                            </div>
 
                     <div class="phrases-liste" style="margin-top: 30px; padding: 20px; background: white; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
                         <h4 id="phrasesTitre">📝 Phrases avec les mots de la dictée</h4>
                         <div class="phrases-exemples" id="phrasesExemples">
                             <!-- Les phrases seront générées dynamiquement par JavaScript -->
-                        </div>
-                    </div>
+                                </div>
+                            </div>
                 </div>
             </div>
         </div>
@@ -813,12 +813,15 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
-// Permettre de valider avec Entrée
-document.getElementById('reponseFrancais').addEventListener('keypress', function(e) {
+// Permettre de valider avec Entrée (si l'input existe)
+const reponseFrancaisEl = document.getElementById('reponseFrancais');
+if (reponseFrancaisEl) {
+    reponseFrancaisEl.addEventListener('keypress', function(e) {
     if (e.key === 'Enter') {
         verifierReponseFrancais();
     }
 });
+}
 
 // Fonctions pour le jeu chrono poème
 function commencerJeuChronoPoeme() {
@@ -1867,20 +1870,24 @@ function commencerDicteeFeter() {
     // Scroll vers la section
     if (dicteeSection) {
         dicteeSection.scrollIntoView({ 
-            behavior: 'smooth', 
-            block: 'start' 
-        });
-    }
-    
-    // Scroll vers la section
-    document.getElementById('dicteeMagiqueSection').scrollIntoView({ 
         behavior: 'smooth', 
         block: 'start' 
     });
+    }
+    
+    // Scroll vers la section
+    const dicteeMagiqueSection = document.getElementById('dicteeMagiqueSection');
+    if (dicteeMagiqueSection) {
+        dicteeMagiqueSection.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
     
     // Focus sur l'input
     setTimeout(() => {
-        document.getElementById('reponseDictee').focus();
+        const input = document.getElementById('reponseDictee');
+        if (input) input.focus();
     }, 300);
 }
 

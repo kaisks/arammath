@@ -354,7 +354,7 @@ sleep 5
 
 # Vérifier que le conteneur fonctionne
 log_info "Vérification du statut du conteneur..."
-CONTAINER_STATUS=$(eval $SSH_CMD "cd $APP_DIR && docker compose ps --format json" 2>/dev/null | grep -q "Running" && echo "running" || echo "stopped")
+CONTAINER_STATUS=$(eval $SSH_CMD "cd $APP_DIR && (docker ps --filter 'name=^arammath$' --filter 'status=running' --format '{{.Names}}' 2>/dev/null || sudo docker ps --filter 'name=^arammath$' --filter 'status=running' --format '{{.Names}}' 2>/dev/null) | grep -q '^arammath$' && echo 'running' || echo 'stopped'" 2>/dev/null)
 
 if [ "$CONTAINER_STATUS" = "running" ]; then
     log_success "Conteneur en cours d'exécution"
