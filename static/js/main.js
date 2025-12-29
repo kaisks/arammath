@@ -221,6 +221,9 @@ style.textContent = `
 `;
 document.head.appendChild(style);
 
+// Widget chat flottant (séparé du DOMContentLoaded ci-dessus)
+document.addEventListener('DOMContentLoaded', function() {
+
     // Widget chat flottant
     const chatToggle = document.getElementById('chatToggle');
     const chatPopup = document.getElementById('chatPopup');
@@ -230,14 +233,15 @@ document.head.appendChild(style);
     const chatMessages = document.getElementById('chatPopupMessages');
     const chatBadge = document.getElementById('chatBadge');
     
-    if (chatToggle && chatPopup) {
+    // Si le widget n'est pas présent sur la page, on n'initialise rien
+    if (chatToggle && chatPopup && chatInput && chatSend && chatMessages) {
         // Toggle du popup
         chatToggle.addEventListener('click', function(e) {
             e.preventDefault();
             e.stopPropagation();
             chatPopup.classList.toggle('active');
             if (chatPopup.classList.contains('active')) {
-                chatBadge.classList.remove('show');
+                if (chatBadge) chatBadge.classList.remove('show');
                 if (chatInput) chatInput.focus();
             }
         });
@@ -254,6 +258,7 @@ document.head.appendChild(style);
         
         // Fonction pour ajouter un message dans le popup
         function addPopupMessage(content, role) {
+            if (!chatMessages) return;
             const messageDiv = document.createElement('div');
             messageDiv.className = `message message-${role}`;
             
