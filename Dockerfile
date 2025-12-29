@@ -35,5 +35,5 @@ ENV PORT=80
 # Garder un défaut simple (sans expansion shell) pour éviter les warnings de build.
 ENV MONGO_URI=mongodb://localhost:27017/aram_ma
 
-# Commande pour démarrer l'application
-CMD ["python", "app.py"]
+# Commande pour démarrer l'application (WSGI prod)
+CMD ["gunicorn", "-b", "0.0.0.0:80", "app:app", "--workers", "2", "--threads", "4", "--timeout", "120"]
