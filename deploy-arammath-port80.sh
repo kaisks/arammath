@@ -56,12 +56,14 @@ echo ""
 if ssh -o StrictHostKeyChecking=no -o ConnectTimeout=10 -i "$SSH_KEY" \
     "$SSH_USER@$SERVER_IP" "true" >/dev/null 2>&1; then
     SSH_CMD="ssh -o StrictHostKeyChecking=no -i \"$SSH_KEY\" $SSH_USER@$SERVER_IP"
+    USE_SSHPASS="0"
     log_success "Connexion SSH testée avec $SSH_USER@$SERVER_IP"
 elif command -v sshpass &> /dev/null && \
     sshpass -p "3w5aMH7U" ssh -o StrictHostKeyChecking=no -o ConnectTimeout=10 \
     root@"$SERVER_IP" "true" >/dev/null 2>&1; then
     SSH_CMD="sshpass -p \"3w5aMH7U\" ssh -o StrictHostKeyChecking=no root@$SERVER_IP"
     SSH_USER="root"
+    USE_SSHPASS="1"
     log_success "Connexion SSH testée avec root@$SERVER_IP"
 else
     log_error "Impossible de se connecter au serveur"
@@ -69,6 +71,16 @@ else
 fi
 
 log_success "Connexion SSH établie avec $SSH_USER@$SERVER_IP"
+
+# Exécuter une commande SSH sans eval (évite les soucis de quoting/pipes)
+run_ssh() {
+    local remote_cmd="$1"
+    if [ "${USE_SSHPASS:-0}" = "1" ]; then
+        sshpass -p "3w5aMH7U" ssh -o StrictHostKeyChecking=no root@"$SERVER_IP" "$remote_cmd"
+    else
+        ssh -o StrictHostKeyChecking=no -i "$SSH_KEY" "$SSH_USER@$SERVER_IP" "$remote_cmd"
+    fi
+}
 
 # Étape 1 : Construire l'image Docker localement
 log_info "Étape 1/6 : Construction de l'image Docker..."
@@ -354,7 +366,7 @@ sleep 5
 
 # Vérifier que le conteneur fonctionne
 log_info "Vérification du statut du conteneur..."
-CONTAINER_STATUS=$(eval $SSH_CMD "cd $APP_DIR && (docker ps --filter 'name=arammath' --filter 'status=running' --format '{{.Names}}' 2>/dev/null || sudo docker ps --filter 'name=arammath' --filter 'status=running' --format '{{.Names}}' 2>/dev/null) | grep -q 'arammath' && echo 'running' || echo 'stopped'" 2>/dev/null)
+CONTAINER_STATUS=$(run_ssh "cd $APP_DIR && (docker ps --filter 'name=arammath' --filter 'status=running' -q 2>/dev/null || sudo docker ps --filter 'name=arammath' --filter 'status=running' -q 2>/dev/null) | grep -q . && echo 'running' || echo 'stopped'" 2>/dev/null)
 if [ -z "$CONTAINER_STATUS" ]; then
     CONTAINER_STATUS="stopped"
 fi
