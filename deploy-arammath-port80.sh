@@ -113,19 +113,35 @@ log_success "Image sauvegardée : $TEMP_IMAGE_FILE ($IMAGE_SIZE)"
 log_info "Étape 3/6 : Transfert de l'image sur le serveur..."
 log_info "Cela peut prendre quelques minutes selon la taille de l'image..."
 
-if echo "$SSH_CMD" | grep -q "sshpass"; then
-    sshpass -p "3w5aMH7U" scp -o StrictHostKeyChecking=no "$TEMP_IMAGE_FILE" \
-        root@"$SERVER_IP":/tmp/arammath-image.tar.gz
-else
-    scp -o StrictHostKeyChecking=no -i "$SSH_KEY" "$TEMP_IMAGE_FILE" \
-        "$SSH_USER@$SERVER_IP:/tmp/arammath-image.tar.gz"
-fi
+SCP_OPTS=(-o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o ServerAliveCountMax=10 -C)
+# Forcer l'ancien protocole SCP (évite certains bugs OpenSSH/SFTP côté serveur)
+SCP_LEGACY=(-O)
 
-if [ $? -eq 0 ]; then
+transfer_image() {
+    if [ "${USE_SSHPASS:-0}" = "1" ]; then
+        sshpass -p "3w5aMH7U" scp "${SCP_OPTS[@]}" "${SCP_LEGACY[@]}" "$TEMP_IMAGE_FILE" \
+            root@"$SERVER_IP":/tmp/arammath-image.tar.gz
+    else
+        scp "${SCP_OPTS[@]}" "${SCP_LEGACY[@]}" -i "$SSH_KEY" "$TEMP_IMAGE_FILE" \
+            "$SSH_USER@$SERVER_IP:/tmp/arammath-image.tar.gz"
+    fi
+}
+
+TRANSFER_OK=0
+for attempt in 1 2 3; do
+    if transfer_image; then
+        TRANSFER_OK=1
+        break
+    fi
+    log_warning "Transfert échoué (tentative $attempt/3). Nouvelle tentative dans 3s..."
+    sleep 3
+done
+
+if [ "$TRANSFER_OK" -eq 1 ]; then
     log_success "Image transférée sur le serveur"
     rm -f "$TEMP_IMAGE_FILE"  # Nettoyer le fichier local
 else
-    log_error "Échec du transfert de l'image"
+    log_error "Échec du transfert de l'image après 3 tentatives"
     exit 1
 fi
 
