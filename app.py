@@ -16,6 +16,8 @@ from functools import wraps
 from urllib import request as urllib_request, error as urllib_error
 import ssl
 from io import BytesIO
+from pymongo.errors import PyMongoError
+from authlib.integrations.flask_client import OAuth
 
 # Import reportlab pour génération de PDF
 try:
@@ -49,9 +51,12 @@ except ImportError:
 app = Flask(__name__)
 app.secret_key = 'aram_math_secret_key_2024'
 
+# OAuth (SSO)
+oauth = OAuth(app)
+
 # Configuration MongoDB
-mongo_uri = os.getenv('MONGO_URI', 'mongodb://localhost:27017/')
-app.config["MONGO_URI"] = os.getenv('MONGO_URI', 'mongodb://localhost:27017/aram_ma')
+DEFAULT_MONGO_URI = "mongodb://localhost:27017/aram_ma?serverSelectionTimeoutMS=2000&connectTimeoutMS=2000"
+app.config["MONGO_URI"] = os.getenv("MONGO_URI", DEFAULT_MONGO_URI)
 mongo = PyMongo(app)
 db = mongo.db
 
@@ -72,6 +77,18 @@ from exercices_library import (
     get_all_exercices,
     get_exercices_for_session
 )
+
+# Enregistrer le provider OAuth (Google) si configuré via variables d'environnement
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
+GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET")
+if GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET:
+    oauth.register(
+        name="google",
+        client_id=GOOGLE_CLIENT_ID,
+        client_secret=GOOGLE_CLIENT_SECRET,
+        server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
+        client_kwargs={"scope": "openid email profile"},
+    )
 
 # Importer les guard rails pour le chatbot
 try:
@@ -1103,9 +1120,16 @@ def appeler_claude_avec_image(messages, system_prompt):
 @app.route('/')
 def index():
     """Page d'accueil avec architecture de cartes"""
+    mongo_error = None
+
     # Récupérer toutes les leçons depuis MongoDB
-    lecons_francais = list(db.lecons.find({'matiere': 'Français', 'active': True}).sort('numero', 1))
-    lecons_anglais = list(db.lecons.find({'matiere': 'Anglais', 'active': True}).sort('numero', 1))
+    try:
+        lecons_francais = list(db.lecons.find({'matiere': 'Français', 'active': True}).sort('numero', 1))
+        lecons_anglais = list(db.lecons.find({'matiere': 'Anglais', 'active': True}).sort('numero', 1))
+    except PyMongoError:
+        lecons_francais = []
+        lecons_anglais = []
+        mongo_error = "MongoDB n'est pas accessible. Démarrez MongoDB ou configurez MONGO_URI dans .env pour activer les fonctionnalités Parent/Sessions."
     
     # Récupérer tous les exercices depuis la bibliothèque
     exercices_math = get_exercices_by_matiere('Math')
@@ -1127,15 +1151,20 @@ def index():
     # Récupérer les sessions si l'utilisateur est connecté
     sessions_actives = []
     if flask_session.get('parent_id'):
-        parent_id = flask_session.get('parent_id')
-        enfants = list(db.enfants.find({'parent_id': parent_id}))
-        enfants_ids = [str(e['_id']) for e in enfants]
-        
-        sessions_actives = list(db.sessions.find({
-            'enfant_id': {'$in': enfants_ids},
-            'statut': {'$in': ['planifiee', 'en_cours']}
-        }).sort('date_creation', -1).limit(5))
-        sessions_actives = convert_objectid_to_str(sessions_actives)
+        try:
+            parent_id = flask_session.get('parent_id')
+            enfants = list(db.enfants.find({'parent_id': parent_id}))
+            enfants_ids = [str(e['_id']) for e in enfants]
+            
+            sessions_actives = list(db.sessions.find({
+                'enfant_id': {'$in': enfants_ids},
+                'statut': {'$in': ['planifiee', 'en_cours']}
+            }).sort('date_creation', -1).limit(5))
+            sessions_actives = convert_objectid_to_str(sessions_actives)
+        except PyMongoError:
+            sessions_actives = []
+            if mongo_error is None:
+                mongo_error = "MongoDB n'est pas accessible. Démarrez MongoDB ou configurez MONGO_URI dans .env."
     
     return render_template('index_cartes.html',
                          lecons_francais=lecons_francais_json,
@@ -1147,6 +1176,7 @@ def index():
                          jeux_francais=[ex.to_json() for ex in jeux_francais],
                          lecons_ang=[ex.to_json() for ex in lecons_ang],
                          sessions_actives=sessions_actives,
+                         mongo_error=mongo_error,
                          parent_id=flask_session.get('parent_id'))
 
 @app.route('/presentation')
@@ -1817,9 +1847,171 @@ def login_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
+
+def _split_name(full_name: str):
+    full_name = (full_name or "").strip()
+    if not full_name:
+        return "", ""
+    parts = [p for p in full_name.split(" ") if p]
+    if len(parts) == 1:
+        return parts[0], ""
+    return parts[0], " ".join(parts[1:])
+
+
+def _login_parent_session(parent_doc):
+    flask_session["parent_id"] = str(parent_doc["_id"])
+    flask_session["parent_email"] = parent_doc.get("email")
+    flask_session["parent_nom"] = parent_doc.get("prenom") or parent_doc.get("nom") or ""
+
+
+@app.route("/auth/<provider>")
+def auth_start(provider):
+    """
+    Démarre l'authentification OAuth (Google uniquement, pour le moment).
+    """
+    if provider != "google":
+        flash("Provider SSO inconnu.", "danger")
+        return redirect(url_for("login"))
+
+    client = oauth.create_client(provider)
+    if client is None:
+        flash(f"SSO {provider} n'est pas configuré (variables d'environnement manquantes).", "warning")
+        return redirect(url_for("login"))
+
+    next_url = request.args.get("next")
+    if next_url:
+        flask_session["oauth_next"] = next_url
+
+    redirect_uri = url_for("auth_callback", provider=provider, _external=True)
+    return client.authorize_redirect(redirect_uri)
+
+
+@app.route("/auth/<provider>/callback", methods=["GET", "POST"])
+def auth_callback(provider):
+    """
+    Callback OAuth: échange le code, récupère l'utilisateur, puis crée/lie le compte Parent.
+    """
+    if provider != "google":
+        flash("Provider SSO inconnu.", "danger")
+        return redirect(url_for("login"))
+
+    client = oauth.create_client(provider)
+    if client is None:
+        flash("SSO non configuré.", "warning")
+        return redirect(url_for("login"))
+
+    try:
+        token = client.authorize_access_token()
+    except Exception as e:
+        print(f"Erreur OAuth ({provider}): {e}")
+        flash("Connexion SSO échouée. Veuillez réessayer.", "danger")
+        return redirect(url_for("login"))
+
+    try:
+        # utile pour debug en dev (ne logge pas les secrets)
+        print(f"OAuth token reçu ({provider}): keys={list(token.keys())}")
+    except Exception:
+        pass
+
+    # OIDC: récupérer les claims
+    userinfo = None
+    try:
+        if "id_token" in token:
+            userinfo = client.parse_id_token(token)
+    except Exception as e:
+        print(f"Erreur parse id_token ({provider}): {e}")
+
+    if not userinfo:
+        # fallback: appeler explicitement le userinfo_endpoint depuis la metadata OIDC
+        try:
+            metadata = getattr(client, "server_metadata", None) or {}
+            userinfo_endpoint = None
+            if isinstance(metadata, dict):
+                userinfo_endpoint = metadata.get("userinfo_endpoint")
+            if not userinfo_endpoint and hasattr(client, "load_server_metadata"):
+                try:
+                    metadata = client.load_server_metadata()
+                    if isinstance(metadata, dict):
+                        userinfo_endpoint = metadata.get("userinfo_endpoint")
+                except Exception:
+                    userinfo_endpoint = None
+
+            if userinfo_endpoint:
+                resp = client.get(userinfo_endpoint)
+                if resp is not None and getattr(resp, "ok", False):
+                    userinfo = resp.json()
+                else:
+                    try:
+                        status = getattr(resp, "status_code", None)
+                        text = getattr(resp, "text", "")
+                        print(f"Userinfo HTTP error ({provider}): status={status} body={text[:500]}")
+                    except Exception:
+                        pass
+            else:
+                print(f"Userinfo endpoint introuvable dans la metadata ({provider}).")
+        except Exception as e:
+            print(f"Erreur userinfo fallback ({provider}): {e}")
+            userinfo = None
+
+    if not userinfo:
+        flash("Impossible de récupérer votre profil SSO.", "danger")
+        return redirect(url_for("login"))
+
+    email = (userinfo.get("email") or userinfo.get("preferred_username") or "").strip().lower()
+    sub = (userinfo.get("sub") or "").strip()
+    email_verified = userinfo.get("email_verified")
+
+    given_name = userinfo.get("given_name") or ""
+    family_name = userinfo.get("family_name") or ""
+    if not (given_name or family_name):
+        given_name, family_name = _split_name(userinfo.get("name") or "")
+
+    if not email:
+        flash("Votre fournisseur SSO n'a pas fourni d'email. Impossible de créer le compte.", "danger")
+        return redirect(url_for("login"))
+
+    parent_doc = db.parents.find_one({"email": email})
+    oauth_payload = {
+        "sub": sub,
+        "email": email,
+        "email_verified": email_verified,
+        "updated_at": datetime.utcnow(),
+    }
+
+    if parent_doc:
+        db.parents.update_one(
+            {"_id": parent_doc["_id"]},
+            {"$set": {f"oauth.{provider}": oauth_payload}},
+        )
+        parent_doc = db.parents.find_one({"_id": parent_doc["_id"]})
+    else:
+        insert_doc = {
+            "nom": family_name or "",
+            "prenom": given_name or "",
+            "email": email,
+            "password_hash": None,
+            "telephone": None,
+            "date_creation": datetime.utcnow(),
+            "active": True,
+            "oauth": {provider: oauth_payload},
+        }
+        result = db.parents.insert_one(insert_doc)
+        parent_doc = db.parents.find_one({"_id": result.inserted_id})
+
+    if not parent_doc or not parent_doc.get("active", True):
+        flash("Ce compte est désactivé.", "danger")
+        return redirect(url_for("login"))
+
+    _login_parent_session(parent_doc)
+    flash(f"Bienvenue {parent_doc.get('prenom') or ''} !", "success")
+
+    next_url = flask_session.pop("oauth_next", None)
+    return redirect(next_url or url_for("dashboard_parent"))
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     """Page de connexion parent"""
+    google_sso_enabled = oauth.create_client("google") is not None
     if request.method == 'POST':
         email = request.form.get('email', '').strip()
         password = request.form.get('password', '')
@@ -1827,11 +2019,11 @@ def login():
         # Validation des champs
         if not email:
             flash('Veuillez entrer votre email.', 'danger')
-            return render_template('login.html')
+            return render_template('login.html', google_sso_enabled=google_sso_enabled, email_value=email)
         
         if not password:
             flash('Veuillez entrer votre mot de passe.', 'danger')
-            return render_template('login.html')
+            return render_template('login.html', google_sso_enabled=google_sso_enabled, email_value=email)
         
         # Chercher le parent dans MongoDB
         parent_data = db.parents.find_one({'email': email})
@@ -1843,7 +2035,7 @@ def login():
                 # Vérifier si le parent est actif
                 if not parent.active:
                     flash('Ce compte est désactivé.', 'danger')
-                    return render_template('login.html')
+                    return render_template('login.html', google_sso_enabled=google_sso_enabled, email_value=email)
                 
                 # Vérifier le mot de passe
                 if parent.check_password(password):
@@ -1860,43 +2052,47 @@ def login():
         else:
             flash('Email ou mot de passe incorrect.', 'danger')
     
-    return render_template('login.html')
+    return render_template('login.html', google_sso_enabled=google_sso_enabled, email_value="")
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     """Page d'inscription parent"""
+    google_sso_enabled = oauth.create_client("google") is not None
+    form_prefill = {"nom": "", "prenom": "", "email": "", "telephone": ""}
     if request.method == 'POST':
         nom = request.form.get('nom', '').strip()
         prenom = request.form.get('prenom', '').strip()
         email = request.form.get('email', '').strip().lower()
         password = request.form.get('password', '')
         telephone = request.form.get('telephone', '').strip()
+
+        form_prefill = {"nom": nom, "prenom": prenom, "email": email, "telephone": telephone}
         
         # Validation des champs
         if not nom:
             flash('Le nom est obligatoire.', 'danger')
-            return render_template('register.html')
+            return render_template('register.html', google_sso_enabled=google_sso_enabled, form=form_prefill)
         
         if not prenom:
             flash('Le prénom est obligatoire.', 'danger')
-            return render_template('register.html')
+            return render_template('register.html', google_sso_enabled=google_sso_enabled, form=form_prefill)
         
         if not email:
             flash('L\'email est obligatoire.', 'danger')
-            return render_template('register.html')
+            return render_template('register.html', google_sso_enabled=google_sso_enabled, form=form_prefill)
         
         if not password:
             flash('Le mot de passe est obligatoire.', 'danger')
-            return render_template('register.html')
+            return render_template('register.html', google_sso_enabled=google_sso_enabled, form=form_prefill)
         
         if len(password) < 6:
             flash('Le mot de passe doit contenir au moins 6 caractères.', 'danger')
-            return render_template('register.html')
+            return render_template('register.html', google_sso_enabled=google_sso_enabled, form=form_prefill)
         
         # Vérifier si l'email existe déjà
         if db.parents.find_one({'email': email}):
             flash('Cet email est déjà utilisé.', 'danger')
-            return render_template('register.html')
+            return render_template('register.html', google_sso_enabled=google_sso_enabled, form=form_prefill)
         
         # Créer le parent
         try:
@@ -1912,7 +2108,7 @@ def register():
             print(f"Erreur lors de la création du compte: {e}")
             flash('Erreur lors de la création du compte. Veuillez réessayer.', 'danger')
     
-    return render_template('register.html')
+    return render_template('register.html', google_sso_enabled=google_sso_enabled, form=form_prefill)
 
 @app.route('/logout')
 def logout():

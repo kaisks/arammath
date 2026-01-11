@@ -79,7 +79,21 @@ MONGO_URI=mongodb://localhost:27017/aram_ma
 # MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/aram_ma?retryWrites=true&w=majority
 
 ANTHROPIC_API_KEY=votre-clé-api-anthropic
+
+# (Optionnel) SSO / OAuth (Google)
+# IMPORTANT: ajoutez aussi le Redirect URI correspondant dans Google Cloud Console.
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
 ```
+
+### 🔐 SSO (Google) – Redirect URI à configurer
+
+En développement local (port 80 dans ce projet), ajoutez ces URLs chez le provider:
+
+- Google:
+  - `http://127.0.0.1/auth/google/callback`
+
+Si vous utilisez `http://localhost` au lieu de `127.0.0.1`, gardez la même base partout (app + provider).
 
 ### 6. Lancer l'application
 ```bash
