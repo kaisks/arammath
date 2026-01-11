@@ -1214,16 +1214,19 @@ def methodes():
     exercices_math_objects = get_exercices_by_matiere('Math')
     methodes_objects = get_exercices_by_categorie('Math', 'methodes')
     jeux_objects = get_exercices_by_categorie('Math', 'jeux')
+    lecons_objects = get_exercices_by_categorie('Math', 'lecons')
     
     # Convertir en dictionnaires pour le template
     exercices_math = [ex.to_json() for ex in exercices_math_objects]
     methodes = [ex.to_json() for ex in methodes_objects]
     jeux = [ex.to_json() for ex in jeux_objects]
+    lecons = [ex.to_json() for ex in lecons_objects]
     
     return render_template('methodes.html',
                          exercices_math=exercices_math,
                          methodes=methodes,
-                         jeux=jeux)
+                         jeux=jeux,
+                         lecons=lecons)
 
 @app.route('/francais')
 def francais():
@@ -1663,6 +1666,18 @@ def admin_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if not flask_session.get('is_admin'):
+            # Si c'est une requête API, retourner du JSON au lieu de rediriger
+            # Vérifier le chemin ou les headers pour détecter une requête API
+            is_api_request = (
+                request.path.startswith('/api/') or
+                request.headers.get('Content-Type', '').startswith('application/json') or
+                request.headers.get('Accept', '').startswith('application/json')
+            )
+            if is_api_request:
+                return jsonify({
+                    'success': False,
+                    'error': 'Accès administrateur requis'
+                }), 401
             flash('Accès administrateur requis.', 'error')
             return redirect(url_for('admin_login'))
         return f(*args, **kwargs)
@@ -1758,6 +1773,10 @@ def admin_dashboard():
         # Parents créés aujourd'hui
         parents_aujourdhui = db.parents.count_documents({'date_creation': {'$gte': aujourdhui}})
         
+        # Récupérer toutes les leçons pour la gestion
+        toutes_lecons = list(db.lecons.find({}).sort([('matiere', 1), ('numero', 1)]))
+        toutes_lecons = convert_objectid_to_str(toutes_lecons)
+        
         return render_template('admin_dashboard.html',
                              nb_parents=nb_parents,
                              nb_enfants=nb_enfants,
@@ -1778,7 +1797,8 @@ def admin_dashboard():
                              exercices_francais=exercices_francais,
                              exercices_anglais=exercices_anglais,
                              sessions_aujourdhui=sessions_aujourdhui,
-                             parents_aujourdhui=parents_aujourdhui)
+                             parents_aujourdhui=parents_aujourdhui,
+                             toutes_lecons=toutes_lecons)
     except Exception as e:
         flash(f"Erreur lors du chargement du dashboard admin : {str(e)}", "error")
         return redirect(url_for('index'))
@@ -2398,6 +2418,30 @@ def generer_contenu_lecon_generique(exercice):
             'description': 'Formation du pluriel',
             'generateur': lambda: generer_contenu_lecon_pluriel()
         },
+        'lecon_passe_compose_etre_avoir': {
+            'numero': 26,
+            'titre': 'Le passé composé avec être et avoir',
+            'matiere': 'Français',
+            'niveau': 'CE2-CM1',
+            'description': 'Apprendre à utiliser être et avoir au passé composé',
+            'generateur': lambda: generer_contenu_lecon_passe_compose_etre_avoir()
+        },
+        'lecon_passe_compose_reguliers': {
+            'numero': 27,
+            'titre': 'Le passé composé des verbes réguliers',
+            'matiere': 'Français',
+            'niveau': 'CE2-CM1',
+            'description': 'Formation du participe passé des verbes réguliers',
+            'generateur': lambda: generer_contenu_lecon_passe_compose_reguliers()
+        },
+        'lecon_cm11': {
+            'numero': 55,
+            'titre': 'CM 11 : Soustraire 9, 19, 29, 39 ou 49',
+            'matiere': 'Math',
+            'niveau': 'CE1-CE2',
+            'description': 'Stratégie de calcul mental : soustraire 10/20/30/40/50 puis ajouter 1',
+            'generateur': lambda: generer_contenu_lecon_cm11()
+        },
         'lecon_anglais_poeme': {
             'numero': None,
             'titre': 'Poème anglais',
@@ -2453,6 +2497,30 @@ def generer_contenu_lecon_generique(exercice):
             'niveau': 'CE1-CE2',
             'description': 'Stratégie de calcul mental : ajouter 10/20/30/40 puis soustraire 2',
             'generateur': lambda: generer_contenu_lecon_cm9()
+        },
+        'lecon_cm11': {
+            'numero': 55,
+            'titre': 'CM 11 : Soustraire 9, 19, 29, 39 ou 49',
+            'matiere': 'Math',
+            'niveau': 'CE1-CE2',
+            'description': 'Stratégie de calcul mental : soustraire 10/20/30/40/50 puis ajouter 1',
+            'generateur': lambda: generer_contenu_lecon_cm11()
+        },
+        'lecon_passe_compose_etre_avoir': {
+            'numero': 26,
+            'titre': 'Le passé composé avec être et avoir',
+            'matiere': 'Français',
+            'niveau': 'CE2-CM1',
+            'description': 'Apprendre à utiliser être et avoir au passé composé',
+            'generateur': lambda: generer_contenu_lecon_passe_compose_etre_avoir()
+        },
+        'lecon_passe_compose_reguliers': {
+            'numero': 27,
+            'titre': 'Le passé composé des verbes réguliers',
+            'matiere': 'Français',
+            'niveau': 'CE2-CM1',
+            'description': 'Formation du participe passé des verbes réguliers',
+            'generateur': lambda: generer_contenu_lecon_passe_compose_reguliers()
         },
         'lecon_formes_phrases': {
             'numero': 4,
@@ -2739,6 +2807,248 @@ def generer_contenu_lecon_cm9():
     """Génère le contenu HTML pour CM 9 : Ajouter 8, 18, 28, 38"""
     return render_template('lecon_cm9.html')
 
+def generer_contenu_lecon_cm11():
+    """Génère le contenu HTML pour CM 11 : Soustraire 9, 19, 29, 39, 49"""
+    return render_template('lecon_cm11.html')
+
+def generer_contenu_lecon_passe_compose_etre_avoir():
+    """Génère le contenu HTML pour la leçon sur le passé composé avec être et avoir"""
+    return """
+    <div class="lecon-passe-compose-content">
+        <h2 style="color: #8b5cf6; text-align: center; margin-bottom: 30px;">
+            ⏳ Le Passé Composé avec Être et Avoir
+        </h2>
+        
+        <div style="background: linear-gradient(135deg, #faf5ff, #f3e8ff); padding: 30px; border-radius: 12px; margin-bottom: 30px; border-left: 5px solid #8b5cf6;">
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #6b21a8; margin-bottom: 20px;">
+                Le passé composé indique une action qui s'est passée <strong>dans le passé</strong> et qui est terminée.
+            </p>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h3 style="color: #8b5cf6; margin-bottom: 15px;">
+                    <i class="fas fa-key"></i> Les deux auxiliaires :
+                </h3>
+                <p style="line-height: 1.8; color: #374151; margin-bottom: 15px;">
+                    Le passé composé se forme avec <strong>être</strong> ou <strong>avoir</strong> + le participe passé.
+                </p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                    <div style="background: #fef3c7; padding: 15px; border-radius: 8px; border-left: 4px solid #f59e0b;">
+                        <h4 style="color: #92400e; margin-bottom: 10px;">Avec AVOIR</h4>
+                        <p style="line-height: 1.6; color: #374151; font-size: 0.95rem;">
+                            La plupart des verbes utilisent <strong>avoir</strong> :<br>
+                            J'ai <strong>mangé</strong><br>
+                            Tu as <strong>joué</strong><br>
+                            Il a <strong>parlé</strong>
+                        </p>
+                    </div>
+                    <div style="background: #dbeafe; padding: 15px; border-radius: 8px; border-left: 4px solid #3b82f6;">
+                        <h4 style="color: #1e40af; margin-bottom: 10px;">Avec ÊTRE</h4>
+                        <p style="line-height: 1.6; color: #374151; font-size: 0.95rem;">
+                            Certains verbes utilisent <strong>être</strong> :<br>
+                            Je suis <strong>allé(e)</strong><br>
+                            Tu es <strong>venu(e)</strong><br>
+                            Il est <strong>parti</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h3 style="color: #8b5cf6; margin-bottom: 15px;">
+                    <i class="fas fa-table"></i> Conjugaison avec AVOIR :
+                </h3>
+                <p style="line-height: 1.8; color: #374151; margin-bottom: 15px;">
+                    <strong>Exemple avec le verbe "MANGER" :</strong>
+                </p>
+                <ul style="line-height: 2; padding-left: 25px;">
+                    <li>J'<strong>ai mangé</strong></li>
+                    <li>Tu <strong>as mangé</strong></li>
+                    <li>Il/Elle <strong>a mangé</strong></li>
+                    <li>Nous <strong>avons mangé</strong></li>
+                    <li>Vous <strong>avez mangé</strong></li>
+                    <li>Ils/Elles <strong>ont mangé</strong></li>
+                </ul>
+            </div>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h3 style="color: #8b5cf6; margin-bottom: 15px;">
+                    <i class="fas fa-table"></i> Conjugaison avec ÊTRE :
+                </h3>
+                <p style="line-height: 1.8; color: #374151; margin-bottom: 15px;">
+                    <strong>Exemple avec le verbe "ALLER" :</strong>
+                </p>
+                <ul style="line-height: 2; padding-left: 25px;">
+                    <li>Je suis <strong>allé(e)</strong></li>
+                    <li>Tu es <strong>allé(e)</strong></li>
+                    <li>Il est <strong>allé</strong> / Elle est <strong>allée</strong></li>
+                    <li>Nous sommes <strong>allé(e)s</strong></li>
+                    <li>Vous êtes <strong>allé(e)s</strong></li>
+                    <li>Ils sont <strong>allés</strong> / Elles sont <strong>allées</strong></li>
+                </ul>
+                <div style="background: #fef3c7; padding: 12px; border-radius: 8px; margin-top: 15px;">
+                    <p style="margin: 0; color: #92400e; font-size: 0.9rem;">
+                        <strong>💡 Astuce :</strong> Avec être, le participe passé s'accorde avec le sujet !
+                    </p>
+                </div>
+            </div>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px;">
+                <h3 style="color: #8b5cf6; margin-bottom: 15px;">
+                    <i class="fas fa-lightbulb"></i> Comment choisir entre être et avoir ?
+                </h3>
+                <div style="line-height: 1.8; color: #374151;">
+                    <p><strong>Verbes qui utilisent ÊTRE :</strong></p>
+                    <p style="margin-left: 20px; margin-top: 8px;">
+                        Les verbes de mouvement : aller, venir, partir, arriver, entrer, sortir, monter, descendre, rester, tomber, naître, mourir...
+                    </p>
+                    <p style="margin-top: 15px;"><strong>Astuce :</strong> Pense à la maison d'être ! 🏠</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 12px; text-align: center;">
+            <p style="margin: 0; font-size: 1.1rem; font-weight: 600;">
+                <i class="fas fa-robot"></i> Aram dit : "Excellent ! Tu maîtrises le passé composé avec être et avoir ! ⏳"
+            </p>
+        </div>
+    </div>
+    """
+
+def generer_contenu_lecon_passe_compose_reguliers():
+    """Génère le contenu HTML pour la leçon sur le passé composé des verbes réguliers"""
+    return """
+    <div class="lecon-passe-compose-reguliers-content">
+        <h2 style="color: #8b5cf6; text-align: center; margin-bottom: 30px;">
+            📝 Le Passé Composé des Verbes Réguliers
+        </h2>
+        
+        <div style="background: linear-gradient(135deg, #faf5ff, #f3e8ff); padding: 30px; border-radius: 12px; margin-bottom: 30px; border-left: 5px solid #8b5cf6;">
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #6b21a8; margin-bottom: 20px;">
+                Les verbes réguliers au passé composé suivent des règles simples pour former le participe passé.
+            </p>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h3 style="color: #8b5cf6; margin-bottom: 15px;">
+                    <i class="fas fa-magic"></i> Les trois groupes de verbes réguliers :
+                </h3>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: #6b21a8; margin-bottom: 10px;">1️⃣ Verbes en -ER (1er groupe)</h4>
+                    <p style="line-height: 1.8; color: #374151; margin-bottom: 10px;">
+                        <strong>Règle :</strong> On remplace -er par <strong>-é</strong>
+                    </p>
+                    <ul style="line-height: 2; padding-left: 25px; margin-bottom: 15px;">
+                        <li><strong>manger</strong> → mangé</li>
+                        <li><strong>jouer</strong> → joué</li>
+                        <li><strong>chanter</strong> → chanté</li>
+                        <li><strong>aimer</strong> → aimé</li>
+                    </ul>
+                    <div style="background: #f0fdf4; padding: 12px; border-radius: 8px;">
+                        <p style="margin: 0; color: #065f46; font-size: 0.9rem;">
+                            <strong>Exemple :</strong> J'ai <strong>mangé</strong> une pomme. / Tu as <strong>joué</strong> au foot.
+                        </p>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: #6b21a8; margin-bottom: 10px;">2️⃣ Verbes en -IR (2ème groupe)</h4>
+                    <p style="line-height: 1.8; color: #374151; margin-bottom: 10px;">
+                        <strong>Règle :</strong> On remplace -ir par <strong>-i</strong>
+                    </p>
+                    <ul style="line-height: 2; padding-left: 25px; margin-bottom: 15px;">
+                        <li><strong>finir</strong> → fini</li>
+                        <li><strong>choisir</strong> → choisi</li>
+                        <li><strong>réussir</strong> → réussi</li>
+                        <li><strong>grandir</strong> → grandi</li>
+                    </ul>
+                    <div style="background: #f0fdf4; padding: 12px; border-radius: 8px;">
+                        <p style="margin: 0; color: #065f46; font-size: 0.9rem;">
+                            <strong>Exemple :</strong> Il a <strong>fini</strong> ses devoirs. / Nous avons <strong>choisi</strong> un livre.
+                        </p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 style="color: #6b21a8; margin-bottom: 10px;">3️⃣ Verbes en -RE (3ème groupe)</h4>
+                    <p style="line-height: 1.8; color: #374151; margin-bottom: 10px;">
+                        <strong>Règle :</strong> On remplace -re par <strong>-u</strong>
+                    </p>
+                    <ul style="line-height: 2; padding-left: 25px; margin-bottom: 15px;">
+                        <li><strong>vendre</strong> → vendu</li>
+                        <li><strong>attendre</strong> → attendu</li>
+                        <li><strong>répondre</strong> → répondu</li>
+                        <li><strong>perdre</strong> → perdu</li>
+                    </ul>
+                    <div style="background: #f0fdf4; padding: 12px; border-radius: 8px;">
+                        <p style="margin: 0; color: #065f46; font-size: 0.9rem;">
+                            <strong>Exemple :</strong> Vous avez <strong>vendu</strong> votre vélo. / Ils ont <strong>attendu</strong> le bus.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h3 style="color: #8b5cf6; margin-bottom: 15px;">
+                    <i class="fas fa-table"></i> Tableau récapitulatif :
+                </h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                    <thead>
+                        <tr style="background: #f3e8ff;">
+                            <th style="padding: 10px; text-align: left; border: 1px solid #e9d5ff;">Groupe</th>
+                            <th style="padding: 10px; text-align: left; border: 1px solid #e9d5ff;">Infinitif</th>
+                            <th style="padding: 10px; text-align: left; border: 1px solid #e9d5ff;">Participe passé</th>
+                            <th style="padding: 10px; text-align: left; border: 1px solid #e9d5ff;">Exemple</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #e9d5ff;">1er groupe</td>
+                            <td style="padding: 10px; border: 1px solid #e9d5ff;">-er</td>
+                            <td style="padding: 10px; border: 1px solid #e9d5ff;"><strong>-é</strong></td>
+                            <td style="padding: 10px; border: 1px solid #e9d5ff;">manger → mangé</td>
+                        </tr>
+                        <tr style="background: #faf5ff;">
+                            <td style="padding: 10px; border: 1px solid #e9d5ff;">2ème groupe</td>
+                            <td style="padding: 10px; border: 1px solid #e9d5ff;">-ir</td>
+                            <td style="padding: 10px; border: 1px solid #e9d5ff;"><strong>-i</strong></td>
+                            <td style="padding: 10px; border: 1px solid #e9d5ff;">finir → fini</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #e9d5ff;">3ème groupe</td>
+                            <td style="padding: 10px; border: 1px solid #e9d5ff;">-re</td>
+                            <td style="padding: 10px; border: 1px solid #e9d5ff;"><strong>-u</strong></td>
+                            <td style="padding: 10px; border: 1px solid #e9d5ff;">vendre → vendu</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="background: white; padding: 20px; border-radius: 8px;">
+                <h3 style="color: #8b5cf6; margin-bottom: 15px;">
+                    <i class="fas fa-lightbulb"></i> Astuce pour retenir :
+                </h3>
+                <div style="line-height: 1.8; color: #374151;">
+                    <p><strong>Méthode simple :</strong></p>
+                    <ul style="line-height: 2; padding-left: 25px; margin-top: 10px;">
+                        <li>Verbe en <strong>-er</strong> → participe en <strong>-é</strong></li>
+                        <li>Verbe en <strong>-ir</strong> → participe en <strong>-i</strong></li>
+                        <li>Verbe en <strong>-re</strong> → participe en <strong>-u</strong></li>
+                    </ul>
+                    <p style="margin-top: 15px; background: #fef3c7; padding: 12px; border-radius: 8px;">
+                        <strong>💡 Rappel :</strong> La plupart des verbes réguliers utilisent <strong>avoir</strong> comme auxiliaire !
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 12px; text-align: center;">
+            <p style="margin: 0; font-size: 1.1rem; font-weight: 600;">
+                <i class="fas fa-robot"></i> Aram dit : "Super ! Tu connais maintenant le passé composé des verbes réguliers ! 📝"
+            </p>
+        </div>
+    </div>
+    """
+
 def generer_pdf_entrainement_cm9():
     """Génère un PDF d'entraînement professionnel pour CM 9"""
     if not REPORTLAB_AVAILABLE:
@@ -2947,6 +3257,111 @@ def generer_pdf_entrainement_cm9():
     buffer.seek(0)
     return buffer
 
+def generer_pdf_entrainement_cm11():
+    """Génère un PDF d'entraînement professionnel pour CM 11"""
+    if not REPORTLAB_AVAILABLE:
+        return None
+    
+    buffer = BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=A4,
+                            rightMargin=2*cm, leftMargin=2*cm,
+                            topMargin=2*cm, bottomMargin=2*cm)
+    
+    # Styles
+    styles = getSampleStyleSheet()
+    title_style = ParagraphStyle(
+        'CustomTitle',
+        parent=styles['Heading1'],
+        fontSize=24,
+        textColor=colors.HexColor('#92400e'),
+        spaceAfter=30,
+        alignment=1
+    )
+    heading_style = ParagraphStyle(
+        'CustomHeading',
+        parent=styles['Heading2'],
+        fontSize=16,
+        textColor=colors.HexColor('#d97706'),
+        spaceAfter=12,
+        spaceBefore=20
+    )
+    normal_style = styles['Normal']
+    normal_style.fontSize = 12
+    normal_style.leading = 16
+    
+    # Contenu
+    story = []
+    
+    # En-tête
+    story.append(Paragraph("CM 11 : Soustraire 9, 19, 29, 39 ou 49", title_style))
+    story.append(Paragraph("Stratégie de calcul mental : soustraire 10/20/30/40/50 puis ajouter 1", 
+                           ParagraphStyle('Subtitle', parent=normal_style, fontSize=14, 
+                                        textColor=colors.HexColor('#d97706'), alignment=1)))
+    story.append(Spacer(1, 0.5*cm))
+    
+    # Section stratégie
+    story.append(Paragraph("📚 La stratégie", heading_style))
+    story.append(Paragraph("Pour soustraire un nombre qui se termine par <b>9</b> (9, 19, 29, 39, 49...), "
+                           "on peut utiliser une astuce : <b>soustraire le multiple de 10 suivant puis ajouter 1</b> !", 
+                           normal_style))
+    story.append(Spacer(1, 0.3*cm))
+    
+    # Exercices d'entraînement
+    story.append(Paragraph("📝 Exercices d'entraînement", heading_style))
+    
+    # Générer 20 exercices variés
+    exercices = []
+    types_exercices = [
+        (9, "-10 +1"),
+        (19, "-20 +1"),
+        (29, "-30 +1"),
+        (39, "-40 +1"),
+        (49, "-50 +1")
+    ]
+    
+    for i in range(20):
+        nombre_a_soustraire, methode = random.choice(types_exercices)
+        nombre_base = random.randint(20, 200)
+        resultat = nombre_base - nombre_a_soustraire
+        
+        exercices.append([
+            f"{i+1}. {nombre_base} - {nombre_a_soustraire} = _____",
+            f"Indice : {methode}",
+            f"Réponse : {resultat}"
+        ])
+    
+    # Tableau des exercices
+    data = [["Exercice", "Indice", "Réponse"]]
+    for ex in exercices:
+        data.append(ex)
+    
+    table = Table(data, colWidths=[8*cm, 4*cm, 3*cm])
+    table.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#d97706')),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
+        ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
+        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+        ('FONTSIZE', (0, 0), (-1, 0), 12),
+        ('BOTTOMPADDING', (0, 0), (-1, 0), 12),
+        ('BACKGROUND', (0, 1), (-1, -1), colors.beige),
+        ('GRID', (0, 0), (-1, -1), 1, colors.black),
+        ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#fffbeb')]),
+    ]))
+    
+    story.append(table)
+    story.append(Spacer(1, 0.5*cm))
+    
+    # Note
+    story.append(Paragraph("<i>Note : Les réponses sont fournies pour vérification. "
+                          "Essaie de résoudre les exercices avant de regarder les réponses !</i>", 
+                          ParagraphStyle('Note', parent=normal_style, fontSize=10, 
+                                        textColor=colors.grey, fontName='Helvetica-Oblique')))
+    
+    # Construire le PDF
+    doc.build(story)
+    buffer.seek(0)
+    return buffer
+
 @app.route('/api/pdf-entrainement/<lecon_id>')
 def telecharger_pdf_entrainement(lecon_id):
     """Route pour télécharger le PDF d'entraînement"""
@@ -2957,7 +3372,7 @@ def telecharger_pdf_entrainement(lecon_id):
         }), 500
     
     if lecon_id == 'lecon_cm7':
-        pdf_buffer = generer_pdf_entrainement_cm8()
+        pdf_buffer = generer_pdf_entrainement_cm9()  # Utiliser CM9 pour CM7 aussi
         filename = 'entrainement_cm8.pdf'
     elif lecon_id == 'lecon_cm8':
         pdf_buffer = generer_pdf_entrainement_cm9()
@@ -2965,6 +3380,9 @@ def telecharger_pdf_entrainement(lecon_id):
     elif lecon_id == 'lecon_cm9':
         pdf_buffer = generer_pdf_entrainement_cm9()
         filename = 'entrainement_cm9.pdf'
+    elif lecon_id == 'lecon_cm11':
+        pdf_buffer = generer_pdf_entrainement_cm11()
+        filename = 'entrainement_cm11.pdf'
     else:
         return jsonify({'error': 'Leçon non trouvée'}), 404
     
@@ -3258,6 +3676,286 @@ def api_lecon(numero):
     
     lecon_data = convert_objectid_to_str(lecon_data)
     return jsonify(lecon_data)
+
+# ============================================================================
+# ROUTES OCR - AGENT D'EXTRACTION DE TEXTE
+# ============================================================================
+
+# Initialisation de l'agent OCR
+OCR_AVAILABLE = False
+ocr_agent = None
+ocr_error_message = None
+
+try:
+    from ocr_agent import OCRAgent
+    ocr_agent = OCRAgent()
+    OCR_AVAILABLE = True
+except ImportError as e:
+    OCR_AVAILABLE = False
+    ocr_error_message = f"Bibliothèques Python manquantes: {str(e)}. Installez avec: pip install pytesseract pdf2image Pillow"
+    print(f"⚠️  {ocr_error_message}")
+except RuntimeError as e:
+    OCR_AVAILABLE = False
+    ocr_error_message = str(e)
+    print(f"⚠️  Agent OCR non disponible: {ocr_error_message}")
+except Exception as e:
+    OCR_AVAILABLE = False
+    ocr_error_message = f"Erreur inattendue: {str(e)}"
+    print(f"⚠️  Agent OCR non disponible: {ocr_error_message}")
+
+@app.route('/api/admin/lecons/<lecon_id>/delete', methods=['DELETE'])
+@admin_required
+def api_admin_delete_lecon(lecon_id):
+    """API pour supprimer une leçon"""
+    try:
+        # Vérifier que l'ID est valide
+        try:
+            lecon_oid = ObjectId(lecon_id)
+        except:
+            return jsonify({
+                'success': False,
+                'error': 'ID de leçon invalide'
+            }), 400
+        
+        # Vérifier que la leçon existe
+        lecon = db.lecons.find_one({'_id': lecon_oid})
+        if not lecon:
+            return jsonify({
+                'success': False,
+                'error': 'Leçon non trouvée'
+            }), 404
+        
+        # Supprimer la leçon
+        db.lecons.delete_one({'_id': lecon_oid})
+        
+        return jsonify({
+            'success': True,
+            'message': f'Leçon "{lecon.get("titre", "sans titre")}" supprimée avec succès'
+        })
+    
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Erreur lors de la suppression: {str(e)}'
+        }), 500
+
+@app.route('/admin/ocr')
+@admin_required
+def admin_ocr():
+    """Page admin pour l'agent OCR"""
+    # Récupérer toutes les leçons pour la sélection
+    lecons = list(db.lecons.find({'active': True}).sort('numero', 1))
+    lecons = convert_objectid_to_str(lecons)
+    
+    # Log pour debug
+    print(f"🔍 OCR Status - OCR_AVAILABLE: {OCR_AVAILABLE}, ocr_agent: {ocr_agent is not None}, error: {ocr_error_message}")
+    
+    return render_template('admin_ocr.html', 
+                         lecons=lecons,
+                         ocr_available=OCR_AVAILABLE,
+                         ocr_error_message=ocr_error_message)
+
+@app.route('/api/ocr/upload', methods=['POST'])
+@admin_required
+def api_ocr_upload():
+    """API pour upload et traitement OCR d'un fichier"""
+    if not OCR_AVAILABLE or not ocr_agent:
+        error_msg = ocr_error_message or 'OCR non disponible. Vérifiez l\'installation de Tesseract.'
+        return jsonify({
+            'success': False,
+            'error': error_msg
+        }), 503
+    
+    try:
+        # Vérifier qu'un fichier a été envoyé
+        if 'file' not in request.files:
+            return jsonify({
+                'success': False,
+                'error': 'Aucun fichier fourni'
+            }), 400
+        
+        file = request.files['file']
+        
+        if file.filename == '':
+            return jsonify({
+                'success': False,
+                'error': 'Nom de fichier vide'
+            }), 400
+        
+        # Lire les données du fichier
+        file_data = file.read()
+        filename = file.filename
+        
+        # Traiter le fichier avec l'agent OCR
+        try:
+            result = ocr_agent.process_file(file_data, filename)
+            
+            if not result.get('success'):
+                return jsonify({
+                    'success': False,
+                    'error': result.get('error', 'Erreur lors de l\'extraction OCR')
+                }), 500
+            
+            return jsonify({
+                'success': True,
+                'text': result.get('text', ''),  # Texte nettoyé
+                'raw_text': result.get('raw_text', ''),  # Texte brut original
+                'html_text': result.get('html_text', ''),  # Version HTML formatée avec Claude
+                'confidence': result.get('confidence', 0),
+                'word_count': result.get('word_count', 0),
+                'page_count': result.get('page_count', 1),
+                'pages': result.get('pages', [])  # Chaque page contient text, raw_text, html_text
+            })
+        except Exception as e:
+            import traceback
+            error_details = traceback.format_exc()
+            print(f"❌ Erreur lors du traitement OCR: {error_details}")
+            return jsonify({
+                'success': False,
+                'error': f'Erreur lors du traitement: {str(e)}'
+            }), 500
+    
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Erreur lors du traitement: {str(e)}'
+        }), 500
+
+@app.route('/api/ocr/integrate', methods=['POST'])
+@admin_required
+def api_ocr_integrate():
+    """API pour intégrer le texte OCR dans une leçon"""
+    try:
+        data = request.get_json()
+        
+        if not data:
+            return jsonify({
+                'success': False,
+                'error': 'Données JSON manquantes'
+            }), 400
+        
+        text = data.get('text', '').strip()
+        if not text:
+            return jsonify({
+                'success': False,
+                'error': 'Texte vide'
+            }), 400
+        
+        action = data.get('action', 'new')  # 'new' ou 'update'
+        lecon_id = data.get('lecon_id', None)
+        titre = data.get('titre', '').strip()
+        matiere = data.get('matiere', 'Français')
+        niveau = data.get('niveau', 'CE1')
+        description = data.get('description', '').strip()
+        
+        if action == 'new':
+            # Créer une nouvelle leçon
+            if not titre:
+                return jsonify({
+                    'success': False,
+                    'error': 'Titre requis pour une nouvelle leçon'
+                }), 400
+            
+            # Trouver le prochain numéro de leçon
+            last_lecon = db.lecons.find_one(sort=[('numero', -1)])
+            next_numero = (last_lecon.get('numero', 0) + 1) if last_lecon else 1
+            
+            # Formater le texte pour la leçon
+            if OCR_AVAILABLE and ocr_agent:
+                formatted_text = ocr_agent.format_text_for_lesson(text, titre)
+            else:
+                # Formatage simple si OCR non disponible
+                paragraphs = [p.strip() for p in text.split('\n\n') if p.strip()]
+                formatted_text = '\n'.join([f'<p>{p}</p>' for p in paragraphs])
+            
+            # Créer la nouvelle leçon
+            new_lecon = {
+                'numero': next_numero,
+                'titre': titre,
+                'matiere': matiere,
+                'niveau': niveau,
+                'description': description or f'Leçon créée depuis OCR - {datetime.utcnow().strftime("%Y-%m-%d")}',
+                'contenu': formatted_text,
+                'exercices': [],
+                'date_creation': datetime.utcnow(),
+                'active': True
+            }
+            
+            result = db.lecons.insert_one(new_lecon)
+            
+            return jsonify({
+                'success': True,
+                'message': f'Leçon "{titre}" créée avec succès',
+                'lecon_id': str(result.inserted_id),
+                'numero': next_numero
+            })
+        
+        elif action == 'update':
+            # Mettre à jour une leçon existante
+            if not lecon_id:
+                return jsonify({
+                    'success': False,
+                    'error': 'ID de leçon requis pour la mise à jour'
+                }), 400
+            
+            try:
+                lecon_oid = ObjectId(lecon_id)
+            except:
+                return jsonify({
+                    'success': False,
+                    'error': 'ID de leçon invalide'
+                }), 400
+            
+            lecon = db.lecons.find_one({'_id': lecon_oid})
+            if not lecon:
+                return jsonify({
+                    'success': False,
+                    'error': 'Leçon non trouvée'
+                }), 404
+            
+            # Formater le texte
+            if OCR_AVAILABLE and ocr_agent:
+                formatted_text = ocr_agent.format_text_for_lesson(text, titre or lecon.get('titre'))
+            else:
+                paragraphs = [p.strip() for p in text.split('\n\n') if p.strip()]
+                formatted_text = '\n'.join([f'<p>{p}</p>' for p in paragraphs])
+            
+            # Mettre à jour la leçon
+            update_data = {
+                'contenu': formatted_text
+            }
+            
+            if titre:
+                update_data['titre'] = titre
+            if matiere:
+                update_data['matiere'] = matiere
+            if niveau:
+                update_data['niveau'] = niveau
+            if description:
+                update_data['description'] = description
+            
+            db.lecons.update_one(
+                {'_id': lecon_oid},
+                {'$set': update_data}
+            )
+            
+            return jsonify({
+                'success': True,
+                'message': f'Leçon "{lecon.get("titre", "sans titre")}" mise à jour avec succès',
+                'lecon_id': lecon_id
+            })
+        
+        else:
+            return jsonify({
+                'success': False,
+                'error': f'Action invalide: {action}'
+            }), 400
+    
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': f'Erreur lors de l\'intégration: {str(e)}'
+        }), 500
 
 if __name__ == '__main__':
     port = int(os.getenv('PORT', 80))

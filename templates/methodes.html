@@ -124,6 +124,35 @@
             </div>
         </div>
 
+        <!-- Section Leçons de Calcul Mental -->
+        {% if lecons %}
+        <div class="lecons-section" style="margin-top: 50px;">
+            <div class="section-header">
+                <h2 class="section-title">📚 Leçons de Calcul Mental</h2>
+                <p class="section-subtitle">Aram dit : "Apprends les stratégies de calcul mental !" 🧠</p>
+            </div>
+            <div class="methodes-grid">
+                {% for lecon in lecons %}
+                <div class="methode-card" data-lecon="{{ lecon.id }}">
+                    <div class="methode-header">
+                        <div class="methode-icon">
+                            <i class="fas fa-{{ lecon.icone }}"></i>
+                        </div>
+                        <h2>{{ lecon.nom }}</h2>
+                        <p class="methode-subtitle">Aram dit : "{{ lecon.description }}"</p>
+                    </div>
+                    <div class="methode-content">
+                        <div class="calcul-exemple">{{ lecon.description }}</div>
+                        <button class="btn btn-methode" onclick="ouvrirLeconCM('{{ lecon.id }}')">
+                            <i class="fas fa-play"></i> Voir la Leçon
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
         <!-- Modal pour afficher la méthode -->
         <div id="methodeModal" class="modal">
             <div class="modal-content">
@@ -2603,6 +2632,79 @@ function fermerJeuMoitie() {
         }
         
         alert(`Aram dit : "${message}"`);
+    }
+}
+
+// Fonction pour ouvrir une leçon de calcul mental
+function ouvrirLeconCM(leconId) {
+    // Mapping des IDs de leçons vers leurs numéros
+    const leconMapping = {
+        'lecon_cm7': 53,
+        'lecon_cm8': 54,
+        'lecon_cm11': 55
+    };
+    
+    const numero = leconMapping[leconId];
+    if (numero) {
+        // Récupérer la leçon depuis l'API
+        fetch(`/api/lecons/${numero}`)
+            .then(response => {
+                if (response.ok) {
+                    return response.json();
+                } else {
+                    // Si la leçon n'est pas dans la DB, utiliser le générateur
+                    return fetch(`/api/exercice/${leconId}`)
+                        .then(r => r.json());
+                }
+            })
+            .then(data => {
+                // Ouvrir la leçon dans une nouvelle fenêtre ou modal
+                window.location.href = `/methodes#${leconId}`;
+                // Ou afficher dans un modal
+                afficherLeconModal(data);
+            })
+            .catch(error => {
+                console.error('Erreur:', error);
+                // Fallback : rediriger vers la page avec l'ancre
+                window.location.href = `/methodes#${leconId}`;
+            });
+    } else {
+        // Fallback : rediriger vers la page avec l'ancre
+        window.location.href = `/methodes#${leconId}`;
+    }
+}
+
+function afficherLeconModal(leconData) {
+    // Créer ou mettre à jour un modal pour afficher la leçon
+    let modal = document.getElementById('leconModal');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'leconModal';
+        modal.className = 'modal';
+        modal.innerHTML = `
+            <div class="modal-content" style="max-width: 900px;">
+                <div class="modal-header">
+                    <h2 id="leconModalTitle">${leconData.titre || leconData.nom}</h2>
+                    <span class="close" onclick="fermerLeconModal()">&times;</span>
+                </div>
+                <div class="modal-body" id="leconModalBody">
+                    ${leconData.contenu || ''}
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    } else {
+        document.getElementById('leconModalTitle').textContent = leconData.titre || leconData.nom;
+        document.getElementById('leconModalBody').innerHTML = leconData.contenu || '';
+    }
+    
+    modal.style.display = 'block';
+}
+
+function fermerLeconModal() {
+    const modal = document.getElementById('leconModal');
+    if (modal) {
+        modal.style.display = 'none';
     }
 }
 

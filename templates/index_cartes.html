@@ -94,10 +94,60 @@
                 <i class="fas fa-star"></i> Nouveautés d'aujourd'hui
             </h2>
             <p class="section-description-cartes" style="color: #78350f; font-size: 1.1rem; max-width: 700px; margin: 0 auto;">
-                Découvre les nouvelles leçons de français avec leurs exercices et jeux chrono ! 🎉
+                Découvre les nouvelles leçons de français et de mathématiques avec leurs exercices et jeux ! 🎉
             </p>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto;">
+            <!-- CM11 : Soustraire 9, 19, 29, 39, 49 -->
+            <div class="carte-methode" onclick="window.location.href='/methodes#lecon_cm11'" style="cursor: pointer; background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.2s;">
+                <div class="carte-header-methode" style="background: linear-gradient(135deg, #d97706, #f59e0b); border-radius: 12px; padding: 20px; margin-bottom: 16px; text-align: center;">
+                    <div class="carte-icon-methode" style="font-size: 3rem; color: white;">
+                        <i class="fas fa-minus-circle"></i>
+                    </div>
+                </div>
+                <div class="carte-body-methode">
+                    <h3 class="carte-titre-methode" style="color: #92400e; margin-bottom: 8px;">CM 11 : Soustraire 9, 19, 29, 39 ou 49</h3>
+                    <p class="carte-description-methode" style="color: #78350f; margin-bottom: 12px;">Stratégie de calcul mental : soustraire 10/20/30/40/50 puis ajouter 1</p>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <span style="background: #fef3c7; color: #92400e; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;">CE1-CE2</span>
+                        <span style="background: #fef3c7; color: #92400e; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;">Math</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Leçon 26 : Passé Composé avec être et avoir -->
+            <div class="carte-lecon" onclick="window.location.href='/francais#lecon-26'" style="cursor: pointer; background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.2s;">
+                <div class="carte-header-lecon" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa); border-radius: 12px; padding: 20px; margin-bottom: 16px; text-align: center;">
+                    <div class="carte-icon-lecon" style="font-size: 3rem; color: white;">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+                <div class="carte-body-lecon">
+                    <h3 class="carte-titre-lecon" style="color: #6b21a8; margin-bottom: 8px;">Leçon 26 : Passé Composé (être/avoir)</h3>
+                    <p class="carte-description-lecon" style="color: #7c3aed; margin-bottom: 12px;">Apprends à utiliser être et avoir au passé composé</p>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <span style="background: #f3e8ff; color: #6b21a8; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;">CE2-CM1</span>
+                        <span style="background: #f3e8ff; color: #6b21a8; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;">Français</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Leçon 27 : Passé Composé des verbes réguliers -->
+            <div class="carte-lecon" onclick="window.location.href='/francais#lecon-27'" style="cursor: pointer; background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.2s;">
+                <div class="carte-header-lecon" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa); border-radius: 12px; padding: 20px; margin-bottom: 16px; text-align: center;">
+                    <div class="carte-icon-lecon" style="font-size: 3rem; color: white;">
+                        <i class="fas fa-book"></i>
+                    </div>
+                </div>
+                <div class="carte-body-lecon">
+                    <h3 class="carte-titre-lecon" style="color: #6b21a8; margin-bottom: 8px;">Leçon 27 : Passé Composé (verbes réguliers)</h3>
+                    <p class="carte-description-lecon" style="color: #7c3aed; margin-bottom: 12px;">Forme le participe passé des verbes réguliers</p>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <span style="background: #f3e8ff; color: #6b21a8; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;">CE2-CM1</span>
+                        <span style="background: #f3e8ff; color: #6b21a8; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;">Français</span>
+                    </div>
+                </div>
+            </div>
             <!-- Leçon 4 : Les formes des phrases -->
             {% for lecon in lecons_fr %}
                 {% if lecon.id == 'lecon_formes_phrases' %}

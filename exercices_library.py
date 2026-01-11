@@ -82,6 +82,20 @@ EXERCICES_DATA = {
         'actif': True,
         'lecon_numero': 54
     },
+    'lecon_cm11': {
+        'id': 'lecon_cm11',
+        'type': 'lecon',
+        'categorie': 'lecons',
+        'matiere': 'Math',
+        'nom': 'CM 11 : Soustraire 9, 19, 29, 39 ou 49',
+        'description': 'Stratégie de calcul mental : soustraire 10/20/30/40/50 puis ajouter 1',
+        'niveau': ['CE1', 'CE2'],
+        'url': '/methodes#lecon-cm11',
+        'icone': 'minus-circle',
+        'couleur': '#d97706',
+        'actif': True,
+        'lecon_numero': 55
+    },
     'methode_double': {
         'id': 'methode_double',
         'type': 'methode',
@@ -437,6 +451,34 @@ EXERCICES_DATA = {
         'couleur': '#065f46',
         'actif': True,
         'lecon_numero': 11
+    },
+    'lecon_passe_compose_etre_avoir': {
+        'id': 'lecon_passe_compose_etre_avoir',
+        'type': 'lecon',
+        'categorie': 'lecons',
+        'matiere': 'Français',
+        'nom': 'Le passé composé avec être et avoir',
+        'description': 'Apprendre à utiliser être et avoir au passé composé',
+        'niveau': ['CE2', 'CM1'],
+        'url': '/francais#lecon-passe-compose-etre-avoir',
+        'icone': 'book',
+        'couleur': '#8b5cf6',
+        'actif': True,
+        'lecon_numero': 26
+    },
+    'lecon_passe_compose_reguliers': {
+        'id': 'lecon_passe_compose_reguliers',
+        'type': 'lecon',
+        'categorie': 'lecons',
+        'matiere': 'Français',
+        'nom': 'Le passé composé des verbes réguliers',
+        'description': 'Formation du participe passé des verbes réguliers',
+        'niveau': ['CE2', 'CM1'],
+        'url': '/francais#lecon-passe-compose-reguliers',
+        'icone': 'book',
+        'couleur': '#8b5cf6',
+        'actif': True,
+        'lecon_numero': 27
     },
     'lecon_pluriel': {
         'id': 'lecon_pluriel',

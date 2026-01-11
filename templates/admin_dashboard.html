@@ -223,11 +223,64 @@
                     {% endif %}
                 </div>
             </div>
+
+            <!-- Gestion des leçons -->
+            <div class="admin-card">
+                <h3 class="admin-card-title">
+                    <i class="fas fa-book"></i> Gestion des Leçons
+                </h3>
+                <div class="lecons-management">
+                    {% if toutes_lecons %}
+                        <div style="max-height: 400px; overflow-y: auto;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: #f8f9fa; border-bottom: 2px solid #dee2e6;">
+                                        <th style="padding: 10px; text-align: left; font-size: 0.9rem;">Numéro</th>
+                                        <th style="padding: 10px; text-align: left; font-size: 0.9rem;">Titre</th>
+                                        <th style="padding: 10px; text-align: left; font-size: 0.9rem;">Matière</th>
+                                        <th style="padding: 10px; text-align: left; font-size: 0.9rem;">Niveau</th>
+                                        <th style="padding: 10px; text-align: center; font-size: 0.9rem;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for lecon in toutes_lecons %}
+                                    <tr style="border-bottom: 1px solid #dee2e6;" id="lecon-row-{{ lecon._id }}">
+                                        <td style="padding: 10px; font-weight: bold;">{{ lecon.get('numero', 'N/A') }}</td>
+                                        <td style="padding: 10px;">{{ lecon.get('titre', 'Sans titre') }}</td>
+                                        <td style="padding: 10px;">
+                                            <span style="padding: 4px 8px; border-radius: 4px; font-size: 0.85rem; 
+                                                {% if lecon.get('matiere') == 'Math' %}background: #e3f2fd; color: #1976d2;
+                                                {% elif lecon.get('matiere') == 'Français' %}background: #fff3e0; color: #f57c00;
+                                                {% else %}background: #f3e5f5; color: #7b1fa2;{% endif %}">
+                                                {{ lecon.get('matiere', 'N/A') }}
+                                            </span>
+                                        </td>
+                                        <td style="padding: 10px;">{{ lecon.get('niveau', 'N/A') }}</td>
+                                        <td style="padding: 10px; text-align: center;">
+                                            <button onclick="supprimerLecon('{{ lecon._id }}', '{{ lecon.get('titre', 'Sans titre')|replace("'", "\\'") }}')" 
+                                                    style="padding: 6px 12px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.85rem;"
+                                                    title="Supprimer cette leçon">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="no-data">Aucune leçon disponible</p>
+                    {% endif %}
+                </div>
+            </div>
         </div>
     </div>
 
     <!-- Actions rapides -->
     <div class="admin-actions">
+        <a href="{{ url_for('admin_ocr') }}" class="btn btn-primary" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+            <i class="fas fa-scanner"></i> Agent OCR
+        </a>
         <a href="{{ url_for('index') }}" class="btn btn-primary">
             <i class="fas fa-home"></i> Retour à l'accueil
         </a>
@@ -512,6 +565,61 @@
         grid-template-columns: 1fr;
     }
 }
+
+.lecons-management {
+    margin-top: 10px;
+}
+
+.lecons-management table {
+    font-size: 0.9rem;
+}
+
+.lecons-management button:hover {
+    background: #c82333 !important;
+    transform: scale(1.05);
+}
 </style>
+
+<script>
+async function supprimerLecon(leconId, titre) {
+    // Confirmation avant suppression
+    if (!confirm(`Êtes-vous sûr de vouloir supprimer la leçon "${titre}" ?\n\nCette action est irréversible.`)) {
+        return;
+    }
+    
+    try {
+        const response = await fetch(`/api/admin/lecons/${leconId}/delete`, {
+            method: 'DELETE',
+            credentials: 'include'
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            // Supprimer la ligne du tableau
+            const row = document.getElementById(`lecon-row-${leconId}`);
+            if (row) {
+                row.style.transition = 'opacity 0.3s';
+                row.style.opacity = '0';
+                setTimeout(() => {
+                    row.remove();
+                }, 300);
+            }
+            
+            // Afficher un message de succès
+            alert('✅ ' + result.message);
+            
+            // Recharger la page après 1 seconde pour mettre à jour les statistiques
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+        } else {
+            alert('❌ Erreur: ' + (result.error || 'Erreur inconnue'));
+        }
+    } catch (error) {
+        alert('❌ Erreur lors de la suppression: ' + error.message);
+    }
+}
+</script>
 {% endblock %}
 

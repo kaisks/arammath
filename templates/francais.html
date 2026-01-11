@@ -177,6 +177,38 @@
                             </button>
                         </div>
                     </div>
+
+                    <div class="lecon-card" data-lecon="26">
+                        <div class="lecon-header">
+                            <div class="lecon-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h3>Leçon 26: Passé Composé (être/avoir)</h3>
+                            <p class="lecon-subtitle">Aram dit : "Apprends à utiliser être et avoir !" ⏳</p>
+                        </div>
+                        <div class="lecon-content">
+                            <div class="lecon-exemple">j'ai mangé, je suis allé(e)...</div>
+                            <button class="btn btn-lecon" onclick="ouvrirLecon(26)">
+                                <i class="fas fa-play"></i> Voir la Leçon
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lecon-card" data-lecon="27">
+                        <div class="lecon-header">
+                            <div class="lecon-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h3>Leçon 27: Passé Composé (verbes réguliers)</h3>
+                            <p class="lecon-subtitle">Aram dit : "Forme le participe passé !" 📝</p>
+                        </div>
+                        <div class="lecon-content">
+                            <div class="lecon-exemple">manger → mangé, finir → fini, vendre → vendu</div>
+                            <button class="btn btn-lecon" onclick="ouvrirLecon(27)">
+                                <i class="fas fa-play"></i> Voir la Leçon
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -247,6 +279,38 @@
                         <div class="lecon-game-content">
                             <div class="lecon-game-exemple">chat → ...</div>
                             <button class="btn btn-lecon-game" onclick="commencerJeuLecon(25)">
+                                <i class="fas fa-play"></i> Jouer
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lecon-game-card" data-lecon="26">
+                        <div class="lecon-game-header">
+                            <div class="lecon-game-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h3>Jeu : Passé Composé (être/avoir)</h3>
+                            <p class="lecon-game-subtitle">Aram dit : "Conjugue avec être ou avoir !" ⏳</p>
+                        </div>
+                        <div class="lecon-game-content">
+                            <div class="lecon-game-exemple">je ... (manger au passé composé)</div>
+                            <button class="btn btn-lecon-game" onclick="commencerJeuLecon(26)">
+                                <i class="fas fa-play"></i> Jouer
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lecon-game-card" data-lecon="27">
+                        <div class="lecon-game-header">
+                            <div class="lecon-game-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h3>Jeu : Passé Composé (verbes réguliers)</h3>
+                            <p class="lecon-game-subtitle">Aram dit : "Trouve le participe passé !" 📝</p>
+                        </div>
+                        <div class="lecon-game-content">
+                            <div class="lecon-game-exemple">manger → ...</div>
+                            <button class="btn btn-lecon-game" onclick="commencerJeuLecon(27)">
                                 <i class="fas fa-play"></i> Jouer
                             </button>
                         </div>
@@ -936,21 +1000,45 @@ function arreterJeuChrono() {
 
 // Fonctions pour les leçons interactives
 function ouvrirLecon(leconId) {
-    const leconData = getLeconData(leconId);
-    
+    // Essayer de récupérer depuis l'API d'abord
+    fetch(`/api/lecons/${leconId}`)
+        .then(response => {
+            if (response.ok) {
+                return response.json();
+            } else {
+                // Fallback sur les données locales
+                const leconData = getLeconData(leconId);
+                afficherLecon(leconData);
+                return null;
+            }
+        })
+        .then(data => {
+            if (data) {
+                // Utiliser les données de l'API
+                document.getElementById('leconNumber').textContent = data.numero || leconId;
+                document.getElementById('leconDetailTitle').textContent = data.titre || 'Leçon';
+                document.getElementById('leconDetailSubtitle').textContent = `Aram dit : "${data.description || 'Apprends avec moi !'}"`;
+                document.getElementById('leconDetailContent').innerHTML = data.contenu || '';
+            }
+            document.getElementById('leconDetailSection').style.display = 'block';
+            document.getElementById('leconDetailSection').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'start' 
+            });
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            // Fallback sur les données locales
+            const leconData = getLeconData(leconId);
+            afficherLecon(leconData);
+        });
+}
+
+function afficherLecon(leconData) {
     document.getElementById('leconNumber').textContent = leconData.number;
     document.getElementById('leconDetailTitle').textContent = leconData.title;
     document.getElementById('leconDetailSubtitle').textContent = `Aram dit : "${leconData.subtitle}"`;
-    
     document.getElementById('leconDetailContent').innerHTML = leconData.content;
-    
-    document.getElementById('leconDetailSection').style.display = 'block';
-    
-    // Scroll vers la section
-    document.getElementById('leconDetailSection').scrollIntoView({ 
-        behavior: 'smooth', 
-        block: 'start' 
-    });
 }
 
 function fermerLecon() {
@@ -1159,6 +1247,96 @@ function getLeconData(leconId) {
                     <button class="demo-button" onclick="showPlural('bijou', 'bijoux')">bijou</button>
                     <button class="demo-button" onclick="showPlural('nez', 'nez')">nez</button>
                     <div class="result" id="pluralResult"></div>
+                </div>
+            `
+        },
+        26: {
+            number: 26,
+            title: "⏳ Le Passé Composé avec Être et Avoir",
+            subtitle: "Apprends à utiliser être et avoir au passé composé",
+            content: `
+                <div class="passe-compose-lesson">
+                    <h3>Qu'est-ce que le passé composé ?</h3>
+                    <p>Le passé composé indique une action qui s'est passée <strong>dans le passé</strong> et qui est terminée.</p>
+                    
+                    <h3>Les deux auxiliaires</h3>
+                    <p>Le passé composé se forme avec <strong>être</strong> ou <strong>avoir</strong> + le participe passé.</p>
+                    
+                    <div class="auxiliaire-box" style="background: #fef3c7; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                        <h4>📘 Avec AVOIR</h4>
+                        <p>La plupart des verbes utilisent <strong>avoir</strong> :</p>
+                        <ul>
+                            <li>J'<strong>ai mangé</strong></li>
+                            <li>Tu <strong>as joué</strong></li>
+                            <li>Il <strong>a parlé</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="auxiliaire-box" style="background: #dbeafe; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                        <h4>📗 Avec ÊTRE</h4>
+                        <p>Certains verbes utilisent <strong>être</strong> :</p>
+                        <ul>
+                            <li>Je suis <strong>allé(e)</strong></li>
+                            <li>Tu es <strong>venu(e)</strong></li>
+                            <li>Il est <strong>parti</strong></li>
+                        </ul>
+                        <p><strong>💡 Astuce :</strong> Avec être, le participe passé s'accorde avec le sujet !</p>
+                    </div>
+                    
+                    <h3>Verbes qui utilisent ÊTRE</h3>
+                    <p>Les verbes de mouvement : aller, venir, partir, arriver, entrer, sortir, monter, descendre, rester, tomber, naître, mourir...</p>
+                    <p><strong>Astuce :</strong> Pense à la maison d'être ! 🏠</p>
+                </div>
+            `
+        },
+        27: {
+            number: 27,
+            title: "📝 Le Passé Composé des Verbes Réguliers",
+            subtitle: "Forme le participe passé des verbes réguliers",
+            content: `
+                <div class="passe-compose-reguliers-lesson">
+                    <h3>Les trois groupes de verbes réguliers</h3>
+                    
+                    <div class="groupe-box" style="background: #f0fdf4; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                        <h4>1️⃣ Verbes en -ER (1er groupe)</h4>
+                        <p><strong>Règle :</strong> On remplace -er par <strong>-é</strong></p>
+                        <ul>
+                            <li><strong>manger</strong> → mangé</li>
+                            <li><strong>jouer</strong> → joué</li>
+                            <li><strong>chanter</strong> → chanté</li>
+                        </ul>
+                        <p><strong>Exemple :</strong> J'ai <strong>mangé</strong> une pomme.</p>
+                    </div>
+                    
+                    <div class="groupe-box" style="background: #f0fdf4; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                        <h4>2️⃣ Verbes en -IR (2ème groupe)</h4>
+                        <p><strong>Règle :</strong> On remplace -ir par <strong>-i</strong></p>
+                        <ul>
+                            <li><strong>finir</strong> → fini</li>
+                            <li><strong>choisir</strong> → choisi</li>
+                            <li><strong>réussir</strong> → réussi</li>
+                        </ul>
+                        <p><strong>Exemple :</strong> Il a <strong>fini</strong> ses devoirs.</p>
+                    </div>
+                    
+                    <div class="groupe-box" style="background: #f0fdf4; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                        <h4>3️⃣ Verbes en -RE (3ème groupe)</h4>
+                        <p><strong>Règle :</strong> On remplace -re par <strong>-u</strong></p>
+                        <ul>
+                            <li><strong>vendre</strong> → vendu</li>
+                            <li><strong>attendre</strong> → attendu</li>
+                            <li><strong>répondre</strong> → répondu</li>
+                        </ul>
+                        <p><strong>Exemple :</strong> Vous avez <strong>vendu</strong> votre vélo.</p>
+                    </div>
+                    
+                    <h3>💡 Astuce pour retenir</h3>
+                    <ul>
+                        <li>Verbe en <strong>-er</strong> → participe en <strong>-é</strong></li>
+                        <li>Verbe en <strong>-ir</strong> → participe en <strong>-i</strong></li>
+                        <li>Verbe en <strong>-re</strong> → participe en <strong>-u</strong></li>
+                    </ul>
+                    <p><strong>Rappel :</strong> La plupart des verbes réguliers utilisent <strong>avoir</strong> comme auxiliaire !</p>
                 </div>
             `
         }
@@ -1383,6 +1561,47 @@ function genererQuestionJeuLecon(leconId) {
             question = `Quel est le pluriel de "${nomChoisi.singulier}" ?`;
             reponseCorrecte = nomChoisi.pluriel.toLowerCase();
             messageAram = "Parfait ! Tu maîtrises le pluriel ! 🔢";
+            break;
+            
+        case 26: // Le Passé Composé avec être et avoir
+            const personnesPC = [
+                { label: 'je', key: 'je', auxEtre: 'suis', auxAvoir: 'ai' },
+                { label: 'tu', key: 'tu', auxEtre: 'es', auxAvoir: 'as' },
+                { label: 'il/elle', key: 'il', auxEtre: 'est', auxAvoir: 'a' },
+                { label: 'nous', key: 'nous', auxEtre: 'sommes', auxAvoir: 'avons' },
+                { label: 'vous', key: 'vous', auxEtre: 'êtes', auxAvoir: 'avez' },
+                { label: 'ils/elles', key: 'ils', auxEtre: 'sont', auxAvoir: 'ont' }
+            ];
+            const verbesPC = [
+                { verbe: 'manger', auxiliaire: 'avoir', pp: 'mangé' },
+                { verbe: 'jouer', auxiliaire: 'avoir', pp: 'joué' },
+                { verbe: 'aller', auxiliaire: 'être', pp: 'allé(e)' },
+                { verbe: 'venir', auxiliaire: 'être', pp: 'venu(e)' },
+                { verbe: 'partir', auxiliaire: 'être', pp: 'parti(e)' },
+                { verbe: 'arriver', auxiliaire: 'être', pp: 'arrivé(e)' }
+            ];
+            const vPC = verbesPC[Math.floor(Math.random() * verbesPC.length)];
+            const pPC = personnesPC[Math.floor(Math.random() * personnesPC.length)];
+            const auxiliaire = vPC.auxiliaire === 'être' ? pPC.auxEtre : pPC.auxAvoir;
+            question = `Conjugue le verbe "${vPC.verbe}" à <strong>${pPC.label}</strong> au passé composé :`;
+            reponseCorrecte = `${auxiliaire} ${vPC.pp}`.toLowerCase();
+            messageAram = "Excellent ! Tu maîtrises le passé composé ! ⏳";
+            break;
+            
+        case 27: // Le Passé Composé des verbes réguliers
+            const verbesReguliers = [
+                { verbe: 'manger', pp: 'mangé', groupe: '1er groupe (-er)' },
+                { verbe: 'jouer', pp: 'joué', groupe: '1er groupe (-er)' },
+                { verbe: 'chanter', pp: 'chanté', groupe: '1er groupe (-er)' },
+                { verbe: 'finir', pp: 'fini', groupe: '2ème groupe (-ir)' },
+                { verbe: 'choisir', pp: 'choisi', groupe: '2ème groupe (-ir)' },
+                { verbe: 'vendre', pp: 'vendu', groupe: '3ème groupe (-re)' },
+                { verbe: 'attendre', pp: 'attendu', groupe: '3ème groupe (-re)' }
+            ];
+            const vReg = verbesReguliers[Math.floor(Math.random() * verbesReguliers.length)];
+            question = `Quel est le participe passé du verbe "${vReg.verbe}" (${vReg.groupe}) ?`;
+            reponseCorrecte = vReg.pp.toLowerCase();
+            messageAram = "Parfait ! Tu connais les participes passés ! 📝";
             break;
     }
     
