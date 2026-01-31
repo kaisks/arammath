@@ -2638,6 +2638,14 @@ def generer_contenu_lecon_generique(exercice):
             'description': 'Stratégie de calcul mental : soustraire 10/20/30/40/50 puis ajouter 1',
             'generateur': lambda: generer_contenu_lecon_cm11()
         },
+        'lecon_mesures_cm_mm': {
+            'numero': 56,
+            'titre': 'Mesures : centimètre et millimètre',
+            'matiere': 'Math',
+            'niveau': 'CE1-CE2',
+            'description': 'Comprendre les unités cm et mm, et convertir entre elles',
+            'generateur': lambda: generer_contenu_lecon_mesures_cm_mm()
+        },
         'lecon_anglais_poeme': {
             'numero': None,
             'titre': 'Poème anglais',
@@ -3006,6 +3014,10 @@ def generer_contenu_lecon_cm9():
 def generer_contenu_lecon_cm11():
     """Génère le contenu HTML pour CM 11 : Soustraire 9, 19, 29, 39, 49"""
     return render_template('lecon_cm11.html')
+
+def generer_contenu_lecon_mesures_cm_mm():
+    """Génère le contenu HTML pour la leçon cm / mm"""
+    return render_template('lecon_mesures_cm_mm.html')
 
 def generer_contenu_lecon_passe_compose_etre_avoir():
     """Génère le contenu HTML pour la leçon sur le passé composé avec être et avoir"""
@@ -3558,6 +3570,100 @@ def generer_pdf_entrainement_cm11():
     buffer.seek(0)
     return buffer
 
+def generer_pdf_entrainement_mesures_cm_mm():
+    """Génère un PDF d'entraînement pour les mesures cm / mm"""
+    if not REPORTLAB_AVAILABLE:
+        return None
+    
+    buffer = BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=A4,
+                            rightMargin=2*cm, leftMargin=2*cm,
+                            topMargin=2*cm, bottomMargin=2*cm)
+    
+    styles = getSampleStyleSheet()
+    title_style = ParagraphStyle(
+        'CustomTitle',
+        parent=styles['Heading1'],
+        fontSize=22,
+        textColor=colors.HexColor('#0f766e'),
+        spaceAfter=24,
+        alignment=1
+    )
+    heading_style = ParagraphStyle(
+        'CustomHeading',
+        parent=styles['Heading2'],
+        fontSize=16,
+        textColor=colors.HexColor('#0f766e'),
+        spaceAfter=12,
+        spaceBefore=18
+    )
+    normal_style = styles['Normal']
+    normal_style.fontSize = 12
+    normal_style.leading = 16
+    
+    story = []
+    story.append(Paragraph("Mesures : centimètre et millimètre", title_style))
+    story.append(Paragraph("Objectif : lire des longueurs et convertir cm ↔ mm", 
+                          ParagraphStyle('Subtitle', parent=normal_style, fontSize=13, 
+                                         textColor=colors.HexColor('#0f766e'), alignment=1)))
+    story.append(Spacer(1, 0.4*cm))
+    
+    story.append(Paragraph("📌 Rappel", heading_style))
+    story.append(Paragraph("<b>1 cm = 10 mm</b>. Le centimètre est dix fois plus grand que le millimètre.", normal_style))
+    story.append(Spacer(1, 0.3*cm))
+    
+    story.append(Paragraph("📝 Exercices d'entraînement", heading_style))
+    
+    exercices = []
+    # 10 conversions cm -> mm
+    for i in range(10):
+        cm_val = random.randint(1, 9)
+        mm_val = cm_val * 10
+        exercices.append([
+            f"{i+1}. {cm_val} cm = ____ mm",
+            "× 10",
+            f"Réponse : {mm_val} mm"
+        ])
+    
+    # 10 conversions mm -> cm et mm
+    for i in range(10, 20):
+        mm_total = random.randint(12, 98)
+        cm_val = mm_total // 10
+        mm_reste = mm_total % 10
+        exercices.append([
+            f"{i+1}. {mm_total} mm = ____ cm ____ mm",
+            "÷ 10",
+            f"Réponse : {cm_val} cm {mm_reste} mm"
+        ])
+    
+    data = [["Exercice", "Indice", "Réponse"]]
+    data.extend(exercices)
+    
+    table = Table(data, colWidths=[8*cm, 3*cm, 4*cm])
+    table.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#0f766e')),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
+        ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
+        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+        ('FONTSIZE', (0, 0), (-1, 0), 12),
+        ('BOTTOMPADDING', (0, 0), (-1, 0), 10),
+        ('BACKGROUND', (0, 1), (-1, -1), colors.beige),
+        ('GRID', (0, 0), (-1, -1), 1, colors.black),
+        ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#f0fdfa')]),
+    ]))
+    
+    story.append(table)
+    story.append(Spacer(1, 0.5*cm))
+    
+    story.append(Paragraph("<i>Note : Les réponses sont fournies pour vérification. "
+                          "Essaie de résoudre les exercices avant de regarder les réponses !</i>", 
+                          ParagraphStyle('Note', parent=normal_style, fontSize=10, 
+                                        textColor=colors.grey, fontName='Helvetica-Oblique')))
+    
+    doc.build(story)
+    buffer.seek(0)
+    return buffer
+
 @app.route('/api/pdf-entrainement/<lecon_id>')
 def telecharger_pdf_entrainement(lecon_id):
     """Route pour télécharger le PDF d'entraînement"""
@@ -3579,6 +3685,9 @@ def telecharger_pdf_entrainement(lecon_id):
     elif lecon_id == 'lecon_cm11':
         pdf_buffer = generer_pdf_entrainement_cm11()
         filename = 'entrainement_cm11.pdf'
+    elif lecon_id == 'lecon_mesures_cm_mm':
+        pdf_buffer = generer_pdf_entrainement_mesures_cm_mm()
+        filename = 'entrainement_mesures_cm_mm.pdf'
     else:
         return jsonify({'error': 'Leçon non trouvée'}), 404
     

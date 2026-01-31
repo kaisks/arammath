@@ -462,6 +462,35 @@ body::before {
     margin-bottom: 60px;
 }
 
+.section-link-programme {
+    text-align: center;
+    margin-top: -40px;
+    margin-bottom: 0;
+}
+
+.section-link-programme .link-programme {
+    display: inline-block;
+    padding: 8px 16px;
+    background: rgba(99, 102, 241, 0.12);
+    color: var(--primary-color);
+    border-radius: var(--border-radius-sm);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.section-link-programme .link-programme:hover {
+    background: rgba(99, 102, 241, 0.2);
+    color: var(--primary-dark);
+}
+
+.section-link-programme .link-sep {
+    margin: 0 10px;
+    color: var(--text-light);
+    font-weight: 300;
+}
+
 .features-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -2526,6 +2555,448 @@ body::before {
     text-align: center;
     margin-bottom: 40px;
     font-size: 1.1rem;
+}
+
+/* Programme d'accompagnement (parents / enseignants) */
+.programme-accompagnement-section {
+    margin-top: 50px;
+    padding: 40px 0 50px;
+    background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.programme-accompagnement-section .section-header {
+    margin-bottom: 36px;
+}
+
+.programme-axes {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.programme-axe {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border-left: 4px solid var(--primary-color);
+    transition: var(--transition);
+}
+
+.programme-axe:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.programme-axe-conseils {
+    border-left-color: var(--success-color);
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+}
+
+.programme-axe-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: rgba(99, 102, 241, 0.06);
+    border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+}
+
+.programme-axe-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-radius: var(--border-radius-sm);
+    font-size: 1.2rem;
+}
+
+.programme-axe-conseils .programme-axe-icon {
+    background: linear-gradient(135deg, var(--success-color), #059669);
+}
+
+.programme-axe-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.programme-axe-content {
+    padding: 20px 20px 24px;
+}
+
+.programme-sous-axe {
+    margin-bottom: 20px;
+}
+
+.programme-sous-axe:last-child {
+    margin-bottom: 0;
+}
+
+.programme-sous-axe h4 {
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+.programme-sous-axe ul,
+.programme-sous-axe ol {
+    margin: 0 0 0 18px;
+    padding: 0;
+    line-height: 1.65;
+    color: var(--text-secondary);
+}
+
+.programme-sous-axe ul li,
+.programme-sous-axe ol li {
+    margin-bottom: 6px;
+}
+
+.programme-sous-axe p {
+    margin: 0 0 8px 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.programme-sous-axe .grille-verif {
+    list-style: none;
+    margin-left: 0;
+}
+
+.programme-sous-axe .grille-verif li {
+    margin-bottom: 4px;
+    padding-left: 4px;
+}
+
+.programme-sous-axe .etapes-document {
+    list-style: decimal;
+}
+
+/* Jeux du programme */
+.programme-jeux-section {
+    margin-bottom: 40px;
+}
+
+.programme-jeux-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.programme-jeux-subtitle {
+    color: var(--text-secondary);
+    margin: 0 0 16px 0;
+    font-size: 0.95rem;
+}
+
+.programme-jeux-description {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: var(--border-radius-sm);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    border-left: 4px solid var(--primary-color);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.programme-jeux-description p {
+    margin: 0 0 8px 0;
+    line-height: 1.5;
+}
+
+.programme-jeux-description p:last-child {
+    margin-bottom: 0;
+}
+
+.programme-jeux-description strong {
+    color: var(--primary-dark);
+}
+
+.programme-jeux-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.programme-jeu-card {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 2px solid rgba(99, 102, 241, 0.2);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.programme-jeu-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.programme-jeu-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.programme-jeu-card h4 {
+    margin: 0 0 6px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.programme-jeu-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.modal-programme-jeu .modal-content {
+    max-width: 520px;
+}
+
+.programme-jeu-instruction {
+    margin: 0 0 16px 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.programme-jeu-instruction strong {
+    color: var(--primary-dark);
+}
+
+.programme-jeu-input-group {
+    margin-bottom: 14px;
+}
+
+.programme-jeu-input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+
+.programme-jeu-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: var(--border-radius-sm);
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.programme-jeu-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.programme-jeu-feedback {
+    margin-top: 14px;
+    min-height: 24px;
+}
+
+.programme-jeu-timer-choix {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.btn-timer {
+    padding: 12px 20px;
+    font-size: 1rem;
+    border-radius: var(--border-radius-sm);
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-timer:hover {
+    background: var(--primary-dark);
+}
+
+.programme-timer-visuel-zone {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.programme-timer-cercle {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 16px;
+    position: relative;
+}
+
+.programme-timer-cercle svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-cercle-bg {
+    fill: none;
+    stroke: rgba(99, 102, 241, 0.2);
+    stroke-width: 8;
+}
+
+.timer-cercle-progress {
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s linear;
+}
+
+.programme-timer-texte {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 12px;
+}
+
+.programme-jeu-phrase-relecture {
+    background: var(--bg-light);
+    padding: 14px 16px;
+    border-radius: var(--border-radius-sm);
+    margin-bottom: 14px;
+    font-size: 1.05rem;
+    color: var(--text-color);
+}
+
+.programme-jeu-grille {
+    margin-bottom: 14px;
+}
+
+.programme-jeu-grille label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.programme-jeu-grille input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+}
+
+.programme-jeu-dictee-phrase {
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+    padding: 12px;
+    background: var(--bg-light);
+    border-radius: var(--border-radius-sm);
+}
+
+.programme-jeu-dictee-phrase .dictee-choix {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.programme-jeu-choix-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-choix-dictee {
+    padding: 10px 16px;
+    border-radius: var(--border-radius-sm);
+    border: 2px solid var(--primary-color);
+    background: white;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.btn-choix-dictee:hover {
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.programme-jeu-4etapes .programme-etape-q {
+    margin-bottom: 14px;
+}
+
+.programme-jeu-4etapes .programme-etape-q strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--primary-dark);
+}
+
+.programme-jeu-4etapes .programme-jeu-input {
+    margin-top: 4px;
+}
+
+.programme-jeu-trois-choses .programme-jeu-input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.programme-jeu-trois-choses .programme-jeu-input-group label {
+    margin-bottom: 0;
+    min-width: 28px;
+}
+
+.programme-jeu-plan .programme-plan-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.programme-jeu-plan .programme-plan-texte {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: var(--border-radius-sm);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .programme-accompagnement-section {
+        margin-top: 32px;
+        padding: 24px 16px 36px;
+    }
+    .programme-axe-header h3 {
+        font-size: 1.05rem;
+    }
+    .programme-axe-content {
+        padding: 16px;
+    }
+    .programme-jeux-grid {
+        grid-template-columns: 1fr 1fr;
+    }
 }
 
 .lecons-grid {

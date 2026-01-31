@@ -160,6 +160,23 @@
                     </div>
                 </div>
             </div>
+            
+            <!-- Leçon Mesures : centimètre et millimètre -->
+            <div class="carte-methode" onclick="window.location.href='/methodes#lecon_mesures_cm_mm'" style="cursor: pointer; background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.2s;">
+                <div class="carte-header-methode" style="background: linear-gradient(135deg, #10b981, #059669); border-radius: 12px; padding: 20px; margin-bottom: 16px; text-align: center;">
+                    <div class="carte-icon-methode" style="font-size: 3rem; color: white;">
+                        <i class="fas fa-ruler"></i>
+                    </div>
+                </div>
+                <div class="carte-body-methode">
+                    <h3 class="carte-titre-methode" style="color: #065f46; margin-bottom: 8px;">Mesures : centimètre et millimètre</h3>
+                    <p class="carte-description-methode" style="color: #047857; margin-bottom: 12px;">Apprends à mesurer avec le centimètre (cm) et le millimètre (mm)</p>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <span style="background: #d1fae5; color: #065f46; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;">CE2</span>
+                        <span style="background: #d1fae5; color: #065f46; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;">Math</span>
+                    </div>
+                </div>
+            </div>
             <!-- Leçon 4 : Les formes des phrases -->
             {% for lecon in lecons_fr %}
                 {% if lecon.id == 'lecon_formes_phrases' %}

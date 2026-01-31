@@ -1,0 +1,166 @@
+<div class="lecon-mesures-cm-mm">
+    <style>
+        .lecon-mesures-cm-mm .container { max-width: 1000px; margin: 0 auto; padding: 8px 12px; }
+        .lecon-mesures-cm-mm .header { text-align: center; padding: 16px 12px; background: linear-gradient(135deg, #ccfbf1, #99f6e4); border-radius: 12px; border-left: 5px solid #0f766e; margin-bottom: 12px; }
+        .lecon-mesures-cm-mm .header h1 { margin: 0; color: #115e59; font-size: 24px; }
+        .lecon-mesures-cm-mm .subtitle { color: #0f766e; margin: 6px 0 0; font-size: 14px; }
+        .lecon-mesures-cm-mm .section { background: #ffffff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin: 10px 0; padding: 12px; }
+        .lecon-mesures-cm-mm .section h2 { margin: 0 0 8px; color: #0f766e; font-size: 18px; }
+        .lecon-mesures-cm-mm p, .lecon-mesures-cm-mm li { color: #1f2937; line-height: 1.6; font-size: 14px; }
+        .lecon-mesures-cm-mm .callout { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 10px; margin-top: 8px; }
+        .lecon-mesures-cm-mm .example { background: #ccfbf1; border-left: 4px solid #0f766e; padding: 10px; border-radius: 8px; margin: 8px 0; }
+        .lecon-mesures-cm-mm .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+        .lecon-mesures-cm-mm .quiz-card { background: #ffffff; border-radius: 12px; border: 1px solid #e5e7eb; padding: 12px; }
+        .lecon-mesures-cm-mm .quiz-card h3 { margin: 0 0 8px; color: #111827; font-size: 16px; }
+        .lecon-mesures-cm-mm .input { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; outline: none; }
+        .lecon-mesures-cm-mm .btn { background: #0f766e; color: #fff; padding: 10px 14px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; transition: transform .05s ease; }
+        .lecon-mesures-cm-mm .btn:hover { transform: translateY(-1px); }
+        .lecon-mesures-cm-mm .result { margin-top: 8px; font-weight: 600; }
+        .lecon-mesures-cm-mm .ok { color: #059669; }
+        .lecon-mesures-cm-mm .ko { color: #dc2626; }
+        .lecon-mesures-cm-mm .mini { font-size: 12px; color: #374151; }
+        .lecon-mesures-cm-mm .retention { background: linear-gradient(135deg, #0f766e, #14b8a6); color: white; text-align: center; padding: 12px; border-radius: 12px; }
+        .lecon-mesures-cm-mm .badge { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; background: #0f766e; color: white; font-size: 12px; font-weight: 700; }
+        .lecon-mesures-cm-mm .ruler-line { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; background: #f0fdfa; padding: 8px; border-radius: 8px; }
+    </style>
+
+    <div class="container">
+        <div class="header">
+            <h1>📏 Mesures : centimètre et millimètre</h1>
+            <p class="subtitle">Connaître et utiliser les unités cm et mm</p>
+        </div>
+
+        <div class="section">
+            <h2>🧠 Ce qu'il faut savoir</h2>
+            <p>Le millimètre (<strong>mm</strong>) est une unité de longueur plus petite que le centimètre (<strong>cm</strong>).</p>
+            <div class="callout">
+                <p><strong>Règle importante :</strong> <span class="badge">1 cm = 10 mm</span></p>
+                <p>Le centimètre est <strong>dix fois plus grand</strong> que le millimètre.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔁 Convertir cm ↔ mm</h2>
+            <div class="grid">
+                <div class="example">
+                    <p><strong>Pour passer de cm à mm :</strong></p>
+                    <p>Je multiplie par 10.</p>
+                    <p><strong>Exemple :</strong> 3 cm = 30 mm</p>
+                </div>
+                <div class="example">
+                    <p><strong>Pour passer de mm à cm :</strong></p>
+                    <p>Je partage en dizaines.</p>
+                    <p><strong>Exemple :</strong> 48 mm = 4 cm 8 mm</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📐 Lire une règle</h2>
+            <p>Sur une règle, chaque petite graduation vaut <strong>1 mm</strong> et chaque grand trait vaut <strong>1 cm</strong>.</p>
+            <div class="example">
+                <p><strong>Exemple :</strong> La longueur est de <strong>6 cm 1 mm</strong>.</p>
+                <div class="ruler-line">
+                    <span>6 cm</span>
+                    <span>+</span>
+                    <span>1 mm</span>
+                    <span>=</span>
+                    <span><strong>61 mm</strong></span>
+                </div>
+            </div>
+            <div class="example">
+                <p><strong>Exemple :</strong> La longueur est de <strong>4 cm 8 mm</strong>.</p>
+                <div class="ruler-line">
+                    <span>4 cm</span>
+                    <span>+</span>
+                    <span>8 mm</span>
+                    <span>=</span>
+                    <span><strong>48 mm</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="quiz-card">
+                <h3>🧪 Entraîne-toi !</h3>
+                <p>Fais les conversions et vérifie ta réponse.</p>
+                <div id="quiz-cm-mm"></div>
+            </div>
+        </div>
+
+        <div class="retention">
+            <p><strong>💡 À retenir :</strong> 1 cm = 10 mm. Pour convertir, j'utilise ×10 ou je partage en dizaines.</p>
+        </div>
+
+        <div class="section" style="text-align: center; margin-top: 20px;">
+            <a href="/api/pdf-entrainement/lecon_mesures_cm_mm" class="btn" style="background: #0f766e; color: white; text-decoration: none; display: inline-block; padding: 12px 24px; border-radius: 8px; font-weight: 600;">
+                📥 Télécharger le PDF d'entraînement
+            </a>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const container = document.currentScript.closest('.lecon-mesures-cm-mm');
+            const quizDiv = container.querySelector('#quiz-cm-mm');
+            
+            const exercices = [
+                { q: '3 cm = ? mm', r: '30', hint: '3 × 10' },
+                { q: '7 cm = ? mm', r: '70', hint: '7 × 10' },
+                { q: '25 mm = ? cm ? mm', r: '2 cm 5 mm', hint: '2 dizaines et 5 unités' },
+                { q: '48 mm = ? cm ? mm', r: '4 cm 8 mm', hint: '4 dizaines et 8 unités' },
+                { q: '6 cm 1 mm = ? mm', r: '61', hint: '6 cm = 60 mm' },
+                { q: '4 cm 8 mm = ? mm', r: '48', hint: '4 cm = 40 mm' }
+            ];
+            
+            let currentIndex = 0;
+            let score = 0;
+            
+            function afficherExercice() {
+                if (currentIndex >= exercices.length) {
+                    quizDiv.innerHTML = `
+                        <div style="text-align: center; padding: 20px;">
+                            <h3 style="color: #059669;">🎉 Bravo !</h3>
+                            <p>Tu as terminé ! Score : ${score}/${exercices.length}</p>
+                            <button class="btn" onclick="location.reload()">Recommencer</button>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const ex = exercices[currentIndex];
+                quizDiv.innerHTML = `
+                    <div style="margin-bottom: 12px;">
+                        <p style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">${ex.q}</p>
+                        <p class="mini">💡 Astuce : ${ex.hint}</p>
+                    </div>
+                    <input type="text" class="input" id="reponse-cm-mm" placeholder="Ta réponse" style="max-width: 220px; margin-bottom: 8px;">
+                    <br>
+                    <button class="btn" onclick="verifierReponseCmMm()">Vérifier</button>
+                    <div class="result" id="result-cm-mm"></div>
+                `;
+            }
+            
+            window.verifierReponseCmMm = function() {
+                const input = container.querySelector('#reponse-cm-mm');
+                const resultDiv = container.querySelector('#result-cm-mm');
+                const reponse = input.value.trim().toLowerCase();
+                const ex = exercices[currentIndex];
+                const bonne = ex.r.toLowerCase();
+                
+                if (reponse === bonne) {
+                    resultDiv.innerHTML = `<span class="ok">✅ Correct !</span>`;
+                    score++;
+                    setTimeout(() => {
+                        currentIndex++;
+                        afficherExercice();
+                    }, 1200);
+                } else {
+                    resultDiv.innerHTML = `<span class="ko">❌ Pas tout à fait. Réessaie !</span>`;
+                }
+            };
+            
+            afficherExercice();
+        })();
+    </script>
+</div>

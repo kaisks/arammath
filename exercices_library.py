@@ -96,6 +96,20 @@ EXERCICES_DATA = {
         'actif': True,
         'lecon_numero': 55
     },
+    'lecon_mesures_cm_mm': {
+        'id': 'lecon_mesures_cm_mm',
+        'type': 'lecon',
+        'categorie': 'lecons',
+        'matiere': 'Math',
+        'nom': 'Mesures : centimètre et millimètre',
+        'description': 'Comprendre les unités cm et mm, et convertir entre elles',
+        'niveau': ['CE1', 'CE2'],
+        'url': '/methodes#lecon-mesures-cm-mm',
+        'icone': 'ruler',
+        'couleur': '#0f766e',
+        'actif': True,
+        'lecon_numero': 56
+    },
     'methode_double': {
         'id': 'methode_double',
         'type': 'methode',
@@ -257,6 +271,19 @@ EXERCICES_DATA = {
         'url': '/methodes#jeu-chrono-ajouter-9',
         'icone': 'stopwatch',
         'couleur': '#1e40af',
+        'actif': True
+    },
+    'jeu_mesures_cm_mm': {
+        'id': 'jeu_mesures_cm_mm',
+        'type': 'jeu',
+        'categorie': 'jeux',
+        'matiere': 'Math',
+        'nom': 'Jeu des mesures (cm / mm)',
+        'description': 'Convertis et lis des mesures en centimètres et millimètres',
+        'niveau': ['CE1', 'CE2'],
+        'url': '/methodes#jeu-mesures-cm-mm',
+        'icone': 'ruler-combined',
+        'couleur': '#0f766e',
         'actif': True
     },
     'jeu_chrono_ajouter_8': {

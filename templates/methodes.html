@@ -8,6 +8,11 @@
         <div class="section-header">
             <h1 class="section-title">Math avec Aram</h1>
             <p class="section-subtitle">Aram dit : "Je vais te montrer toutes les méthodes et jouer avec toi !" 🚀</p>
+            <p class="section-link-programme">
+                <a href="#programme-accompagnement" class="link-programme">📋 Programme d'accompagnement (parents / enseignants)</a>
+                <span class="link-sep">·</span>
+                <a href="#jeux-du-programme" class="link-programme">🎮 Jeux du programme (8 jeux)</a>
+            </p>
         </div>
 
         <div class="methodes-grid">
@@ -470,6 +475,17 @@
                             <i class="fas fa-coins"></i> Jouer
                         </button>
                     </div>
+                    
+                    <div class="jeu-card">
+                        <div class="jeu-icon">
+                            <i class="fas fa-ruler-combined"></i>
+                        </div>
+                        <h3>Jeu des Mesures (cm / mm)</h3>
+                        <p>Convertis et lis des longueurs en centimètres et millimètres ! 📏</p>
+                        <button class="btn btn-jeu" onclick="commencerJeuMesures()">
+                            <i class="fas fa-play"></i> Jouer
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -839,6 +855,363 @@
                 
                 <div id="celebrationMoitie" class="celebration-moitie">
                     <!-- Animation de célébration -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Interface du Jeu des Mesures -->
+        <div id="jeuMesuresInterface" class="jeu-methode-interface" style="display: none;">
+            <div class="jeu-methode-container">
+                <div class="jeu-methode-header">
+                    <h2 class="jeu-methode-title">📏 Mesures cm / mm avec Aram</h2>
+                    <div class="jeu-methode-score">
+                        <div class="score-item-methode">
+                            <i class="fas fa-star"></i>
+                            <span id="scoreMesures">0</span> points
+                        </div>
+                        <div class="score-item-methode">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="questionsMesures">0</span> questions
+                        </div>
+                    </div>
+                    <button class="btn btn-close-game" onclick="fermerJeuMesures()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="jeu-methode-content">
+                    <div class="aram-encouragement-methode">
+                        <div class="aram-avatar-game">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <p id="aramEncouragementMesures">Aram dit : "Convertis avec moi ! 📏"</p>
+                    </div>
+                    
+                    <div class="question-soustraction">
+                        <h3 id="questionMesures">Question</h3>
+                        <p id="indiceMesures" style="color: #6b7280; margin-top: 6px;"></p>
+                    </div>
+                    
+                    <div class="reponse-methode">
+                        <input type="text" id="reponseMesures" placeholder="Ta réponse..." autocomplete="off">
+                        <button class="btn btn-primary" onclick="verifierReponseMesures()">
+                            <i class="fas fa-check"></i> Vérifier
+                        </button>
+                    </div>
+                    
+                    <div id="feedbackMesures" class="feedback-methode"></div>
+                    
+                    <div class="jeu-methode-buttons">
+                        <button id="btnNouvelleMesures" class="btn btn-success" onclick="nouvelleQuestionMesures()" style="display: none;">
+                            <i class="fas fa-forward"></i> Question Suivante
+                        </button>
+                        <button class="btn btn-warning" onclick="recommencerJeuMesures()">
+                            <i class="fas fa-redo"></i> Recommencer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Programme d'accompagnement (parents / enseignants) -->
+        <div id="programme-accompagnement" class="programme-accompagnement-section">
+            <div class="section-header">
+                <h2 class="section-title">📋 Programme d'accompagnement</h2>
+                <p class="section-subtitle">Idées et outils pour la maison et la classe — à utiliser après les résultats</p>
+            </div>
+
+            <!-- Jeux du programme d'accompagnement -->
+            <div id="jeux-du-programme" class="programme-jeux-section">
+                <h3 class="programme-jeux-title"><i class="fas fa-gamepad"></i> Jeux du programme d'accompagnement</h3>
+                <p class="programme-jeux-subtitle">Joue avec Aram pour pratiquer chaque axe du programme ! Les 8 jeux s'ouvrent dans un même modal.</p>
+                <div class="programme-jeux-description">
+                    <p><strong>1. Le mot du jour</strong> — Un mot est tiré au sort ; écris une phrase qui le contient.</p>
+                    <p><strong>2. Phrases qui s'allongent</strong> — Partir d'une phrase, ajouter un adjectif puis un lieu.</p>
+                    <p><strong>3. Timer visuel</strong> — Choisis 1, 2, 5 ou 10 min ; cercle qui se vide, bouton Arrêter.</p>
+                    <p><strong>4. Grille de relecture</strong> — Phrase avec erreurs ; coche la grille (majuscule, point, accords) et écris la phrase corrigée.</p>
+                    <p><strong>5. Dictée à choix multiples</strong> — Choisis la bonne orthographe dans la phrase.</p>
+                    <p><strong>6. Questionner le monde (4 étapes)</strong> — Document + 4 champs : Observer, Questionner, Repérer, Répondre.</p>
+                    <p><strong>7. Raconter 3 choses</strong> — Écris 3 choses faites dans la journée.</p>
+                    <p><strong>8. Plan de travail</strong> — Checklist en 3 tâches modifiables avec cases à cocher.</p>
+                </div>
+                <div class="programme-jeux-grid">
+                    <div class="programme-jeu-card" role="button" tabindex="0" onclick="ouvrirJeuProgramme('mot-du-jour')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); ouvrirJeuProgramme('mot-du-jour'); }">
+                        <div class="programme-jeu-icon"><i class="fas fa-book-open"></i></div>
+                        <h4>Le mot du jour</h4>
+                        <p>Utilise le mot dans une phrase</p>
+                    </div>
+                    <div class="programme-jeu-card" role="button" tabindex="0" onclick="ouvrirJeuProgramme('phrases-allongent')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); ouvrirJeuProgramme('phrases-allongent'); }">
+                        <div class="programme-jeu-icon"><i class="fas fa-expand-arrows-alt"></i></div>
+                        <h4>Phrases qui s'allongent</h4>
+                        <p>Ajoute un détail puis un lieu</p>
+                    </div>
+                    <div class="programme-jeu-card" role="button" tabindex="0" onclick="ouvrirJeuProgramme('timer-visuel')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); ouvrirJeuProgramme('timer-visuel'); }">
+                        <div class="programme-jeu-icon"><i class="fas fa-clock"></i></div>
+                        <h4>Timer visuel</h4>
+                        <p>Choisis la durée et concentre-toi</p>
+                    </div>
+                    <div class="programme-jeu-card" role="button" tabindex="0" onclick="ouvrirJeuProgramme('grille-relecture')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); ouvrirJeuProgramme('grille-relecture'); }">
+                        <div class="programme-jeu-icon"><i class="fas fa-check-double"></i></div>
+                        <h4>Grille de relecture</h4>
+                        <p>Vérifie majuscule, point, accords</p>
+                    </div>
+                    <div class="programme-jeu-card" role="button" tabindex="0" onclick="ouvrirJeuProgramme('dictee-choix')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); ouvrirJeuProgramme('dictee-choix'); }">
+                        <div class="programme-jeu-icon"><i class="fas fa-spell-check"></i></div>
+                        <h4>Dictée à choix multiples</h4>
+                        <p>Choisis la bonne orthographe</p>
+                    </div>
+                    <div class="programme-jeu-card" role="button" tabindex="0" onclick="ouvrirJeuProgramme('quatre-etapes')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); ouvrirJeuProgramme('quatre-etapes'); }">
+                        <div class="programme-jeu-icon"><i class="fas fa-file-alt"></i></div>
+                        <h4>Questionner le monde (4 étapes)</h4>
+                        <p>Observer, Questionner, Repérer, Répondre</p>
+                    </div>
+                    <div class="programme-jeu-card" role="button" tabindex="0" onclick="ouvrirJeuProgramme('trois-choses')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); ouvrirJeuProgramme('trois-choses'); }">
+                        <div class="programme-jeu-icon"><i class="fas fa-list-ol"></i></div>
+                        <h4>Raconter 3 choses</h4>
+                        <p>Écris 3 choses de ta journée</p>
+                    </div>
+                    <div class="programme-jeu-card" role="button" tabindex="0" onclick="ouvrirJeuProgramme('plan-travail')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); ouvrirJeuProgramme('plan-travail'); }">
+                        <div class="programme-jeu-icon"><i class="fas fa-tasks"></i></div>
+                        <h4>Plan de travail</h4>
+                        <p>Checklist en 3 étapes</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="programme-axes">
+                <!-- 1. Expression orale -->
+                <div class="programme-axe">
+                    <div class="programme-axe-header">
+                        <span class="programme-axe-icon"><i class="fas fa-comments"></i></span>
+                        <h3>1. Développer l'expression orale</h3>
+                    </div>
+                    <div class="programme-axe-content">
+                        <div class="programme-sous-axe">
+                            <h4>Enrichissement du vocabulaire</h4>
+                            <ul>
+                                <li>Créer un <strong>carnet de mots nouveaux</strong> avec images et phrases d'exemple</li>
+                                <li>Jeu quotidien : <strong>« le mot du jour »</strong> à utiliser dans une phrase</li>
+                                <li>Lire des histoires ensemble et faire reformuler avec ses propres mots</li>
+                                <li>Utiliser des imagiers thématiques (école, maison, émotions, actions)</li>
+                            </ul>
+                        </div>
+                        <div class="programme-sous-axe">
+                            <h4>Construction de phrases</h4>
+                            <ul>
+                                <li>Commencer par des phrases simples : <strong>Sujet + Verbe + Complément</strong></li>
+                                <li>Utiliser des cartes avec des images pour construire des phrases</li>
+                                <li>Jeu des <strong>« phrases qui s'allongent »</strong> : ajouter progressivement des détails</li>
+                                <li>Exemple : « Le chat dort » → « Le chat noir dort » → « Le chat noir dort sur le canapé »</li>
+                            </ul>
+                        </div>
+                        <div class="programme-sous-axe">
+                            <h4>Exercices ludiques</h4>
+                            <ul>
+                                <li>Raconter sa journée chaque soir (3 choses faites)</li>
+                                <li>Décrire une image pendant 1 minute</li>
+                                <li>Jouer à « Devine ce que je décris »</li>
+                                <li>Utiliser un chronomètre pour parler 30 secondes sur un sujet simple</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Autonomie et concentration -->
+                <div class="programme-axe">
+                    <div class="programme-axe-header">
+                        <span class="programme-axe-icon"><i class="fas fa-brain"></i></span>
+                        <h3>2. Renforcer l'autonomie et la concentration</h3>
+                    </div>
+                    <div class="programme-axe-content">
+                        <div class="programme-sous-axe">
+                            <h4>Structurer le travail</h4>
+                            <ul>
+                                <li>Utiliser un <strong>timer visuel</strong> (Time Timer) pour matérialiser le temps</li>
+                                <li>Découper les tâches en petites étapes avec checklist</li>
+                                <li>Créer un <strong>« plan de travail »</strong> visuel : 1️⃣ 2️⃣ 3️⃣</li>
+                                <li>Alterner activités difficiles (15 min) et pauses actives (5 min)</li>
+                            </ul>
+                        </div>
+                        <div class="programme-sous-axe">
+                            <h4>Aménager l'environnement</h4>
+                            <ul>
+                                <li>Espace de travail dégagé, sans distractions</li>
+                                <li>Utiliser un casque anti-bruit si besoin</li>
+                                <li>Mettre à disposition uniquement le matériel nécessaire</li>
+                                <li>Créer des rituels de début de travail (respiration, objectif du jour)</li>
+                            </ul>
+                        </div>
+                        <div class="programme-sous-axe">
+                            <h4>Développer l'autonomie</h4>
+                            <ul>
+                                <li>Commencer avec de l'aide, puis diminuer progressivement</li>
+                                <li>« D'abord on fait ensemble, puis tu essaies seul »</li>
+                                <li>Valoriser chaque effort d'autonomie, même petit</li>
+                                <li>Utiliser un tableau de réussites quotidiennes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Grammaire et orthographe à l'écrit -->
+                <div class="programme-axe">
+                    <div class="programme-axe-header">
+                        <span class="programme-axe-icon"><i class="fas fa-pen-fancy"></i></span>
+                        <h3>3. Réinvestir la grammaire et l'orthographe à l'écrit</h3>
+                    </div>
+                    <div class="programme-axe-content">
+                        <div class="programme-sous-axe">
+                            <h4>Créer des automatismes</h4>
+                            <p><strong>Relecture guidée avec grille de vérification :</strong></p>
+                            <ul class="grille-verif">
+                                <li>✓ Majuscule au début</li>
+                                <li>✓ Point à la fin</li>
+                                <li>✓ Accords dans le groupe nominal (déterminant-nom-adjectif)</li>
+                                <li>✓ Accord sujet-verbe</li>
+                            </ul>
+                        </div>
+                        <div class="programme-sous-axe">
+                            <h4>Dictées adaptées</h4>
+                            <ul>
+                                <li>Dictées très courtes (2-3 phrases) ciblées sur une difficulté</li>
+                                <li>Dictée à choix multiples (proposer 2-3 orthographes)</li>
+                                <li>Dictée négociée : discuter des erreurs possibles</li>
+                                <li>Autodictée : mémoriser une phrase et l'écrire</li>
+                            </ul>
+                        </div>
+                        <div class="programme-sous-axe">
+                            <h4>Outils compensatoires</h4>
+                            <ul>
+                                <li>Référentiels personnalisés (affiches, cartes mémo)</li>
+                                <li>Code couleur : déterminant / nom / adjectif en couleurs</li>
+                                <li>Tableaux de conjugaison plastifiés sur le bureau</li>
+                                <li>Liste de mots-outils fréquents à disposition</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Numération -->
+                <div class="programme-axe">
+                    <div class="programme-axe-header">
+                        <span class="programme-axe-icon"><i class="fas fa-calculator"></i></span>
+                        <h3>4. Consolider la numération (nombres jusqu'à 10 000)</h3>
+                    </div>
+                    <div class="programme-axe-content">
+                        <div class="programme-sous-axe">
+                            <h4>Manipuler concrètement</h4>
+                            <ul>
+                                <li>Utiliser du matériel de numération (cubes, barres, plaques)</li>
+                                <li>Jeux avec de la fausse monnaie (billets et pièces)</li>
+                                <li>Construire des nombres avec des étiquettes (milliers / centaines / dizaines / unités)</li>
+                            </ul>
+                        </div>
+                        <div class="programme-sous-axe">
+                            <h4>Visualiser</h4>
+                            <ul>
+                                <li>Tableaux de numération à compléter</li>
+                                <li>Droites numériques graduées</li>
+                                <li>Jeu du « parking » : ranger les nombres dans la bonne place</li>
+                            </ul>
+                        </div>
+                        <div class="programme-sous-axe">
+                            <h4>Pratiquer régulièrement</h4>
+                            <ul>
+                                <li>5 minutes par jour : lire, écrire, décomposer un nombre</li>
+                                <li>Jeu de bataille avec grands nombres</li>
+                                <li>« Devine mon nombre » avec indices (plus grand / plus petit)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Travail de groupe -->
+                <div class="programme-axe">
+                    <div class="programme-axe-header">
+                        <span class="programme-axe-icon"><i class="fas fa-users"></i></span>
+                        <h3>5. Améliorer le travail de groupe</h3>
+                    </div>
+                    <div class="programme-axe-content">
+                        <div class="programme-sous-axe">
+                            <h4>Progresser par étapes</h4>
+                            <ul>
+                                <li>Commencer en binôme avec un camarade calme et patient</li>
+                                <li>Donner des rôles précis (gardien du matériel, secrétaire, rapporteur)</li>
+                                <li>Utiliser un sablier pour partager le temps de parole</li>
+                                <li>Établir des règles visuelles du travail de groupe</li>
+                            </ul>
+                        </div>
+                        <div class="programme-sous-axe">
+                            <h4>Apprendre à partager</h4>
+                            <ul>
+                                <li>Jeux coopératifs à la maison (constructions, puzzles)</li>
+                                <li>Valoriser les comportements de partage observés</li>
+                                <li>Parler des émotions : « Comment te sens-tu quand… ? »</li>
+                                <li>Créer des scripts sociaux : « Quand je veux le matériel, je dis… »</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Analyser les documents -->
+                <div class="programme-axe">
+                    <div class="programme-axe-header">
+                        <span class="programme-axe-icon"><i class="fas fa-file-alt"></i></span>
+                        <h3>6. Analyser les documents (Questionner le monde)</h3>
+                    </div>
+                    <div class="programme-axe-content">
+                        <div class="programme-sous-axe">
+                            <h4>Méthode en 4 étapes</h4>
+                            <ol class="etapes-document">
+                                <li><strong>Observer</strong> : Que vois-tu ? (description)</li>
+                                <li><strong>Questionner</strong> : Que cherche-t-on ? (objectif)</li>
+                                <li><strong>Repérer</strong> : Où sont les informations importantes ?</li>
+                                <li><strong>Répondre</strong> : Qu'as-tu appris ?</li>
+                            </ol>
+                        </div>
+                        <div class="programme-sous-axe">
+                            <h4>Outils visuels</h4>
+                            <ul>
+                                <li>Surligner les informations clés</li>
+                                <li>Utiliser des flèches, entourer</li>
+                                <li>Créer une carte mentale simple</li>
+                                <li>Questions guidées avec réponses à trouver dans le document</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conseils généraux -->
+                <div class="programme-axe programme-axe-conseils">
+                    <div class="programme-axe-header">
+                        <span class="programme-axe-icon"><i class="fas fa-home"></i></span>
+                        <h3>Conseils généraux — À la maison</h3>
+                    </div>
+                    <div class="programme-axe-content">
+                        <ul>
+                            <li>Séances courtes (15–20 min) et régulières plutôt que longues</li>
+                            <li>Valoriser les progrès, même minimes</li>
+                            <li>Maintenir un dialogue positif avec l'enseignante</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal jeux du programme -->
+        <div id="jeuProgrammeModal" class="modal">
+            <div class="modal-content modal-programme-jeu">
+                <div class="modal-header">
+                    <h2 id="jeuProgrammeModalTitle">Jeu</h2>
+                    <span class="close" onclick="fermerJeuProgramme()">&times;</span>
+                </div>
+                <div class="modal-body" id="jeuProgrammeModalBody">
+                    <!-- Contenu dynamique selon le jeu -->
+                </div>
+                <div class="modal-footer" id="jeuProgrammeModalFooter">
+                    <button type="button" class="btn btn-primary" onclick="fermerJeuProgramme()">
+                        <i class="fas fa-times"></i> Fermer
+                    </button>
                 </div>
             </div>
         </div>
@@ -2641,7 +3014,8 @@ function ouvrirLeconCM(leconId) {
     const leconMapping = {
         'lecon_cm7': 53,
         'lecon_cm8': 54,
-        'lecon_cm11': 55
+        'lecon_cm11': 55,
+        'lecon_mesures_cm_mm': 56
     };
     
     const numero = leconMapping[leconId];
@@ -2651,26 +3025,154 @@ function ouvrirLeconCM(leconId) {
             .then(response => {
                 if (response.ok) {
                     return response.json();
-                } else {
-                    // Si la leçon n'est pas dans la DB, utiliser le générateur
-                    return fetch(`/api/exercice/${leconId}`)
-                        .then(r => r.json());
                 }
+                throw new Error('Leçon non trouvée en base');
             })
             .then(data => {
-                // Ouvrir la leçon dans une nouvelle fenêtre ou modal
                 window.location.href = `/methodes#${leconId}`;
-                // Ou afficher dans un modal
                 afficherLeconModal(data);
             })
-            .catch(error => {
-                console.error('Erreur:', error);
-                // Fallback : rediriger vers la page avec l'ancre
-                window.location.href = `/methodes#${leconId}`;
+            .catch(() => {
+                // Fallback : utiliser le composant HTML généré côté serveur
+                Promise.all([
+                    fetch(`/api/exercices/${leconId}`).then(r => r.json()),
+                    fetch(`/api/exercice/component/${leconId}`).then(r => r.text())
+                ])
+                    .then(([meta, html]) => {
+                        window.location.href = `/methodes#${leconId}`;
+                        afficherLeconModalHtml(meta.nom || 'Leçon', html);
+                    })
+                    .catch(error => {
+                        console.error('Erreur:', error);
+                        window.location.href = `/methodes#${leconId}`;
+                    });
             });
     } else {
         // Fallback : rediriger vers la page avec l'ancre
         window.location.href = `/methodes#${leconId}`;
+    }
+}
+
+// Jeu des mesures cm / mm
+let mesuresScore = 0;
+let mesuresQuestions = 0;
+let questionMesures = null;
+
+function commencerJeuMesures() {
+    mesuresScore = 0;
+    mesuresQuestions = 0;
+    document.getElementById('scoreMesures').textContent = mesuresScore;
+    document.getElementById('questionsMesures').textContent = mesuresQuestions;
+    document.getElementById('feedbackMesures').innerHTML = '';
+    document.getElementById('btnNouvelleMesures').style.display = 'none';
+    document.getElementById('jeuMesuresInterface').style.display = 'block';
+    genererQuestionMesures();
+}
+
+function genererQuestionMesures() {
+    const types = ['cm_to_mm', 'mm_to_cm_mm', 'cm_mm_to_mm'];
+    const type = types[Math.floor(Math.random() * types.length)];
+    
+    if (type === 'cm_to_mm') {
+        const cm = Math.floor(Math.random() * 9) + 1;
+        questionMesures = {
+            question: `${cm} cm = ? mm`,
+            reponse: `${cm * 10}`,
+            indice: '× 10'
+        };
+    } else if (type === 'mm_to_cm_mm') {
+        const mm = Math.floor(Math.random() * 89) + 11;
+        const cm = Math.floor(mm / 10);
+        const reste = mm % 10;
+        questionMesures = {
+            question: `${mm} mm = ? cm ? mm`,
+            reponse: `${cm} cm ${reste} mm`,
+            indice: 'dizaines et unités'
+        };
+    } else {
+        const cm = Math.floor(Math.random() * 8) + 1;
+        const mm = Math.floor(Math.random() * 9);
+        questionMesures = {
+            question: `${cm} cm ${mm} mm = ? mm`,
+            reponse: `${cm * 10 + mm}`,
+            indice: `${cm}×10 + ${mm}`
+        };
+    }
+    
+    document.getElementById('questionMesures').textContent = questionMesures.question;
+    document.getElementById('indiceMesures').textContent = `Indice : ${questionMesures.indice}`;
+    document.getElementById('reponseMesures').value = '';
+    document.getElementById('reponseMesures').focus();
+}
+
+function verifierReponseMesures() {
+    const input = document.getElementById('reponseMesures');
+    const feedback = document.getElementById('feedbackMesures');
+    const reponseUtilisateur = input.value.trim().toLowerCase();
+    const bonneReponse = questionMesures.reponse.toLowerCase();
+    
+    if (!reponseUtilisateur) {
+        alert('Aram dit : "Entre une réponse !" 🤖');
+        return;
+    }
+    
+    mesuresQuestions++;
+    document.getElementById('questionsMesures').textContent = mesuresQuestions;
+    
+    if (reponseUtilisateur === bonneReponse) {
+        mesuresScore += 10;
+        document.getElementById('scoreMesures').textContent = mesuresScore;
+        feedback.innerHTML = `
+            <div class="feedback-correct-methode">
+                <i class="fas fa-check-circle"></i>
+                <p>Bravo ! ✅ ${questionMesures.question.replace('?', questionMesures.reponse)}</p>
+            </div>
+        `;
+    } else {
+        feedback.innerHTML = `
+            <div class="feedback-incorrect-methode">
+                <i class="fas fa-times-circle"></i>
+                <p>Pas tout à fait. La bonne réponse est : <strong>${questionMesures.reponse}</strong></p>
+            </div>
+        `;
+    }
+    
+    document.getElementById('btnNouvelleMesures').style.display = 'inline-block';
+}
+
+function nouvelleQuestionMesures() {
+    document.getElementById('feedbackMesures').innerHTML = '';
+    document.getElementById('btnNouvelleMesures').style.display = 'none';
+    genererQuestionMesures();
+}
+
+function recommencerJeuMesures() {
+    mesuresScore = 0;
+    mesuresQuestions = 0;
+    document.getElementById('scoreMesures').textContent = mesuresScore;
+    document.getElementById('questionsMesures').textContent = mesuresQuestions;
+    document.getElementById('feedbackMesures').innerHTML = '';
+    document.getElementById('btnNouvelleMesures').style.display = 'none';
+    genererQuestionMesures();
+}
+
+function fermerJeuMesures() {
+    document.getElementById('jeuMesuresInterface').style.display = 'none';
+    if (mesuresQuestions > 0) {
+        const pourcentage = Math.round((mesuresScore / (mesuresQuestions * 10)) * 100);
+        let message = '';
+        
+        if (pourcentage === 100) {
+            message = `🏆 PARFAIT ! ${mesuresQuestions} questions, 100% de réussite !`;
+        } else if (pourcentage >= 80) {
+            message = `🌟 EXCELLENT ! ${mesuresScore} points sur ${mesuresQuestions} questions !`;
+        } else if (pourcentage >= 60) {
+            message = `👍 BIEN JOUÉ ! ${mesuresScore} points ! Continue à pratiquer !`;
+        } else {
+            message = `💪 CONTINUE ! ${mesuresScore} points ! Tu vas progresser !`;
+        }
+        
+        alert(`Aram dit : "${message}"`);
     }
 }
 
@@ -2696,6 +3198,32 @@ function afficherLeconModal(leconData) {
     } else {
         document.getElementById('leconModalTitle').textContent = leconData.titre || leconData.nom;
         document.getElementById('leconModalBody').innerHTML = leconData.contenu || '';
+    }
+    
+    modal.style.display = 'block';
+}
+
+function afficherLeconModalHtml(titre, htmlContent) {
+    let modal = document.getElementById('leconModal');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'leconModal';
+        modal.className = 'modal';
+        modal.innerHTML = `
+            <div class="modal-content" style="max-width: 900px;">
+                <div class="modal-header">
+                    <h2 id="leconModalTitle">${titre}</h2>
+                    <span class="close" onclick="fermerLeconModal()">&times;</span>
+                </div>
+                <div class="modal-body" id="leconModalBody">
+                    ${htmlContent || ''}
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    } else {
+        document.getElementById('leconModalTitle').textContent = titre;
+        document.getElementById('leconModalBody').innerHTML = htmlContent || '';
     }
     
     modal.style.display = 'block';
@@ -2731,6 +3259,339 @@ function setupEventListenersMoitie() {
             });
         }
     });
+}
+
+// ========== Jeux du programme d'accompagnement ==========
+const MOTS_DU_JOUR = ['école', 'livre', 'ami', 'soleil', 'maison', 'jouer', 'manger', 'dormir', 'courir', 'fleur', 'chat', 'vélo', 'couleur', 'histoire', 'maths'];
+const PHRASES_BASE = ['Le chat dort', 'Le chien court', 'La maman lit', 'L\'enfant joue', 'Le papa cuisine'];
+const ADJECTIFS = ['noir', 'grand', 'petit', 'joyeux', 'calme', 'rapide'];
+const LIEUX = ['sur le canapé', 'dans le jardin', 'sous la table', 'dans sa chambre', 'à l\'école'];
+const PHRASES_RELECTURE = [
+    { texte: 'le chat dort sur le tapis', correcte: 'Le chat dort sur le tapis.' },
+    { texte: 'les enfants jouent dans le jardin', correcte: 'Les enfants jouent dans le jardin.' },
+    { texte: 'ma soeur aime les pommes', correcte: 'Ma sœur aime les pommes.' }
+];
+const DICTEES_CHOIX = [
+    { phrase: 'Il (mange / mangent) une pomme.', bonne: 0 },
+    { phrase: 'Les filles (chantent / chante) une chanson.', bonne: 0 },
+    { phrase: 'Nous (allons / allon) à l\'école.', bonne: 0 },
+    { phrase: 'Le chien (aboie / aboient) fort.', bonne: 0 }
+];
+const DOCUMENTS_4ETAPES = [
+    { doc: 'Un panneau indique : "École Jules Ferry - Entrée des élèves". Il y a une flèche vers la droite. Des enfants avec des cartables passent devant.', observer: 'Un panneau, une flèche, des enfants avec des cartables.', questionner: 'Où doivent aller les élèves ?', reperer: 'Le nom de l\'école et la flèche.', repondre: 'Les élèves doivent entrer à l\'école Jules Ferry, dans la direction de la flèche.' },
+    { doc: 'Une affiche montre un plan du quartier avec une croix rouge à côté de "Mairie". Une légende indique : "Vous êtes ici" à un autre endroit.', observer: 'Un plan, une croix rouge, une légende "Vous êtes ici".', questionner: 'Où se trouve la mairie sur le plan ?', reperer: 'La croix rouge et le mot "Mairie".', repondre: 'La mairie est indiquée par la croix rouge sur le plan.' }
+];
+
+let timerProgrammeInterval = null;
+
+function ouvrirJeuProgramme(jeuId) {
+    const modal = document.getElementById('jeuProgrammeModal');
+    const titleEl = document.getElementById('jeuProgrammeModalTitle');
+    const bodyEl = document.getElementById('jeuProgrammeModalBody');
+    const footerEl = document.getElementById('jeuProgrammeModalFooter');
+    if (!modal || !bodyEl) return;
+    titleEl.textContent = '';
+    bodyEl.innerHTML = '';
+    footerEl.innerHTML = '<button type="button" class="btn btn-primary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
+
+    if (jeuId === 'mot-du-jour') {
+        titleEl.textContent = '📖 Le mot du jour';
+        const mot = MOTS_DU_JOUR[Math.floor(Math.random() * MOTS_DU_JOUR.length)];
+        bodyEl.innerHTML = `
+            <p class="programme-jeu-instruction">Aram dit : "Utilise le mot <strong>${mot}</strong> dans une phrase !" ✨</p>
+            <div class="programme-jeu-input-group">
+                <label for="phraseMotDuJour">Ta phrase :</label>
+                <input type="text" id="phraseMotDuJour" placeholder="Écris une phrase avec ce mot..." class="programme-jeu-input" />
+            </div>
+            <div id="feedbackMotDuJour" class="programme-jeu-feedback"></div>
+        `;
+        footerEl.innerHTML = '<button type="button" class="btn btn-success" onclick="validerMotDuJour(\'' + mot + '\')"><i class="fas fa-check"></i> Valider</button> <button type="button" class="btn btn-secondary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
+        setTimeout(function() { document.getElementById('phraseMotDuJour') && document.getElementById('phraseMotDuJour').focus(); }, 300);
+        return;
+    }
+
+    if (jeuId === 'phrases-allongent') {
+        titleEl.textContent = '📝 Phrases qui s\'allongent';
+        const base = PHRASES_BASE[Math.floor(Math.random() * PHRASES_BASE.length)];
+        const adj = ADJECTIFS[Math.floor(Math.random() * ADJECTIFS.length)];
+        const lieu = LIEUX[Math.floor(Math.random() * LIEUX.length)];
+        const phraseAvecAdj = base.replace(/(Le |La |L')(\w+)(\s)/, '$1$2 ' + adj + '$3');
+        const phraseComplete = phraseAvecAdj + ' ' + lieu + '.';
+        window._phraseBase = base;
+        bodyEl.innerHTML = `
+            <p class="programme-jeu-instruction">Partons de : <strong>${base}.</strong></p>
+            <p>Étape 1 : Ajoute un adjectif (ex. : ${ADJECTIFS.slice(0, 3).join(', ')}).</p>
+            <div class="programme-jeu-input-group">
+                <input type="text" id="phraseAvecAdj" placeholder="Ex. : Le chat noir dort" class="programme-jeu-input" />
+            </div>
+            <p>Étape 2 : Ajoute un lieu (ex. : ${LIEUX.slice(0, 2).join(', ')}).</p>
+            <div class="programme-jeu-input-group">
+                <input type="text" id="phraseComplete" placeholder="Ex. : Le chat noir dort sur le canapé." class="programme-jeu-input" />
+            </div>
+            <div id="feedbackPhrasesAllongent" class="programme-jeu-feedback"></div>
+        `;
+        window._phraseCompleteAttendue = phraseComplete;
+        window._phraseAvecAdjAttendue = phraseAvecAdj + '.';
+        footerEl.innerHTML = '<button type="button" class="btn btn-success" onclick="validerPhrasesAllongent()"><i class="fas fa-check"></i> Valider</button> <button type="button" class="btn btn-secondary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
+        return;
+    }
+
+    if (jeuId === 'timer-visuel') {
+        titleEl.textContent = '⏱ Timer visuel';
+        bodyEl.innerHTML = `
+            <p class="programme-jeu-instruction">Choisis la durée puis lance le timer. Concentre-toi sur ta tâche !</p>
+            <div class="programme-jeu-timer-choix">
+                <button type="button" class="btn btn-timer" data-min="1">1 min</button>
+                <button type="button" class="btn btn-timer" data-min="2">2 min</button>
+                <button type="button" class="btn btn-timer" data-min="5">5 min</button>
+                <button type="button" class="btn btn-timer" data-min="10">10 min</button>
+            </div>
+            <div id="timerVisuelZone" class="programme-timer-visuel-zone" style="display:none;">
+                <div class="programme-timer-cercle">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="timer-cercle-bg" cx="50" cy="50" r="45"/>
+                        <circle id="timerCercle" class="timer-cercle-progress" cx="50" cy="50" r="45" transform="rotate(-90 50 50)"/>
+                    </svg>
+                </div>
+                <div id="timerVisuelTexte" class="programme-timer-texte">0:00</div>
+                <button type="button" class="btn btn-warning" id="timerStopBtn" onclick="arreterTimerProgramme()">Arrêter</button>
+            </div>
+        `;
+        footerEl.innerHTML = '<button type="button" class="btn btn-primary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
+        document.querySelectorAll('.btn-timer').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const min = parseInt(this.getAttribute('data-min'), 10);
+                demarrerTimerProgramme(min);
+                document.getElementById('timerVisuelZone').style.display = 'block';
+                document.querySelector('.programme-jeu-timer-choix').style.display = 'none';
+            });
+        });
+        return;
+    }
+
+    if (jeuId === 'grille-relecture') {
+        titleEl.textContent = '✓ Grille de relecture';
+        const ex = PHRASES_RELECTURE[Math.floor(Math.random() * PHRASES_RELECTURE.length)];
+        bodyEl.innerHTML = `
+            <p class="programme-jeu-instruction">Relis la phrase et vérifie : majuscule au début, point à la fin, accords.</p>
+            <div class="programme-jeu-phrase-relecture">« ${ex.texte} »</div>
+            <div class="programme-jeu-grille">
+                <label><input type="checkbox" id="grilleMaj" /> Majuscule au début</label>
+                <label><input type="checkbox" id="grillePoint" /> Point à la fin</label>
+                <label><input type="checkbox" id="grilleAccords" /> Accords (GN, sujet-verbe)</label>
+            </div>
+            <div class="programme-jeu-input-group">
+                <label>Écris la phrase corrigée :</label>
+                <input type="text" id="phraseCorrigee" placeholder="Phrase corrigée" class="programme-jeu-input" value="" />
+            </div>
+            <div id="feedbackGrille" class="programme-jeu-feedback"></div>
+        `;
+        window._phraseCorrecteRelecture = ex.correcte;
+        footerEl.innerHTML = '<button type="button" class="btn btn-success" onclick="validerGrilleRelecture()"><i class="fas fa-check"></i> Valider</button> <button type="button" class="btn btn-secondary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
+        return;
+    }
+
+    if (jeuId === 'dictee-choix') {
+        titleEl.textContent = '📝 Dictée à choix multiples';
+        const ex = DICTEES_CHOIX[Math.floor(Math.random() * DICTEES_CHOIX.length)];
+        const parties = ex.phrase.split(/\(([^)]+)\)/);
+        const options = parties[1] ? parties[1].split(' / ') : ['option1', 'option2'];
+        bodyEl.innerHTML = `
+            <p class="programme-jeu-instruction">Choisis la bonne orthographe dans la phrase.</p>
+            <div class="programme-jeu-dictee-phrase">
+                ${parties[0]}<span class="dictee-choix">( ??? )</span>${parties[2] || ''}
+            </div>
+            <div class="programme-jeu-choix-buttons">
+                ${options.map(function(opt, i) { return '<button type="button" class="btn btn-choix-dictee" data-idx="' + i + '">' + opt.trim() + '</button>'; }).join('')}
+            </div>
+            <div id="feedbackDictee" class="programme-jeu-feedback"></div>
+        `;
+        window._dicteeBonneIdx = ex.bonne;
+        footerEl.innerHTML = '<button type="button" class="btn btn-primary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
+        document.querySelectorAll('.btn-choix-dictee').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const idx = parseInt(this.getAttribute('data-idx'), 10);
+                const feedback = document.getElementById('feedbackDictee');
+                if (idx === ex.bonne) {
+                    feedback.innerHTML = '<div class="feedback-correct-methode"><i class="fas fa-check-circle"></i> Bravo, c\'est la bonne orthographe !</div>';
+                } else {
+                    feedback.innerHTML = '<div class="feedback-incorrect-methode"><i class="fas fa-times-circle"></i> Pas tout à fait. La bonne réponse était : <strong>' + options[ex.bonne].trim() + '</strong></div>';
+                }
+            });
+        });
+        return;
+    }
+
+    if (jeuId === 'quatre-etapes') {
+        titleEl.textContent = '📄 Questionner le monde (4 étapes)';
+        const doc = DOCUMENTS_4ETAPES[Math.floor(Math.random() * DOCUMENTS_4ETAPES.length)];
+        bodyEl.innerHTML = `
+            <p class="programme-jeu-instruction">Document : <em>${doc.doc}</em></p>
+            <div class="programme-jeu-4etapes">
+                <div class="programme-etape-q"><strong>1. Observer</strong> — Que vois-tu ? <input type="text" id="repObserver" class="programme-jeu-input" placeholder="Ta réponse" /></div>
+                <div class="programme-etape-q"><strong>2. Questionner</strong> — Que cherche-t-on ? <input type="text" id="repQuestionner" class="programme-jeu-input" placeholder="Ta réponse" /></div>
+                <div class="programme-etape-q"><strong>3. Repérer</strong> — Où sont les infos ? <input type="text" id="repRepérer" class="programme-jeu-input" placeholder="Ta réponse" /></div>
+                <div class="programme-etape-q"><strong>4. Répondre</strong> — Qu'as-tu appris ? <input type="text" id="repRepondre" class="programme-jeu-input" placeholder="Ta réponse" /></div>
+            </div>
+            <div id="feedback4Etapes" class="programme-jeu-feedback"></div>
+        `;
+        window._doc4Etapes = doc;
+        footerEl.innerHTML = '<button type="button" class="btn btn-success" onclick="valider4Etapes()"><i class="fas fa-check"></i> Valider</button> <button type="button" class="btn btn-secondary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
+        return;
+    }
+
+    if (jeuId === 'trois-choses') {
+        titleEl.textContent = '📋 Raconter 3 choses';
+        bodyEl.innerHTML = `
+            <p class="programme-jeu-instruction">Aram dit : "Raconte 3 choses que tu as faites aujourd'hui !"</p>
+            <div class="programme-jeu-trois-choses">
+                <div class="programme-jeu-input-group"><label>1️⃣</label><input type="text" id="chose1" class="programme-jeu-input" placeholder="Première chose" /></div>
+                <div class="programme-jeu-input-group"><label>2️⃣</label><input type="text" id="chose2" class="programme-jeu-input" placeholder="Deuxième chose" /></div>
+                <div class="programme-jeu-input-group"><label>3️⃣</label><input type="text" id="chose3" class="programme-jeu-input" placeholder="Troisième chose" /></div>
+            </div>
+            <div id="feedbackTroisChoses" class="programme-jeu-feedback"></div>
+        `;
+        footerEl.innerHTML = '<button type="button" class="btn btn-success" onclick="validerTroisChoses()"><i class="fas fa-check"></i> Valider</button> <button type="button" class="btn btn-secondary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
+        return;
+    }
+
+    if (jeuId === 'plan-travail') {
+        titleEl.textContent = '📌 Plan de travail (3 étapes)';
+        bodyEl.innerHTML = `
+            <p class="programme-jeu-instruction">Coche chaque étape quand tu l'as terminée. Tu peux modifier les tâches si tu veux !</p>
+            <div class="programme-jeu-plan">
+                <label class="programme-plan-item"><input type="checkbox" id="plan1" /> <input type="text" id="plan1Texte" class="programme-plan-texte" value="Étape 1 : ma tâche" /></label>
+                <label class="programme-plan-item"><input type="checkbox" id="plan2" /> <input type="text" id="plan2Texte" class="programme-plan-texte" value="Étape 2 : ma tâche" /></label>
+                <label class="programme-plan-item"><input type="checkbox" id="plan3" /> <input type="text" id="plan3Texte" class="programme-plan-texte" value="Étape 3 : ma tâche" /></label>
+            </div>
+            <div id="feedbackPlan" class="programme-jeu-feedback"></div>
+        `;
+        footerEl.innerHTML = '<button type="button" class="btn btn-primary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
+        return;
+    }
+
+    modal.style.display = 'block';
+}
+
+function fermerJeuProgramme() {
+    if (timerProgrammeInterval) {
+        clearInterval(timerProgrammeInterval);
+        timerProgrammeInterval = null;
+    }
+    const modal = document.getElementById('jeuProgrammeModal');
+    if (modal) modal.style.display = 'none';
+}
+
+function validerMotDuJour(mot) {
+    const input = document.getElementById('phraseMotDuJour');
+    const feedback = document.getElementById('feedbackMotDuJour');
+    const phrase = (input && input.value.trim()) || '';
+    if (!phrase) {
+        feedback.innerHTML = '<div class="feedback-incorrect-methode">Écris une phrase !</div>';
+        return;
+    }
+    const motMin = mot.toLowerCase();
+    const contient = phrase.toLowerCase().includes(motMin);
+    if (contient) {
+        feedback.innerHTML = '<div class="feedback-correct-methode"><i class="fas fa-check-circle"></i> Bravo ! Tu as bien utilisé le mot "<strong>' + mot + '</strong>" dans ta phrase.</div>';
+    } else {
+        feedback.innerHTML = '<div class="feedback-incorrect-methode">Tu n\'as pas utilisé le mot "<strong>' + mot + '</strong>" dans ta phrase. Réessaie !</div>';
+    }
+}
+
+function validerPhrasesAllongent() {
+    const adj = document.getElementById('phraseAvecAdj');
+    const complete = document.getElementById('phraseComplete');
+    const feedback = document.getElementById('feedbackPhrasesAllongent');
+    const attenduAdj = window._phraseAvecAdjAttendue;
+    const attenduComplete = window._phraseCompleteAttendue;
+    const norm = function(s) { return (s || '').trim().toLowerCase().replace(/\s+/g, ' '); };
+    const valAdj = norm(adj && adj.value);
+    const valComplete = norm(complete && complete.value);
+    const base = (window._phraseBase || '').toLowerCase();
+    const okExactAdj = valAdj === norm(attenduAdj);
+    const okExactComplete = valComplete === norm(attenduComplete);
+    const aAllongeEtape1 = valAdj.length > base.length && valAdj.indexOf(base) >= 0;
+    const aAllongeEtape2 = valComplete.length > valAdj.length && valComplete.indexOf(valAdj) >= 0;
+    if (okExactAdj && okExactComplete) {
+        feedback.innerHTML = '<div class="feedback-correct-methode"><i class="fas fa-check-circle"></i> Parfait ! Ta phrase s\'est bien allongée.</div>';
+    } else if (okExactComplete || (aAllongeEtape1 && aAllongeEtape2)) {
+        feedback.innerHTML = '<div class="feedback-correct-methode"><i class="fas fa-check-circle"></i> Bravo ! Tu as bien allongé ta phrase. Exemple possible : <strong>' + (attenduComplete || '') + '</strong></div>';
+    } else {
+        feedback.innerHTML = '<div class="feedback-incorrect-methode">Tu peux ajouter un adjectif puis un lieu. Exemple : <strong>' + (attenduComplete || '') + '</strong></div>';
+    }
+}
+
+function demarrerTimerProgramme(minutes) {
+    if (timerProgrammeInterval) clearInterval(timerProgrammeInterval);
+    let secondesRestantes = minutes * 60;
+    const cercle = document.getElementById('timerCercle');
+    const texte = document.getElementById('timerVisuelTexte');
+    const circum = 2 * Math.PI * 45;
+    const totalSec = minutes * 60;
+    function afficher() {
+        const min = Math.floor(secondesRestantes / 60);
+        const sec = secondesRestantes % 60;
+        if (texte) texte.textContent = min + ':' + (sec < 10 ? '0' : '') + sec;
+        if (cercle) {
+            const offset = circum - (secondesRestantes / totalSec) * circum;
+            cercle.style.strokeDasharray = circum;
+            cercle.style.strokeDashoffset = offset;
+        }
+        if (secondesRestantes <= 0) {
+            clearInterval(timerProgrammeInterval);
+            timerProgrammeInterval = null;
+            if (texte) texte.textContent = 'Terminé !';
+            if (cercle) cercle.style.strokeDashoffset = circum;
+        }
+    }
+    afficher();
+    timerProgrammeInterval = setInterval(function() {
+        secondesRestantes--;
+        afficher();
+        if (secondesRestantes <= 0) clearInterval(timerProgrammeInterval);
+    }, 1000);
+}
+
+function arreterTimerProgramme() {
+    if (timerProgrammeInterval) {
+        clearInterval(timerProgrammeInterval);
+        timerProgrammeInterval = null;
+    }
+    document.getElementById('timerVisuelTexte').textContent = 'Arrêté';
+    document.getElementById('timerVisuelZone').style.display = 'none';
+    document.querySelector('.programme-jeu-timer-choix').style.display = 'block';
+}
+
+function validerGrilleRelecture() {
+    const correcte = window._phraseCorrecteRelecture || '';
+    const rep = (document.getElementById('phraseCorrigee') && document.getElementById('phraseCorrigee').value.trim()) || '';
+    const feedback = document.getElementById('feedbackGrille');
+    const norm = function(s) { return (s || '').toLowerCase().replace(/\s+/g, ' ').replace(/\.$/, ''); };
+    if (norm(rep) === norm(correcte)) {
+        feedback.innerHTML = '<div class="feedback-correct-methode"><i class="fas fa-check-circle"></i> Bravo, la phrase est bien corrigée !</div>';
+    } else {
+        feedback.innerHTML = '<div class="feedback-incorrect-methode">La phrase corrigée attendue était : <strong>« ' + correcte + ' »</strong></div>';
+    }
+}
+
+function valider4Etapes() {
+    const doc = window._doc4Etapes;
+    if (!doc) return;
+    const feedback = document.getElementById('feedback4Etapes');
+    feedback.innerHTML = '<div class="feedback-correct-methode"><i class="fas fa-check-circle"></i> Bien répondu ! Rappel : 1. ' + doc.observer + ' 2. ' + doc.questionner + ' 3. ' + doc.reperer + ' 4. ' + doc.repondre + '</div>';
+}
+
+function validerTroisChoses() {
+    const c1 = (document.getElementById('chose1') && document.getElementById('chose1').value.trim()) || '';
+    const c2 = (document.getElementById('chose2') && document.getElementById('chose2').value.trim()) || '';
+    const c3 = (document.getElementById('chose3') && document.getElementById('chose3').value.trim()) || '';
+    const feedback = document.getElementById('feedbackTroisChoses');
+    if (!c1 && !c2 && !c3) {
+        feedback.innerHTML = '<div class="feedback-incorrect-methode">Écris au moins une chose !</div>';
+        return;
+    }
+    feedback.innerHTML = '<div class="feedback-correct-methode"><i class="fas fa-check-circle"></i> Super, tu as raconté ta journée ! Continue comme ça.</div>';
 }
 
 </script>
