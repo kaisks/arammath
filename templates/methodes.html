@@ -1292,9 +1292,13 @@ document.querySelector('.close').onclick = fermerModal;
 
 // Fermer le modal en cliquant à l'extérieur
 window.onclick = function(event) {
-    const modal = document.getElementById('methodeModal');
-    if (event.target == modal) {
+    const modalMethode = document.getElementById('methodeModal');
+    const modalJeuProgramme = document.getElementById('jeuProgrammeModal');
+    if (event.target === modalMethode) {
         fermerModal();
+    }
+    if (event.target === modalJeuProgramme) {
+        fermerJeuProgramme();
     }
 }
 
@@ -3290,6 +3294,7 @@ function ouvrirJeuProgramme(jeuId) {
     const bodyEl = document.getElementById('jeuProgrammeModalBody');
     const footerEl = document.getElementById('jeuProgrammeModalFooter');
     if (!modal || !bodyEl) return;
+    document.body.style.overflow = 'hidden';
     titleEl.textContent = '';
     bodyEl.innerHTML = '';
     footerEl.innerHTML = '<button type="button" class="btn btn-primary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
@@ -3297,6 +3302,7 @@ function ouvrirJeuProgramme(jeuId) {
     if (jeuId === 'mot-du-jour') {
         titleEl.textContent = '📖 Le mot du jour';
         const mot = MOTS_DU_JOUR[Math.floor(Math.random() * MOTS_DU_JOUR.length)];
+        window._motDuJour = mot;
         bodyEl.innerHTML = `
             <p class="programme-jeu-instruction">Aram dit : "Utilise le mot <strong>${mot}</strong> dans une phrase !" ✨</p>
             <div class="programme-jeu-input-group">
@@ -3305,8 +3311,9 @@ function ouvrirJeuProgramme(jeuId) {
             </div>
             <div id="feedbackMotDuJour" class="programme-jeu-feedback"></div>
         `;
-        footerEl.innerHTML = '<button type="button" class="btn btn-success" onclick="validerMotDuJour(\'' + mot + '\')"><i class="fas fa-check"></i> Valider</button> <button type="button" class="btn btn-secondary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
+        footerEl.innerHTML = '<button type="button" class="btn btn-success" onclick="validerMotDuJour()"><i class="fas fa-check"></i> Valider</button> <button type="button" class="btn btn-secondary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
         setTimeout(function() { document.getElementById('phraseMotDuJour') && document.getElementById('phraseMotDuJour').focus(); }, 300);
+        modal.style.display = 'block';
         return;
     }
 
@@ -3333,6 +3340,7 @@ function ouvrirJeuProgramme(jeuId) {
         window._phraseCompleteAttendue = phraseComplete;
         window._phraseAvecAdjAttendue = phraseAvecAdj + '.';
         footerEl.innerHTML = '<button type="button" class="btn btn-success" onclick="validerPhrasesAllongent()"><i class="fas fa-check"></i> Valider</button> <button type="button" class="btn btn-secondary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
+        modal.style.display = 'block';
         return;
     }
 
@@ -3366,6 +3374,7 @@ function ouvrirJeuProgramme(jeuId) {
                 document.querySelector('.programme-jeu-timer-choix').style.display = 'none';
             });
         });
+        modal.style.display = 'block';
         return;
     }
 
@@ -3388,6 +3397,7 @@ function ouvrirJeuProgramme(jeuId) {
         `;
         window._phraseCorrecteRelecture = ex.correcte;
         footerEl.innerHTML = '<button type="button" class="btn btn-success" onclick="validerGrilleRelecture()"><i class="fas fa-check"></i> Valider</button> <button type="button" class="btn btn-secondary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
+        modal.style.display = 'block';
         return;
     }
 
@@ -3419,6 +3429,7 @@ function ouvrirJeuProgramme(jeuId) {
                 }
             });
         });
+        modal.style.display = 'block';
         return;
     }
 
@@ -3437,6 +3448,7 @@ function ouvrirJeuProgramme(jeuId) {
         `;
         window._doc4Etapes = doc;
         footerEl.innerHTML = '<button type="button" class="btn btn-success" onclick="valider4Etapes()"><i class="fas fa-check"></i> Valider</button> <button type="button" class="btn btn-secondary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
+        modal.style.display = 'block';
         return;
     }
 
@@ -3452,6 +3464,7 @@ function ouvrirJeuProgramme(jeuId) {
             <div id="feedbackTroisChoses" class="programme-jeu-feedback"></div>
         `;
         footerEl.innerHTML = '<button type="button" class="btn btn-success" onclick="validerTroisChoses()"><i class="fas fa-check"></i> Valider</button> <button type="button" class="btn btn-secondary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
+        modal.style.display = 'block';
         return;
     }
 
@@ -3467,6 +3480,7 @@ function ouvrirJeuProgramme(jeuId) {
             <div id="feedbackPlan" class="programme-jeu-feedback"></div>
         `;
         footerEl.innerHTML = '<button type="button" class="btn btn-primary" onclick="fermerJeuProgramme()"><i class="fas fa-times"></i> Fermer</button>';
+        modal.style.display = 'block';
         return;
     }
 
@@ -3478,16 +3492,23 @@ function fermerJeuProgramme() {
         clearInterval(timerProgrammeInterval);
         timerProgrammeInterval = null;
     }
+    document.body.style.overflow = '';
     const modal = document.getElementById('jeuProgrammeModal');
     if (modal) modal.style.display = 'none';
 }
 
-function validerMotDuJour(mot) {
+function validerMotDuJour(motParam) {
+    const mot = motParam !== undefined ? motParam : (window._motDuJour || '');
     const input = document.getElementById('phraseMotDuJour');
     const feedback = document.getElementById('feedbackMotDuJour');
     const phrase = (input && input.value.trim()) || '';
+    if (!feedback) return;
     if (!phrase) {
         feedback.innerHTML = '<div class="feedback-incorrect-methode">Écris une phrase !</div>';
+        return;
+    }
+    if (!mot) {
+        feedback.innerHTML = '<div class="feedback-incorrect-methode">Erreur : mot du jour manquant. Rouvre le jeu.</div>';
         return;
     }
     const motMin = mot.toLowerCase();

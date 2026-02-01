@@ -2772,6 +2772,11 @@ body::before {
     color: var(--text-secondary);
 }
 
+/* Modal jeux du programme : au-dessus du chat et du reste */
+#jeuProgrammeModal.modal {
+    z-index: 3000;
+}
+
 .modal-programme-jeu .modal-content {
     max-width: 520px;
 }
